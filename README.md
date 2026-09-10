@@ -5,6 +5,7 @@
 Mục tiêu: quản lý tập trung, dễ dàng theo dõi tiến độ và đóng góp của từng thành viên.
 
 ## Cấu trúc thư mục
+```text
 ├── weekly-assignments/   # Bài tập nhóm hàng tuần
 │   ├── Tuần 01/
 │   ├── Tuần 02/
