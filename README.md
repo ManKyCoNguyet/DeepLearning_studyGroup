@@ -16,7 +16,7 @@ Mục tiêu: quản lý tập trung, dễ dàng theo dõi tiến độ và đón
 ```
 
 ## Weekly Assignments (Bài tập hàng tuần)
-Mỗi tuần tạo một thư mục các thành viên upload các bài tập nhóm/cá nhân theo nhánh của mình kèm commit message (Bài tập nào? Làm những gì?,...).
+Mỗi tuần nhóm trưởng tạo một thư mục mới, các thành viên upload bài tập nhóm theo nhánh của mình kèm commit message (Bài tập nào? Làm những gì?,...).
 
 
 ## Final Project (Đồ án cuối kỳ)
