@@ -13,6 +13,7 @@ Mục tiêu: quản lý tập trung, dễ dàng theo dõi tiến độ và đón
 │   └── Tuần 0n/
 │
 └── final-project/        # Đồ án cuối kỳ
+```
 
 ## Weekly Assignments (Bài tập hàng tuần)
 Mỗi tuần tạo một thư mục các thành viên upload các bài tập nhóm/cá nhân theo nhánh của mình kèm commit message (Bài tập nào? Làm những gì?,...).
