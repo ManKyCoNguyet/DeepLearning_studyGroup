@@ -53,606 +53,64 @@ SalePrice là biến liên tục → đây là bài toán Regression.
 ```
 lab02_house_price/
 │
-├── README.md
-│   # Giới thiệu ngắn về project:
-│   # - Đề tài
-│   # - Mục tiêu
-│   # - 6 mô hình sử dụng
-│   # - Cách cài đặt và chạy project
-│   # - Quy trình tổng quát
-│   # Đây là file đầu tiên người khác đọc khi mở project.
-│   # CẢ NHÓM có thể chỉnh sửa, nhưng không tự ý thay đổi cấu trúc project.
-│
-├── PROJECT_SPEC.md
-│   # TÀI LIỆU QUY ĐỊNH CHÍNH CỦA PROJECT.
-│   # Ghi toàn bộ yêu cầu mà nhóm phải tuân thủ:
-│   # - mục tiêu
-│   # - 6 model
-│   # - CRISP-DM
-│   # - phân công
-│   # - interface
-│   # - input/output cố định
-│   # - quy tắc code
-│   # - quy tắc Kaggle
-│   # - checklist trước khi nộp
-│   # Mọi thành viên PHẢI đọc file này trước khi code.
-│   # Không tự ý sửa các quy định nếu chưa thống nhất cả nhóm.
-│
-├── requirements.txt
-│   # Danh sách các thư viện Python cần cài.
-│   # Ví dụ:
-│   # pandas, numpy, sklearn, xgboost, torch, wandb...
-│   # Dùng để các thành viên cài môi trường giống nhau.
-│   # Không tự ý thêm thư viện nếu không cần thiết.
-│
-├── .gitignore
-│   # Quy định các file Git KHÔNG theo dõi.
-│   # Ví dụ:
-│   # - dataset gốc
-│   # - file model lớn
-│   # - API key
-│   # - cache
-│   # - notebook checkpoint
-│   # Giúp repository không bị rác hoặc lộ thông tin bí mật.
-│
-├── .env.example
-│   # Mẫu biến môi trường.
-│   # Dùng để hướng dẫn cách khai báo các thông tin như:
-│   # WANDB_API_KEY
-│   # KHÔNG ghi API key thật vào file này hoặc GitHub.
-│
+├── README.md                         # Hướng dẫn tổng quan
+├── PROJECT_SPEC.md                   # Yêu cầu & quy ước dự án
+├── requirements.txt                  # Thư viện cần cài
+├── .gitignore                        # File bỏ qua khi dùng Git
+├── .env.example                      # Mẫu biến môi trường
 │
 ├── configs/
-│   # Chứa các cấu hình dùng chung của project.
-│   # Ví dụ: random seed, target, validation size, tên model...
-│   # Mục đích là tránh việc mỗi thành viên tự đặt một cấu hình khác nhau.
-│
-│   └── config.yaml
-│       # Cấu hình CHUNG của project.
-│       # Ví dụ:
-│       # - seed = 42
-│       # - target = SalePrice
-│       # - validation_size = 0.2
-│       # - danh sách 6 model
-│       # Đây là file cấu hình, KHÔNG chứa code training.
-│
+│   └── config.yaml                   # Cấu hình chung
 │
 ├── data/
-│   # Toàn bộ dữ liệu của project.
-│   # Chia thành RAW và PROCESSED để phân biệt:
-│   # dữ liệu gốc và dữ liệu sau preprocessing.
-│
 │   ├── raw/
-│   │   # Dữ liệu GỐC tải từ Kaggle.
-│   │   # Không chỉnh sửa trực tiếp các file trong thư mục này.
-│   │   # Owner: TV1.
-│   │
-│   │   ├── train.csv
-│   │   │   # Dataset training gốc từ Kaggle.
-│   │   │   # Chứa các feature và target SalePrice.
-│   │   │
-│   │   └── test.csv
-│   │       # Dataset test gốc từ Kaggle.
-│   │       # Không có SalePrice.
-│   │       # Được sử dụng cuối cùng để tạo submission.
+│   │   ├── train.csv                 # Dữ liệu huấn luyện
+│   │   └── test.csv                  # Dữ liệu kiểm tra
 │   │
 │   └── processed/
-│       # Dữ liệu SAU KHI preprocessing.
-│       # Được tạo bởi TV1.
-│       # TV2 và TV3 chỉ ĐỌC dữ liệu ở đây,
-│       # không tự ý preprocessing lại.
-│
-│       ├── X_train.npy
-│       │   # Feature training sau preprocessing.
-│       │   # Input cho ML và MLP.
-│       │
-│       ├── X_val.npy
-│       │   # Feature validation sau preprocessing.
-│       │   # Dùng để đánh giá model trong quá trình phát triển.
-│       │
-│       ├── y_train.npy
-│       │   # Target SalePrice tương ứng với X_train.
-│       │
-│       ├── y_val.npy
-│       │   # Target SalePrice tương ứng với X_val.
-│       │
-│       ├── X_test.npy
-│       │   # Feature test sau preprocessing.
-│       │   # Dùng để tạo prediction cuối cùng cho Kaggle.
-│       │
-│       ├── preprocessor.joblib
-│       │   # Preprocessor đã được fit trên training data.
-│       │   # Dùng để đảm bảo validation/test được transform
-│       │   # theo cùng một quy trình.
-│       │
-│       └── feature_names.json
-│           # Danh sách tên feature sau preprocessing/encoding.
-│           # Dùng để kiểm tra và giải thích dữ liệu sau biến đổi.
-│
+│       ├── X_train.npy               # X train
+│       ├── X_val.npy                 # X validation
+│       ├── y_train.npy               # y train
+│       ├── y_val.npy                 # y validation
+│       ├── X_test.npy                # X test
+│       ├── preprocessor.joblib       # Bộ tiền xử lý
+│       └── feature_names.json        # Tên đặc trưng
 │
 ├── notebooks/
-│   # Các notebook dùng để thực hiện từng bước của project.
-│   # Notebook chủ yếu dùng để:
-│   # - chạy thử
-│   # - EDA
-│   # - visualization
-│   # - experiment
-│   # - trình bày quá trình
-│   #
-│   # Mỗi notebook có OWNER riêng.
-│   # Không tự ý sửa notebook của thành viên khác.
-│
-│   ├── 01_data_understanding.ipynb
-│   │   # Owner: TV1
-│   │   # CRISP-DM:
-│   │   # Business Understanding
-│   │   # Data Understanding
-│   │   #
-│   │   # Làm:
-│   │   # - đọc train/test
-│   │   # - kiểm tra shape
-│   │   # - info/describe
-│   │   # - kiểm tra target SalePrice
-│   │   # - missing values
-│   │   # - kiểu dữ liệu
-│   │   # - EDA
-│   │   # - correlation
-│   │   # - visualization cần thiết
-│   │   #
-│   │   # Notebook PHẢI có:
-│   │   # - markdown mô tả việc cần làm
-│   │   # - code mẫu
-│   │   # - TODO để TV1 hoàn thiện
-│   │
-│   ├── 02_preprocessing.ipynb
-│   │   # Owner: TV1
-│   │   # CRISP-DM:
-│   │   # Data Preparation
-│   │   #
-│   │   # Làm:
-│   │   # - load raw data
-│   │   # - tách X/y
-│   │   # - train/validation split
-│   │   # - missing values
-│   │   # - categorical encoding
-│   │   # - numerical processing
-│   │   # - target transformation nếu sử dụng
-│   │   # - tránh data leakage
-│   │   # - lưu processed data
-│   │   #
-│   │   # PHẢI tạo đúng các file trong data/processed/.
-│   │   # Notebook có code mẫu + TODO.
-│   │
-│   ├── 03_ml_models.ipynb
-│   │   # Owner: TV2
-│   │   # CRISP-DM:
-│   │   # Modeling – Machine Learning
-│   │   #
-│   │   # Chạy đúng 5 model:
-│   │   # MODEL_01 Linear Regression
-│   │   # MODEL_02 Decision Tree Regressor
-│   │   # MODEL_03 Random Forest Regressor
-│   │   # MODEL_04 Gradient Boosting Regressor
-│   │   # MODEL_05 XGBoost Regressor
-│   │   #
-│   │   # Làm:
-│   │   # - load processed data
-│   │   # - train model
-│   │   # - validation prediction
-│   │   # - tính metrics
-│   │   # - đo training time
-│   │   # - ghi experiment
-│   │   #
-│   │   # Không thêm model khác nếu chưa thống nhất.
-│   │   # Notebook có code mẫu + TODO.
-│   │
-│   ├── 04_mlp_pytorch.ipynb
-│   │   # Owner: TV3
-│   │   # CRISP-DM:
-│   │   # Modeling – Deep Learning
-│   │   #
-│   │   # MODEL_06 = MLP PyTorch
-│   │   #
-│   │   # Làm:
-│   │   # - load processed data
-│   │   # - xây dựng MLP
-│   │   # - DataLoader
-│   │   # - loss function
-│   │   # - optimizer
-│   │   # - training loop
-│   │   # - validation
-│   │   # - early stopping
-│   │   # - lưu checkpoint
-│   │   # - lưu history
-│   │   # - W&B
-│   │   # - loss curve
-│   │   #
-│   │   # Notebook có code mẫu + TODO.
-│   │
-│   └── 05_kaggle_submission.ipynb
-│       # Owner: TV4
-│       # CRISP-DM:
-│       # Deployment / Kaggle
-│       #
-│       # Làm:
-│       # - load dữ liệu
-│       # - load preprocessing
-│       # - sử dụng final model đã thống nhất
-│       # - train final model
-│       # - predict test.csv
-│       # - tạo submission.csv
-│       # - kiểm tra format
-│       # - submit Kaggle
-│       # - ghi Kaggle score
-│       #
-│       # Notebook có code mẫu + TODO.
-│       # Đây là notebook cuối cùng của pipeline.
-│
+│   ├── 01_data_understanding.ipynb   # Khám phá dữ liệu
+│   ├── 02_preprocessing.ipynb        # Tiền xử lý dữ liệu
+│   ├── 03_ml_models.ipynb            # 5 mô hình ML
+│   ├── 04_mlp_pytorch.ipynb          # MLP bằng PyTorch
+│   └── 05_kaggle_submission.ipynb    # Đánh giá & nộp Kaggle
 │
 ├── src/
-│   # Source code dùng chung của project.
-│   # Notebook gọi các hàm trong src/.
-│   #
-│   # QUAN TRỌNG:
-│   # Các file .py phải có interface CỐ ĐỊNH.
-│   # Không tự ý đổi tên hàm/input/output.
-│
-│   ├── preprocessing.py
-│   │   # Owner: TV1
-│   │   #
-│   │   # Nhiệm vụ:
-│   │   # - đọc train.csv/test.csv
-│   │   # - preprocessing
-│   │   # - train/validation split
-│   │   # - lưu processed data
-│   │   #
-│   │   # Input file:
-│   │   # data/raw/train.csv
-│   │   # data/raw/test.csv
-│   │   #
-│   │   # Hàm CỐ ĐỊNH:
-│   │   #
-│   │   # load_raw_data(data_dir="data/raw")
-│   │   # Input:
-│   │   #   data_dir: str
-│   │   # Output:
-│   │   #   train_df, test_df
-│   │   #
-│   │   # preprocess_and_split(
-│   │   #     train_df,
-│   │   #     test_df,
-│   │   #     processed_dir="data/processed",
-│   │   #     validation_size=0.2,
-│   │   #     random_state=42
-│   │   # )
-│   │   #
-│   │   # Output THEO ĐÚNG THỨ TỰ:
-│   │   #   X_train
-│   │   #   X_val
-│   │   #   y_train
-│   │   #   y_val
-│   │   #   X_test
-│   │   #   preprocessor
-│   │   #
-│   │   # File phải có CODE MẪU để thành viên hoàn thiện.
-│   │
-│   ├── ml_models.py
-│   │   # Owner: TV2
-│   │   #
-│   │   # Nhiệm vụ:
-│   │   # - định nghĩa 5 ML models
-│   │   # - training
-│   │   # - prediction
-│   │   #
-│   │   # Input data:
-│   │   # data/processed/X_train.npy
-│   │   # data/processed/y_train.npy
-│   │   # data/processed/X_val.npy
-│   │   # data/processed/y_val.npy
-│   │   #
-│   │   # Hàm CỐ ĐỊNH:
-│   │   #
-│   │   # build_model(model_id)
-│   │   # Input:
-│   │   #   model_id: str
-│   │   # Output:
-│   │   #   regression model
-│   │   #
-│   │   # train_one_model(model_id, X_train, y_train)
-│   │   # Input:
-│   │   #   model_id: str
-│   │   #   X_train: numpy.ndarray
-│   │   #   y_train: numpy.ndarray
-│   │   # Output:
-│   │   #   model
-│   │   #   training_time_seconds
-│   │   #
-│   │   # predict_price(model, X)
-│   │   # Input:
-│   │   #   model
-│   │   #   X: numpy.ndarray
-│   │   # Output:
-│   │   #   predictions: numpy.ndarray
-│   │   #
-│   │   # File phải có CODE MẪU.
-│
-│   ├── mlp.py
-│   │   # Owner: TV3
-│   │   #
-│   │   # Nhiệm vụ:
-│   │   # - định nghĩa MLP PyTorch
-│   │   # - training
-│   │   # - prediction
-│   │   #
-│   │   # Input:
-│   │   # data/processed/X_train.npy
-│   │   # data/processed/y_train.npy
-│   │   # data/processed/X_val.npy
-│   │   # data/processed/y_val.npy
-│   │   #
-│   │   # Class CỐ ĐỊNH:
-│   │   #
-│   │   # HousePriceMLP(
-│   │   #     input_dim,
-│   │   #     hidden_dims=(256,128,64),
-│   │   #     dropout=0.20
-│   │   # )
-│   │   #
-│   │   # Hàm CỐ ĐỊNH:
-│   │   #
-│   │   # train_mlp(
-│   │   #     X_train,
-│   │   #     y_train,
-│   │   #     X_val,
-│   │   #     y_val,
-│   │   #     epochs=100,
-│   │   #     batch_size=64,
-│   │   #     lr=1e-3,
-│   │   #     patience=15,
-│   │   #     seed=42
-│   │   # )
-│   │   #
-│   │   # Output:
-│   │   #   model
-│   │   #   history
-│   │   #   training_time_seconds
-│   │   #   device
-│   │   #
-│   │   # predict_mlp(model, X, device=None)
-│   │   # Output:
-│   │   #   numpy.ndarray
-│   │   #
-│   │   # File phải có CODE MẪU.
-│
-│   └── evaluation.py
-│       # Owner: TV4
-│       #
-│       # Nhiệm vụ:
-│       # - tính metrics
-│       # - tổng hợp kết quả
-│       # - lưu model comparison
-│       #
-│       # Hàm CỐ ĐỊNH:
-│       #
-│       # rmsle(y_true, y_pred)
-│       # Input:
-│       #   numpy.ndarray
-│       # Output:
-│       #   float
-│       #
-│       # regression_metrics(y_true, y_pred)
-│       # Input:
-│       #   y_true: numpy.ndarray
-│       #   y_pred: numpy.ndarray
-│       # Output:
-│       #   {
-│       #       "RMSLE": float,
-│       #       "RMSE": float,
-│       #       "MAE": float,
-│       #       "R2": float
-│       #   }
-│       #
-│       # save_model_results(rows, path="results/model_results.csv")
-│       # Input:
-│       #   rows: list[dict]
-│       #   path: str
-│       # Output:
-│       #   CSV file
-│       #
-│       # File phải có CODE MẪU.
-│
+│   ├── preprocessing.py              # Hàm tiền xử lý
+│   ├── ml_models.py                  # Các mô hình ML
+│   ├── mlp.py                        # Mô hình MLP
+│   └── evaluation.py                 # Đánh giá mô hình
 │
 ├── experiments/
-│   # Lưu kết quả của các lần thử nghiệm.
-│   # Không phải source code.
-│   # Dùng để theo dõi quá trình model development.
-│
-│   ├── experiment_log.xlsx
-│   │   # Bảng ghi lại các experiment của cả nhóm.
-│   #
-│   # Các cột cố định:
-│   # Experiment
-│   # Member
-│   # Model
-│   # Parameters
-│   # RMSLE
-│   # RMSE
-│   # MAE
-│   # R2
-│   # Training Time
-│   # Kaggle Score
-│   # Notes
-│   #
-│   # Mỗi experiment đáng kể phải được ghi lại.
-│
-│   ├── mlp_history.csv
-│   │   # Lịch sử training của MLP.
-│   # Ví dụ:
-│   # epoch, train_loss, val_loss
-│   # Dùng để vẽ learning curve.
-│   # Owner chính: TV3.
-│
-│   └── best_mlp.pt
-│       # Checkpoint của MLP tốt nhất.
-│       # Được lưu trong quá trình training.
-│       # Owner chính: TV3.
-│
+│   ├── experiment_log.xlsx           # Nhật ký thí nghiệm
+│   ├── mlp_history.csv               # Lịch sử train MLP
+│   └── best_mlp.pt                   # MLP tốt nhất
 │
 ├── results/
-│   # Kết quả cuối cùng của các model.
-│   # Chủ yếu do TV4 tổng hợp.
-│
-│   ├── model_results.csv
-│   │   # Bảng kết quả so sánh 6 model.
-│   #
-│   # Cột CỐ ĐỊNH:
-│   # model
-│   # RMSLE
-│   # RMSE
-│   # MAE
-│   # R2
-│   # training_time_seconds
-│   # kaggle_score
-│   # notes
-│   #
-│   # Phải có đúng 6 model.
-│
+│   ├── model_results.csv             # Kết quả 6 mô hình
 │   ├── predictions/
-│   │   # Chứa file prediction dùng cho Kaggle.
-│   │
-│   │   └── submission.csv
-│   │       # FILE SUBMISSION CUỐI CÙNG.
-│       # Kaggle sử dụng file này để chấm.
-│       #
-│       # Format BẮT BUỘC:
-│       #
-│       # Id,SalePrice
-│       #
-│       # Không có pandas index.
-│       # Số dòng phải tương ứng với test.csv.
-│       # Không đổi tên cột.
-│
-│   └── figures/
-│       # Chứa các biểu đồ kết quả dùng trong báo cáo.
-│       #
-│       # Ví dụ:
-│       # - model comparison
-│       # - metric comparison
-│       # - prediction/error visualization
-│       # - MLP result
-│       #
-│       # Không cần lưu mọi biểu đồ đã thử.
-│       # Chỉ giữ những hình thực sự dùng.
-│
+│   │   └── submission.csv            # File nộp Kaggle
+│   └── figures/                      # Biểu đồ kết quả
 │
 ├── reports/
-│   # Tài nguyên phục vụ báo cáo.
-│   # Báo cáo chính có thể đặt ở đây nếu nhóm muốn.
-│
-│   ├── figures/
-│   │   # Các hình sử dụng trong báo cáo.
-│   │   # Có thể lấy từ results/figures.
-│   │
-│   └── tables/
-│       # Các bảng sử dụng trong báo cáo.
-│       # Ví dụ:
-│       # - dataset summary
-│       # - preprocessing summary
-│       # - model comparison
-│       # - Kaggle result
-│
+│   ├── figures/                      # Hình dùng trong báo cáo
+│   └── tables/                       # Bảng dùng trong báo cáo
 │
 └── docs/
-    # Tài liệu QUY ƯỚC để các thành viên làm việc thống nhất.
-    # ĐÂY LÀ PHẦN RẤT QUAN TRỌNG ĐỂ TRÁNH XUNG ĐỘT CODE.
-    #
-    # Thành viên nên đọc docs trước khi code.
-    │
-    ├── INTERFACE_CONTRACT.md
-    │   # QUAN TRỌNG NHẤT.
-    # Quy định interface giữa các thành viên.
-    #
-    # Ghi rõ:
-    # - file nào đọc input nào;
-    # - hàm nào;
-    # - tên hàm;
-    # - tham số;
-    # - kiểu dữ liệu;
-    # - output;
-    # - thứ tự output;
-    # - tên metric;
-    # - format submission.
-    #
-    # Nếu muốn thay đổi interface → phải thống nhất cả nhóm.
-    #
-    │
-    ├── TEAM_ASSIGNMENT.md
-    │   # Phân công công việc 4 thành viên.
-    #
-    # Ghi rõ:
-    # - TV1 làm gì;
-    # - TV2 làm gì;
-    # - TV3 làm gì;
-    # - TV4 làm gì;
-    # - phần báo cáo mỗi người phụ trách;
-    # - thời gian 1 tuần.
-    #
-    │
-    ├── FILE_OWNERSHIP.md
-    │   # Quy định OWNER của từng file.
-    #
-    # Mục đích:
-    # tránh hai thành viên cùng sửa một file.
-    #
-    # Ví dụ:
-    # TV1 → preprocessing.py
-    # TV2 → ml_models.py
-    # TV3 → mlp.py
-    # TV4 → evaluation.py
-    #
-    # Thành viên khác chỉ review,
-    # không tự ý sửa trực tiếp.
-    #
-    │
-    ├── CRISP_DM.md
-    │   # Hướng dẫn cấu trúc báo cáo theo CRISP-DM.
-    #
-    # Gồm:
-    # 1. Business Understanding
-    # 2. Data Understanding
-    # 3. Data Preparation
-    # 4. Modeling
-    # 5. Evaluation
-    # 6. Deployment / Kaggle
-    # 7. Conclusion
-    #
-    # Báo cáo phải ngắn gọn vì project chỉ có 1 tuần.
-    #
-    │
-    ├── REPORT_STRUCTURE.md
-    │   # Cấu trúc báo cáo cuối cùng.
-    #
-    # Phân chia:
-    # TV1 → Business + Data Understanding + Data Preparation
-    # TV2 → Modeling – 5 ML
-    # TV3 → Modeling – MLP
-    # TV4 → Evaluation + Kaggle
-    # Cả nhóm → Conclusion + References + review.
-    #
-    │
-    └── WORKFLOW.md
-        # Quy trình làm việc trong 1 tuần.
-        #
-        # Mục tiêu:
-        # 4 thành viên có thể làm song song.
-        #
-        # TV1 không cần chờ TV2.
-        # TV2 không cần chờ TV3.
-        # TV3 không cần chờ TV1.
-        # TV4 có thể dựng evaluation framework trước.
-        #
-        # Khi integration:
-        # tất cả phải tuân thủ INTERFACE_CONTRACT.
+    ├── INTERFACE_CONTRACT.md         # Quy ước giao tiếp giữa file
+    ├── TEAM_ASSIGNMENT.md            # Phân công thành viên
+    ├── FILE_OWNERSHIP.md             # Người phụ trách file
+    ├── CRISP_DM.md                   # Khung CRISP-DM
+    ├── REPORT_STRUCTURE.md           # Cấu trúc báo cáo
+    └── WORKFLOW.md                   # Quy trình làm việc
 ```
 
 
