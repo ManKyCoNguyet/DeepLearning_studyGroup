@@ -1,0 +1,13 @@
+project_name: lab02_house_price
+data_dir: data/raw
+processed_dir: data/processed
+validation_size: 0.2
+random_state: 42
+target: SalePrice
+mlp:
+  hidden_dims: [256, 128, 64]
+  dropout: 0.20
+  epochs: 100
+  batch_size: 64
+  lr: 0.001
+  patience: 15
