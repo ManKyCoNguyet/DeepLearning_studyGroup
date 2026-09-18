@@ -53,64 +53,64 @@ SalePrice là biến liên tục → đây là bài toán Regression.
 ```
 lab02_house_price/
 │
-├── README.md                         # Hướng dẫn tổng quan
-├── PROJECT_SPEC.md                   # Yêu cầu & quy ước dự án
-├── requirements.txt                  # Thư viện cần cài
-├── .gitignore                        # File bỏ qua khi dùng Git
-├── .env.example                      # Mẫu biến môi trường
+├── README.md                         # File chung — Nhóm trưởng
+├── PROJECT_SPEC.md                   # File chung — Nhóm trưởng
+├── requirements.txt                  # File chung — Nhóm trưởng
+├── .gitignore                        # File chung — Nhóm trưởng
+├── .env.example                      # File chung — Nhóm trưởng
 │
 ├── configs/
-│   └── config.yaml                   # Cấu hình chung
+│   └── config.yaml                   # File chung — Nhóm trưởng
 │
 ├── data/
 │   ├── raw/
-│   │   ├── train.csv                 # Dữ liệu huấn luyện
-│   │   └── test.csv                  # Dữ liệu kiểm tra
+│   │   ├── train.csv                 # Dữ liệu — TV1
+│   │   └── test.csv                  # Dữ liệu — TV1
 │   │
-│   └── processed/
-│       ├── X_train.npy               # X train
-│       ├── X_val.npy                 # X validation
-│       ├── y_train.npy               # y train
-│       ├── y_val.npy                 # y validation
-│       ├── X_test.npy                # X test
-│       ├── preprocessor.joblib       # Bộ tiền xử lý
-│       └── feature_names.json        # Tên đặc trưng
+│   └── processed/                    # Dữ liệu sau tiền xử lý — TV1
+│       ├── X_train.npy
+│       ├── X_val.npy
+│       ├── y_train.npy
+│       ├── y_val.npy
+│       ├── X_test.npy
+│       ├── preprocessor.joblib
+│       └── feature_names.json
 │
 ├── notebooks/
-│   ├── 01_data_understanding.ipynb   # Khám phá dữ liệu
-│   ├── 02_preprocessing.ipynb        # Tiền xử lý dữ liệu
-│   ├── 03_ml_models.ipynb            # 5 mô hình ML
-│   ├── 04_mlp_pytorch.ipynb          # MLP bằng PyTorch
-│   └── 05_kaggle_submission.ipynb    # Đánh giá & nộp Kaggle
+│   ├── 01_data_understanding.ipynb   # Khám phá dữ liệu — TV1
+│   ├── 02_preprocessing.ipynb        # Tiền xử lý — TV1
+│   ├── 03_ml_models.ipynb            # 5 mô hình ML — TV2
+│   ├── 04_mlp_pytorch.ipynb          # MLP PyTorch + W&B — TV3
+│   └── 05_kaggle_submission.ipynb    # Evaluation + Kaggle — TV4
 │
 ├── src/
-│   ├── preprocessing.py              # Hàm tiền xử lý
-│   ├── ml_models.py                  # Các mô hình ML
-│   ├── mlp.py                        # Mô hình MLP
-│   └── evaluation.py                 # Đánh giá mô hình
+│   ├── preprocessing.py              # Tiền xử lý — TV1
+│   ├── ml_models.py                  # 5 mô hình ML — TV2
+│   ├── mlp.py                        # MLP PyTorch — TV3
+│   └── evaluation.py                 # Đánh giá — TV4
 │
 ├── experiments/
-│   ├── experiment_log.xlsx           # Nhật ký thí nghiệm
-│   ├── mlp_history.csv               # Lịch sử train MLP
-│   └── best_mlp.pt                   # MLP tốt nhất
+│   ├── experiment_log.xlsx           # Nhật ký thí nghiệm — TV4
+│   ├── mlp_history.csv               # Lịch sử train — TV3
+│   └── best_mlp.pt                   # MLP tốt nhất — TV3
 │
 ├── results/
-│   ├── model_results.csv             # Kết quả 6 mô hình
+│   ├── model_results.csv             # Kết quả mô hình — TV4
 │   ├── predictions/
-│   │   └── submission.csv            # File nộp Kaggle
-│   └── figures/                      # Biểu đồ kết quả
+│   │   └── submission.csv            # File nộp Kaggle — TV4
+│   └── figures/                      # Biểu đồ kết quả — TV4
 │
 ├── reports/
-│   ├── figures/                      # Hình dùng trong báo cáo
-│   └── tables/                       # Bảng dùng trong báo cáo
+│   ├── figures/                      # Hình báo cáo — ALL
+│   └── tables/                       # Bảng báo cáo — ALL
 │
 └── docs/
-    ├── INTERFACE_CONTRACT.md         # Quy ước giao tiếp giữa file
-    ├── TEAM_ASSIGNMENT.md            # Phân công thành viên
-    ├── FILE_OWNERSHIP.md             # Người phụ trách file
-    ├── CRISP_DM.md                   # Khung CRISP-DM
-    ├── REPORT_STRUCTURE.md           # Cấu trúc báo cáo
-    └── WORKFLOW.md                   # Quy trình làm việc
+    ├── INTERFACE_CONTRACT.md         # File chung — Nhóm trưởng
+    ├── TEAM_ASSIGNMENT.md            # File chung — Nhóm trưởng
+    ├── FILE_OWNERSHIP.md             # File chung — Nhóm trưởng
+    ├── CRISP_DM.md                   # File chung — Nhóm trưởng
+    ├── REPORT_STRUCTURE.md            # File chung — Nhóm trưởng
+    └── WORKFLOW.md                   # File chung — Nhóm trưởng
 ```
 
 
