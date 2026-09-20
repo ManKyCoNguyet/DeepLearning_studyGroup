@@ -1,0 +1,13 @@
+seed: 42
+data:
+  train: data/raw/train.csv
+  test: data/raw/test.csv
+  processed_dir: data/processed
+validation:
+  size: 0.30
+  random_state: 1
+experiment:
+  dir: experiments/titanic_mlp_v1
+wandb:
+  mode: disabled
+  project: titanic-pytorch
