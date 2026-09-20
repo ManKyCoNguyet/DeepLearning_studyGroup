@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 
 class TitanicMLP(nn.Module):
-    """Simple MLP for Titanic binary classification."""
+    """MLP đơn giản cho bài toán phân loại Titanic."""
 
     def __init__(self, input_dim, hidden_dims=(64, 32), dropout=0.2):
         super().__init__()
@@ -36,7 +36,7 @@ def train_mlp(
     patience=10,
     seed=42,
 ):
-    """Train MLP and return model plus training history."""
+    """Train MLP; trả về model tốt nhất và history."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)

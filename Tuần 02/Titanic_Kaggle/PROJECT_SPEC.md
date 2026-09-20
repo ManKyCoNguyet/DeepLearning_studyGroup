@@ -1,21 +1,56 @@
-# Project Specification
+# ĐẶC TẢ DỰ ÁN TITANIC
 
-## Problem
-Predict whether a Titanic passenger survived (`Survived`: 0/1).
+## 1. Bài toán
+Dự đoán `Survived` của hành khách Titanic bằng các mô hình Machine Learning và MLP PyTorch.
 
-## Dataset
-Kaggle Titanic: Machine Learning from Disaster.
+## 2. Input
+- `data/raw/train.csv`
+- `data/raw/test.csv`
 
-## Evaluation
-Accuracy, Precision, Recall, F1, ROC-AUC, Training Time.
+## 3. Feature cơ bản
+- PassengerId
+- Pclass
+- Sex
+- Age
+- SibSp
+- Parch
+- Fare
+- Embarked
 
-## Team
-4 members.
+Có thể tạo:
+- FamilySize
+- IsAlone
 
-## Main deliverables
-1. Reproducible preprocessing
-2. Multiple representative ML models
-3. PyTorch MLP
-4. Model comparison
-5. Kaggle submission
-6. LaTeX report
+## 4. Target
+`Survived`
+
+## 5. Validation
+Sử dụng train/validation split có `stratify=y`, random seed cố định.
+
+## 6. Interface
+### data_loader.py
+`load_train_data(path) -> pd.DataFrame`
+`load_test_data(path) -> pd.DataFrame`
+
+### preprocessing.py
+`add_features(df) -> pd.DataFrame`
+`build_preprocessor(...) -> ColumnTransformer`
+
+### evaluation.py
+`evaluate_model(y_true, y_pred, y_prob=None, training_time=None) -> dict`
+
+### ml_models.py
+`build_models(seed=42) -> dict[str, estimator]`
+
+### mlp.py
+`TitanicMLP(input_dim, hidden_dims=(64, 32), dropout=0.2)`
+`train_mlp(...) -> (model, history)`
+
+## 7. Kết quả
+`results/model_results.csv`
+
+Các checkpoint/history/config:
+`experiments/`
+
+Prediction:
+`results/predictions/submission.csv`

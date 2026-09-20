@@ -1,4 +1,3 @@
-import time
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -9,18 +8,13 @@ from sklearn.metrics import (
 
 
 def evaluate_model(y_true, y_pred, y_prob=None, training_time=None):
-    """Calculate common binary-classification metrics."""
+    """Tính các metric cho bài toán binary classification."""
     result = {
         "accuracy": accuracy_score(y_true, y_pred),
         "precision": precision_score(y_true, y_pred, zero_division=0),
         "recall": recall_score(y_true, y_pred, zero_division=0),
         "f1": f1_score(y_true, y_pred, zero_division=0),
+        "roc_auc": roc_auc_score(y_true, y_prob) if y_prob is not None else None,
+        "training_time_seconds": training_time,
     }
-
-    if y_prob is not None:
-        result["roc_auc"] = roc_auc_score(y_true, y_prob)
-    else:
-        result["roc_auc"] = None
-
-    result["training_time_seconds"] = training_time
     return result

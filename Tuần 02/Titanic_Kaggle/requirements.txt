@@ -9,3 +9,4 @@ torch
 wandb
 xgboost
 jupyter
+nbformat

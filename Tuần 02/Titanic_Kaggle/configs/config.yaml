@@ -12,9 +12,8 @@ training:
   random_state: 42
 
 metrics:
-  classification:
-    - accuracy
-    - precision
-    - recall
-    - f1
-    - roc_auc
+  - accuracy
+  - precision
+  - recall
+  - f1
+  - roc_auc

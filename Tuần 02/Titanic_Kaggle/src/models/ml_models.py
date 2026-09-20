@@ -6,13 +6,11 @@ from sklearn.svm import SVC
 
 
 def build_models(seed=42):
-    """Return the project's representative ML models."""
+    """Khởi tạo các mô hình ML chính của project."""
     return {
         "logistic_regression": LogisticRegression(max_iter=1000, random_state=seed),
         "knn": KNeighborsClassifier(n_neighbors=5),
-        "decision_tree": DecisionTreeClassifier(
-            max_depth=5, random_state=seed
-        ),
+        "decision_tree": DecisionTreeClassifier(max_depth=5, random_state=seed),
         "random_forest": RandomForestClassifier(
             n_estimators=200, random_state=seed
         ),

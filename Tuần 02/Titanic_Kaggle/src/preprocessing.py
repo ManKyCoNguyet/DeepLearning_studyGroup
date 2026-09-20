@@ -5,26 +5,20 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-DEFAULT_NUMERIC = ["Age", "SibSp", "Parch", "Fare"]
-DEFAULT_CATEGORICAL = ["Pclass", "Sex", "Embarked"]
+NUMERIC_FEATURES = ["Age", "SibSp", "Parch", "Fare", "FamilySize", "IsAlone"]
+CATEGORICAL_FEATURES = ["Pclass", "Sex", "Embarked"]
 
 
 def add_features(df):
-    """Create simple Titanic feature-engineering variables."""
+    """Tạo feature cơ bản cho dữ liệu Titanic."""
     data = df.copy()
     data["FamilySize"] = data["SibSp"] + data["Parch"] + 1
     data["IsAlone"] = (data["FamilySize"] == 1).astype(int)
     return data
 
 
-def build_preprocessor(
-    numeric_features=None,
-    categorical_features=None,
-):
-    """Build a reusable sklearn preprocessing pipeline."""
-    numeric_features = numeric_features or DEFAULT_NUMERIC + ["FamilySize", "IsAlone"]
-    categorical_features = categorical_features or DEFAULT_CATEGORICAL
-
+def build_preprocessor():
+    """Tạo pipeline xử lý missing value, scaling và one-hot encoding."""
     numeric_pipe = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
@@ -36,6 +30,6 @@ def build_preprocessor(
     ])
 
     return ColumnTransformer([
-        ("num", numeric_pipe, numeric_features),
-        ("cat", categorical_pipe, categorical_features),
+        ("num", numeric_pipe, NUMERIC_FEATURES),
+        ("cat", categorical_pipe, CATEGORICAL_FEATURES),
     ])
