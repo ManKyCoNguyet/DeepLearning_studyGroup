@@ -31,12 +31,16 @@ def preprocess_and_split(
     validation_size=0.2,
     random_state=42,
 ):
-    # TODO TV1: review target transformation and domain-specific missing rules.
     target = "SalePrice"
-    X = train_df.drop(columns=[target])
+    
+    # 1. HOÀN THIỆN PREPROCESSING
+    cols_to_drop = ['Id', 'Alley', 'PoolQC', 'Fence', 'MiscFeature']
+    
+    X = train_df.drop(columns=[target] + [c for c in cols_to_drop if c in train_df.columns])
     y = train_df[target].to_numpy()
-    X_test = test_df.copy()
+    X_test = test_df.drop(columns=[c for c in cols_to_drop if c in test_df.columns]).copy()
 
+    # 2. KIỂM TRA LEAKAGE
     X_train_df, X_val_df, y_train, y_val = train_test_split(
         X, y, test_size=validation_size, random_state=random_state
     )
@@ -62,6 +66,7 @@ def preprocess_and_split(
     X_val = preprocessor.transform(X_val_df)
     X_test_out = preprocessor.transform(X_test)
 
+
     out = Path(processed_dir)
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "X_train.npy", X_train)
@@ -74,11 +79,3 @@ def preprocess_and_split(
     (out / "feature_names.json").write_text(json.dumps(feature_names, ensure_ascii=False, indent=2))
 
     return X_train, X_val, y_train, y_val, X_test_out, preprocessor
-
-def load_processed_data(processed_dir="data/processed"):
-    d = Path(processed_dir)
-    return (
-        np.load(d/"X_train.npy"), np.load(d/"X_val.npy"),
-        np.load(d/"y_train.npy"), np.load(d/"y_val.npy"),
-        np.load(d/"X_test.npy"),
-    )
