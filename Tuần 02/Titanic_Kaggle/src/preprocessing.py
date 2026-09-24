@@ -1,22 +1,88 @@
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 
-FEATURES = ["Pclass", "Sex", "Age", "SibSp", "Parch", "Fare", "Embarked"]
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.model_selection import train_test_split
+
+
 DROP = ["PassengerId", "Name", "Ticket", "Cabin"]
 
-def preprocess_titanic(df):
-    data = df.copy()
-    data["Age"] = data["Age"].fillna(data["Age"].mean())
-    data["Fare"] = data["Fare"].fillna(data["Fare"].mean())
-    if "Embarked" in data.columns:
-        data["Embarked"] = data["Embarked"].fillna(data["Embarked"].mode()[0])
-    data = pd.get_dummies(data, columns=["Sex", "Embarked", "Pclass"], drop_first=True, dtype=int)
-    return data.drop(columns=[c for c in DROP if c in data.columns], errors="ignore")
 
-def split_and_scale(X, y, test_size=0.30, random_state=1):
-    X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=test_size, random_state=random_state, stratify=y)
-    scaler = StandardScaler()
-    X_train_s = scaler.fit_transform(X_train)
-    X_val_s = scaler.transform(X_val)
-    return X_train_s, X_val_s, y_train, y_val, scaler
+def add_features(df):
+    """
+    Feature engineering cơ bản cho Titanic.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Dữ liệu Titanic gốc.
+
+    Returns
+    -------
+    pd.DataFrame
+        DataFrame sau khi loại bỏ các cột không sử dụng.
+    """
+    data = df.copy()
+
+    data = data.drop(
+        columns=[col for col in DROP if col in data.columns],
+        errors="ignore"
+    )
+
+    return data
+
+
+def build_preprocessor():
+    """
+    Xây dựng preprocessing pipeline.
+
+    Returns
+    -------
+    ColumnTransformer
+        Pipeline xử lý numerical và categorical features.
+    """
+
+    numerical_features = [
+        "Pclass",
+        "Age",
+        "SibSp",
+        "Parch",
+        "Fare"
+    ]
+
+    categorical_features = [
+        "Sex",
+        "Embarked"
+    ]
+
+    numerical_pipeline = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="mean")),
+            ("scaler", StandardScaler()),
+        ]
+    )
+
+    categorical_pipeline = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            (
+                "onehot",
+                OneHotEncoder(
+                    drop="first",
+                    handle_unknown="ignore",
+                    sparse_output=False
+                ),
+            ),
+        ]
+    )
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("num", numerical_pipeline, numerical_features),
+            ("cat", categorical_pipeline, categorical_features),
+        ]
+    )
+
+    return preprocessor
