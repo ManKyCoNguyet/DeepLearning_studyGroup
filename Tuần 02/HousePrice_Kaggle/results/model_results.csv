@@ -1,1 +1,11 @@
-model,RMSLE,RMSE,MAE,R2,training_time_seconds,kaggle_score,notes
+Model,RMSLE,RMSE,MAE,R2,Training Time,Kaggle Score
+LinearRegression(),0.187364,29477.0048,18284.8963,0.88672,0.096981,0.3644
+DecisionTreeRegressor(random_state=42),0.218526,41853.0127,27668.2911,0.77163,0.070929,0.21463
+"RandomForestRegressor(n_estimators=300, random_state=42, n_jobs=-1)",0.152359,28572.8488,17467.5722,0.893563,3.743435,0.14945
+"GradientBoostingRegressor(n_estimators=300, learning_rate=0.03, random_state=42)",0.13851,26884.666,16793.3973,0.905769,3.914675,0.13883
+"XGBRegressor(n_estimators=500, learning_rate=0.03, random_state=42)",0.142851,26014.4981,16265.5938,0.91177,2.71846,0.14043
+"DecisionTreeRegressor('max_depth': 25, 'min_samples_leaf': 8, 'min_samples_split': 20, 'random_state': 42)",0.18966,38812.68,24154.41,0.8036,0.0869,0.21463
+"RandomForestRegressor(('max_depth': 20, 'min_samples_leaf': 1, 'min_samples_split': 5, 'n_estimators': 100, 'n_jobs': -1, 'random_state': 42}",0.15415,29112.21,17552.97,0.88951,1.6279,0.14945
+"GradientBoostingRegressor('learning_rate': 0.05, 'max_depth': 5, 'min_samples_leaf': 4, 'min_samples_split': 15, 'n_estimators': 400, 'random_state': 42, 'subsample': 1.0)",0.14075,25640.09,16083.25,0.91429,10.301,0.13883
+"XGBRegressor('colsample_bytree': 0.7, 'learning_rate': 0.1, 'max_depth': 4, 'min_child_weight': 3, 'n_estimators': 100, 'n_jobs': None, 'random_state': 42, 'subsample': 0.8)",0.13593,25339,16443.67,0.91629,0.372,0.14043
+"MLP (PyTorch, log1p target, early stopping)",0.1867505681186526,34670.42543725127,24773.1328125,0.8432871699333191,1.5030005000298843,
