@@ -13,32 +13,32 @@ Dự án xây dựng và đánh giá mô hình **Multi-Layer Perceptron (MLP)** 
 
 ## 2. Bài toán
 
-Mô hình nhận hai biến đầu vào \(x_1, x_2\) và dự đoán giá trị đầu ra \(y\):
+Mô hình nhận hai biến đầu vào $x_1, x_2$ và dự đoán giá trị đầu ra $y$:
 
-\[
+$$
 f:\mathbb{R}^{2}\rightarrow\mathbb{R}
-\]
+$$
 
 Dữ liệu được sinh trong miền:
 
-- \(x_1 \in [-2,2]\)
-- \(x_2 \in [-4,4]\)
+- $x_1 \in [-2,2]$
+- $x_2 \in [-4,4]$
 
 Tham số Gaussian được sử dụng theo cấu hình bài tập:
 
-[
+$$
 \mu =
 \begin{bmatrix}
-0\
+0 \\
 0
 \end{bmatrix},
 \qquad
 C =
 \begin{bmatrix}
-0.3 & -0.5\
+0.3 & -0.5 \\
 -0.5 & 2.0
 \end{bmatrix}
-]
+$$
 
 Trong đó, \(C\) là ma trận hiệp phương sai. Công thức tính \(y\) cụ thể được triển khai trong `src/data/gaussian.py`.
 
