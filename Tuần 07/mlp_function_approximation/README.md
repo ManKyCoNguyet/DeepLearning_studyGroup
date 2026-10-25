@@ -207,23 +207,23 @@ Các điều kiện còn lại cần được quy định rõ trong cấu hình 
 
 Chỉ số đánh giá chính là Mean Squared Error (MSE):
 
-\[
+$$
 \operatorname{MSE}
 =\frac{1}{N}\sum_{i=1}^{N}(y_i-\hat y_i)^2
-\]
+$$
 
 Có thể bổ sung Mean Absolute Error (MAE):
 
-\[
+$$
 \operatorname{MAE}
 =\frac{1}{N}\sum_{i=1}^{N}|y_i-\hat y_i|
-\]
+$$
 
 hoặc Root Mean Squared Error (RMSE):
 
-\[
+$$
 \operatorname{RMSE}=\sqrt{\operatorname{MSE}}
-\]
+$$
 
 Các kết quả cần được tính trên tập test độc lập sau khi lựa chọn mô hình bằng validation.
 
