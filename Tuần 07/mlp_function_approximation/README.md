@@ -176,9 +176,9 @@ Dự án tổ chức ba nhóm thí nghiệm. Trong mỗi nhóm, cần giữ các
 
 Khảo sát các kích thước:
 
-\[
-N\in\{200,400,600,\ldots,2000\}
-\]
+$$
+N \in \{200, 400, 600, \ldots, 2000\}
+$$
 
 Các tập con được lấy từ `train_pool.csv`. Mục tiêu là phân tích ảnh hưởng của số lượng mẫu huấn luyện đến khả năng tổng quát hóa của mô hình.
 
