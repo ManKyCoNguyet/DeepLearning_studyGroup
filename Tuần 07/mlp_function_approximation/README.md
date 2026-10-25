@@ -26,14 +26,19 @@ Dữ liệu được sinh trong miền:
 
 Tham số Gaussian được sử dụng theo cấu hình bài tập:
 
-\[
-\mu=\begin{bmatrix}0\\0\end{bmatrix},
+[
+\mu =
+\begin{bmatrix}
+0\
+0
+\end{bmatrix},
 \qquad
-C=\begin{bmatrix}
-0.3 & -0.5\\
--0.5 & 2
+C =
+\begin{bmatrix}
+0.3 & -0.5\
+-0.5 & 2.0
 \end{bmatrix}
-\]
+]
 
 Trong đó, \(C\) là ma trận hiệp phương sai. Công thức tính \(y\) cụ thể được triển khai trong `src/data/gaussian.py`.
 
