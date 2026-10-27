@@ -1,7 +1,4 @@
 """Runner cho thực nghiệm C: Thực nghiệm C: thay số tầng ẩn C=1..4; giữ quy tắc width và siêu tham số còn lại cố định."""
-
-"""Runner thực nghiệm độ sâu (Depth): C = 1..4 hidden layers với số neuron cố định mỗi tầng."""
-
 from __future__ import annotations
 from pathlib import Path
 import pandas as pd
