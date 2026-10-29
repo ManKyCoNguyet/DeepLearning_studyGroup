@@ -1,8 +1,5 @@
 {
   "seed": 42,
-  "train_pool_size": 2000,
-  "validation_size": 400,
-  "test_size": 100,
   "input_dim": 2,
   "output_dim": 1,
   "hidden_dims": [64, 64],
@@ -13,5 +10,4 @@
   "epochs": 300,
   "patience": 30,
   "device": "cpu",
-  "experiment_seeds": [42, 123, 2026]
 }
