@@ -1,7 +1,5 @@
-"""Runner cho thực nghiệm B: Thực nghiệm B: MLP một tầng ẩn; thay số neuron B=1..10; giữ các điều kiện khác cố định."""
-
 """Thực nghiệm B: Khảo sát ảnh hưởng của số nơ ron tầng ẩn"""
-def run_experiment_b(
+def run_experiment_b( 
     train_pool_path: str | Path = "train_pool.csv",
     val_path: str | Path = "val.csv",
     test_path: str | Path = "test.csv",
@@ -31,8 +29,11 @@ def run_experiment_b(
     X_test = test_df[["x1", "x2"]].values
     y_test = test_df["y"].values
 
-    # Nạp toàn bộ pool train để cắt theo kích thước A
+    # Nạp toàn bộ pool train và khởi tạo train_loader
     train_pool_df = pd.read_csv(train_pool_path)
+    X_tr = torch.tensor(train_pool_df[["x1", "x2"]].values, dtype=torch.float32)
+    y_tr = torch.tensor(train_pool_df[["y"]].values, dtype=torch.float32)
+    train_loader = DataLoader(TensorDataset(X_tr, y_tr), batch_size=64, shuffle=True)
 
     if base_config is None:
         base_config = {
@@ -49,10 +50,10 @@ def run_experiment_b(
     print("-" * 65)
 
     for b in widths:
-        # Khởi tạo mô hình với số hidden units bằng b
-        model = GaussianMLP(hidden_dim=b)
-        
-        # Đường dẫn lưu checkpoint riêng cho từng giá trị A
+        # Khởi tạo mô hình MLP với số hidden units của tầng ẩn duy nhất bằng b
+        model = MLP(hidden_dims=(b,))
+
+        # Đường dẫn lưu checkpoint riêng cho từng giá trị B
         ckpt_path = Path(f"checkpoints/exp_b_size_{b}.pt")
 
         # Huấn luyện mô hình
@@ -80,21 +81,21 @@ def run_experiment_b(
         print(f"{b:<10} | {metrics['mse']:<12.6f} | {metrics['mae']:<12.6f} | {metrics['rmse']:<12.6f} | {run_record['best_epoch']:<10}")
     # Tạo DataFrame tổng hợp kết quả
     results_df = pd.DataFrame(results)
-    
+
     # Lưu kết quả ra file CSV
     output_csv = "exp_b_runs.csv"
     results_df.to_csv(output_csv, index=False)
     print("-" * 65)
-    print(f"Đã lưu bảng kết quả thực nghiệm A vào file: {output_csv}")
+    print(f"Đã lưu bảng kết quả thực nghiệm B vào file: {output_csv}")
 
     return results_df
 
 
 if __name__ == "__main__":
     print("=== BẮT ĐẦU THỰC NGHIỆM ĐỘ RỘNG (WIDTH: B = 1..10) ===")
-    
+
     # Chạy runner với B từ 1 đến 10
     width_summary_table = run_experiment_b(widths=list(range(1, 11)))
-    
+
     print("\n--- BẢNG SO SÁNH KẾT QUẢ (MSE / MAE / RMSE) ---")
     print(width_summary_table.to_markdown(index=False))
