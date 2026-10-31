@@ -235,10 +235,10 @@ MLP-Exercise/
 
 | Thành viên | Nhiệm vụ chính |
 | --- | --- |
-| **Thành viên 1** | Xây dựng hàm Gaussian, sinh và quản lý dữ liệu. |
-| **Thành viên 2** | Lập trình kiến trúc MLP, quy trình Training/Validation, lưu checkpoint. |
-| **Thành viên 3** | Triển khai thực nghiệm (A, B, C), tính toán metrics và phân tích. |
-| **Thành viên 4** | Tích hợp hệ thống, kiểm thử, trực quan hóa và viết báo cáo. |
+| **Trương Tuyết Nghi** | Tạo dữ liệu Gaussian 2D, chia tập train/validation/test và kiểm tra dữ liệu. |
+| **Lê Thành Danh** | Xây dựng mô hình MLP và quy trình huấn luyện, validation, early stopping và lưu checkpoint. |
+| **Nguyễn Đăng Tiến** | Thực hiện thực nghiệm A/B/C, lưu log và phân tích kết quả. |
+| **Bùi Thị Mai Phương** | Trưởng nhóm. Xây dựng biểu đồ trực quan hóa, so sánh dự đoán với giá trị thực tế và bề mặt Gaussian. |
 
 ---
 
