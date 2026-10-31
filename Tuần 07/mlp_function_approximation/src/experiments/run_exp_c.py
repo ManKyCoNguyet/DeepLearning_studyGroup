@@ -1,33 +1,5 @@
-"""Runner cho thực nghiệm C: Thực nghiệm C: thay số tầng ẩn C=1..4; giữ quy tắc width và siêu tham số còn lại cố định."""
-from __future__ import annotations
-from pathlib import Path
-import pandas as pd
-import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader, TensorDataset
-
-
-class VariableDepthMLP(nn.Module):
-    """Mô hình MLP với số hidden layers thay đổi (C) và số neuron mỗi tầng cố định (hidden_dim)."""
-    def __init__(self, depth: int, hidden_dim: int = 32):
-        super().__init__()
-        layers = [nn.Linear(2, hidden_dim), nn.Tanh()]
-        
-        # Thêm các tầng ẩn tiếp theo nếu depth (C) > 1
-        for _ in range(depth - 1):
-            layers.append(nn.Linear(hidden_dim, hidden_dim))
-            layers.append(nn.ReLU())
-            
-        # Tầng đầu ra cuối cùng
-        layers.append(nn.Linear(hidden_dim, 1))
-        
-        self.net = nn.Sequential(*layers)
-
-    def forward(self, x):
-        return self.net(x)
-
-
-def run_depth_experiment(
+"""Runner thực nghiệm độ sâu (Depth): C = 1..4 hidden layers với số neuron cố định mỗi tầng."""
+def run_depth_experiment( 
     train_path: str | Path = "train_pool.csv",
     val_path: str | Path = "val.csv",
     test_path: str | Path = "test.csv",
@@ -36,7 +8,7 @@ def run_depth_experiment(
     config: dict | None = None
 ) -> pd.DataFrame:
     """Chạy thực nghiệm thay đổi số tầng ẩn C từ 1 đến 4 và đo thời gian huấn luyện."""
-    
+
     # 1. Nạp dữ liệu cố định
     train_df = pd.read_csv(train_path)
     val_df = pd.read_csv(val_path)
@@ -48,7 +20,7 @@ def run_depth_experiment(
             torch.tensor(train_df[["y"]].values, dtype=torch.float32)
         ),
         batch_size=64, shuffle=True
-    )
+    ) 
     val_loader = DataLoader(
         TensorDataset(
             torch.tensor(val_df[["x1", "x2"]].values, dtype=torch.float32),
@@ -74,10 +46,10 @@ def run_depth_experiment(
     print("-" * 75)
 
     for c in depths:
-        # Khởi tạo mô hình mới với độ sâu c và số neuron baseline cố định
-        model = VariableDepthMLP(depth=c, hidden_dim=2)
+        # Khởi tạo mô hình mới với độ sâu c và số neuron baseline cố định (sử dụng tuple nhân bản)
+        model = MLP(hidden_dims=(hidden_dim,) * c)
         ckpt_path = Path(f"checkpoints/depth_c{c}.pt")
-        
+
         # Huấn luyện mô hình và ghi nhận thời gian từ train_one_run
         best_model, history = train_one_run(
             model=model,
@@ -120,6 +92,6 @@ def run_depth_experiment(
 if __name__ == "__main__":
     print("=== BẮT ĐẦU THỰC NGHIỆM ĐỘ SÂU (C = 1..4) ===")
     summary_df = run_depth_experiment(depths=[1, 2, 3, 4], hidden_dim=32)
-    
+
     print("\n--- BẢNG SO SÁNH KẾT QUẢ VÀ THỜI GIAN TRAIN ---")
     print(summary_df.to_markdown(index=False))

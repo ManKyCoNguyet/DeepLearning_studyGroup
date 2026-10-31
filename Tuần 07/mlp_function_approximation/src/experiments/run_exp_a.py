@@ -1,4 +1,3 @@
-"""Runner cho thực nghiệm A: Thực nghiệm A: thay số mẫu train 200, 400, ..., 2000; giữ kiến trúc và siêu tham số khác cố định."""
 """Thực nghiệm A: Khảo sát ảnh hưởng của kích thước tập train (A) đến hiệu năng mô hình."""
 
 from __future__ import annotations
@@ -60,14 +59,14 @@ def run_experiment_a(
     for size in train_sizes:
         # Cắt lấy A mẫu đầu tiên từ tập train pool
         subset_df = train_pool_df.iloc[:size]
-        
+
         X_tr = torch.tensor(subset_df[["x1", "x2"]].values, dtype=torch.float32)
         y_tr = torch.tensor(subset_df[["y"]].values, dtype=torch.float32)
         train_loader = DataLoader(TensorDataset(X_tr, y_tr), batch_size=64, shuffle=True)
 
-        # Khởi tạo lại mô hình mới cho mỗi run để đảm bảo độc lập
-        model = GaussianMLP(hidden_dim=2)
-        
+        # Khởi tạo lại mô hình mới cho mỗi run và sửa hidden_dims thành một tuple lặp được (2,)
+        model = MLP(hidden_dims=(2,))
+
         # Đường dẫn lưu checkpoint riêng cho từng giá trị A
         ckpt_path = Path(f"checkpoints/exp_a_size_{size}.pt")
 
@@ -98,9 +97,9 @@ def run_experiment_a(
 
     # Tạo DataFrame tổng hợp kết quả
     results_df = pd.DataFrame(results)
-    
-    # Lưu kết quả ra file CSV
-    output_csv = "experiment_a_results.csv"
+
+    # Lưu kết quả ra file CSV (khớp với tên file trong ô 8vjo1wdl5DbX)
+    output_csv = "exp_a_runs.csv"
     results_df.to_csv(output_csv, index=False)
     print("-" * 65)
     print(f"Đã lưu bảng kết quả thực nghiệm A vào file: {output_csv}")
@@ -112,14 +111,14 @@ def run_experiment_a(
 if __name__ == "__main__":
     # Đảm bảo bạn đã chạy sinh dữ liệu trước đó (để có train_pool.csv, val.csv, test.csv)
     # Nếu chưa, gọi hàm generate_and_save() tại đây.
-    
+
     print("=== BẮT ĐẦU THỰC NGHIỆM A: Khảo sát kích thước tập Train ===")
-    
+
     # Định nghĩa các mốc A theo yêu cầu
     A_sizes = [200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000]
-    
+
     # Chạy runner
     summary_table = run_experiment_a(train_sizes=A_sizes)
-    
+
     print("\n--- BẢNG KẾT QUẢ TỔNG HỢP (MSE / MAE / RMSE) ---")
     print(summary_table.to_markdown(index=False))
