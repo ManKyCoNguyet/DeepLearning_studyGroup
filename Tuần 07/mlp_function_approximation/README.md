@@ -47,7 +47,6 @@ Dự án xây dựng một quy trình thực nghiệm hoàn chỉnh, tập trung
 
 - Đối tượng: Bài toán hồi quy trên dữ liệu tổng hợp sinh từ hàm Gaussian hai chiều.
 - Trọng tâm: Cấu trúc MLP, dữ liệu huấn luyện và hiệu quả xấp xỉ.
-- Ngoài phạm vi: Triển khai trên dữ liệu thực tế, so sánh toàn diện với các kiến trúc Deep Learning khác.
 
 ---
 
