@@ -1,278 +1,246 @@
-# MLP for 2D Gaussian Function Approximation
 
-Dự án xây dựng và đánh giá mô hình **Multi-Layer Perceptron (MLP)** sử dụng PyTorch để xấp xỉ một hàm Gaussian hai chiều. Dự án tập trung khảo sát ảnh hưởng của kích thước dữ liệu huấn luyện, số neuron trên mỗi tầng ẩn và số tầng ẩn đến khả năng xấp xỉ hàm số của mô hình.
+# MLP for 2D Gaussian Function Approximation 
 
-## 1. Mục tiêu dự án
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-- Xây dựng mô hình MLP có kiến trúc linh hoạt bằng PyTorch.
-- Sinh dữ liệu từ hàm Gaussian 2D trong miền xác định.
-- Huấn luyện mô hình bằng thuật toán tối ưu phù hợp cho bài toán hồi quy.
-- Đánh giá chất lượng xấp xỉ trên tập kiểm tra độc lập.
-- Thực hiện các thí nghiệm có kiểm soát để phân tích ảnh hưởng của các yếu tố kiến trúc và dữ liệu.
-- Lưu cấu hình, lịch sử huấn luyện, kết quả đánh giá và biểu đồ để bảo đảm khả năng tái lập.
+> **Dự án nghiên cứu khả năng biểu diễn của Mạng nơ-ron truyền thẳng (Multi-Layer Perceptron - MLP) trong bài toán xấp xỉ hàm phi tuyến (2D Gaussian) bằng PyTorch.**
 
-## 2. Bài toán
+---
 
-Mô hình nhận hai biến đầu vào $x_1, x_2$ và dự đoán giá trị đầu ra $y$:
+##  Nội dung
 
-$$
-f:\mathbb{R}^{2}\rightarrow\mathbb{R}
-$$
+1. [Giới thiệu](#1-giới-thiệu)
+2. [Mục tiêu & Phạm vi](#2-mục-tiêu--phạm-vi)
+3. [Mô tả bài toán](#3-mô-tả-bài-toán)
+4. [Kiến trúc & Công nghệ](#4-kiến-trúc--công-nghệ)
+5. [Cài đặt & Thiết lập](#5-cài-đặt--thiết-lập)
+6. [Mô hình MLP & Huấn luyện](#6-mô-hình-mlp--huấn-luyện)
+7. [Thiết kế thực nghiệm](#7-thiết-kế-thực-nghiệm)
+8. [Đánh giá & Kết quả](#8-đánh-giá--kết-quả)
+9. [Cấu trúc thư mục](#9-cấu-trúc-thư-mục)
+10. [Nhóm thực hiện](#10-nhóm-thực-hiện)
 
-Dữ liệu được sinh trong miền:
+---
 
-- $x_1 \in [-2,2]$
-- $x_2 \in [-4,4]$
+## 1. Giới thiệu
 
-Tham số Gaussian được sử dụng theo cấu hình bài tập:
+Trong học máy, khả năng xấp xỉ hàm số (Function Approximation) là một trong những nền tảng quan trọng để nghiên cứu năng lực biểu diễn của mạng nơ-ron. Bài toán này xem xét việc sử dụng MLP để học mối quan hệ phi tuyến giữa hai biến đầu vào và một giá trị đầu ra liên tục.
 
-$$
-\mu =
-\begin{bmatrix}
-0 \\
-0
-\end{bmatrix},
-\qquad
-C =
-\begin{bmatrix}
-0.3 & -0.5 \\
--0.5 & 2.0
-\end{bmatrix}
-$$
+Dự án xây dựng một quy trình thực nghiệm hoàn chỉnh, tập trung đánh giá tác động của ba yếu tố chính đến hiệu suất mô hình: kích thước tập dữ liệu huấn luyện, số lượng nơ-ron trong tầng ẩn và độ sâu của mạng.
 
-Trong đó, \(C\) là ma trận hiệp phương sai. Công thức tính \(y\) cụ thể được triển khai trong `src/data/gaussian.py`.
+---
 
-## 3. Công nghệ sử dụng
+## 2. Mục tiêu & Phạm vi
 
-| Công nghệ | Mục đích |
-|---|---|
-| Python | Ngôn ngữ lập trình chính |
-| PyTorch | Xây dựng và huấn luyện MLP |
-| NumPy | Sinh và xử lý dữ liệu số |
-| Pandas | Lưu trữ, đọc và xử lý dữ liệu CSV |
-| Matplotlib | Trực quan hóa dữ liệu và kết quả |
-| JSON | Lưu cấu hình và metadata |
-| Git | Quản lý phiên bản mã nguồn |
+### 2.1. Mục tiêu
 
-Phiên bản thư viện cụ thể được quy định trong `requirements.txt` nếu file này đã được hoàn thiện.
+1. Triển khai mô hình MLP bằng **PyTorch** để xấp xỉ hàm Gaussian hai chiều.
+2. Phân tích ảnh hưởng của số lượng mẫu huấn luyện đến chất lượng xấp xỉ.
+3. Khảo sát ảnh hưởng của độ rộng mạng (số nơ-ron) đến năng lực biểu diễn.
+4. Đánh giá tác động của độ sâu mạng (số tầng ẩn) đến độ chính xác xấp xỉ.
+5. So sánh kết quả qua các chỉ số định lượng và biểu đồ trực quan.
+6. Xây dựng quy trình thực nghiệm có tính tái lập (reproducibility) cao.
 
-## 4. Cấu trúc thư mục
+### 2.2. Phạm vi
 
-```text
-MLP-Exercise/
-├── configs/
-│   └── baseline.json
-├── data/
-│   ├── processed/
-│   │   ├── train_pool.csv
-│   │   ├── val.csv
-│   │   ├── test.csv
-│   │   └── metadata.json
-│   └── README.md
-├── docs/
-│   ├── data_contract.md
-│   └── ...
-├── figures/
-│   ├── eda/
-│   └── experiments/
-├── logs/
-│   ├── training/
-│   └── experiments/
-├── models/
-├── src/
-│   ├── data/
-│   │   ├── gaussian.py
-|   |   ├── load_data.py
-│   │   └── generate_data.py
-│   ├── models/
-│   │   └── mlp.py
-│   ├── training/
-│   │   ├── train.py
-│   │   └── engine.py
-│   ├── evaluation/
-│   └── experiments/
-├── tests/
-├── reports/
-├── slides/
-├── requirements.txt
-└── README.md
+- Đối tượng: Bài toán hồi quy trên dữ liệu tổng hợp sinh từ hàm Gaussian hai chiều.
+- Trọng tâm: Cấu trúc MLP, dữ liệu huấn luyện và hiệu quả xấp xỉ.
+- Ngoài phạm vi: Triển khai trên dữ liệu thực tế, so sánh toàn diện với các kiến trúc Deep Learning khác.
+
+---
+
+## 3. Mô tả bài toán
+
+### 3.1. Phát biểu toán học
+
+Mô hình học hàm ánh xạ từ không gian đầu vào 2 chiều sang đầu ra liên tục:
+
+$$f:\mathbb{R}^{2}\rightarrow\mathbb{R}$$
+
+Với miền dữ liệu đầu vào:
+
+$$x_1 \in [-2,2], \qquad x_2 \in [-4,4]$$
+
+Giá trị mục tiêu ($y$) được sinh từ một hàm Gaussian 2 chiều có:
+
+$$\boldsymbol{\mu} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \qquad \boldsymbol{\Sigma} = \begin{bmatrix} 0.3 & -0.5 \\ -0.5 & 2.0 \end{bmatrix}$$
+
+*(Trong đó $\boldsymbol{\mu}$ là vector trung bình và $\boldsymbol{\Sigma}$ là ma trận hiệp phương sai).*
+
+### 3.2. Dữ liệu
+
+Dữ liệu tổng hợp được chia làm ba tập độc lập:
+
+| Tập dữ liệu | Số lượng | Vai trò |
+| :--- | :--- | :--- |
+| **Training Pool** | `2,000` | Nguồn lấy mẫu huấn luyện cho các cấu hình thí nghiệm. |
+| **Validation** | `400` | Điều chỉnh mô hình và Early Stopping (lựa chọn checkpoint tốt nhất). |
+| **Test** | `100` | Đánh giá năng lực tổng quát hóa cuối cùng (hoàn toàn độc lập). |
+
+---
+
+## 4. Kiến trúc & Công nghệ
+
+### 4.1. Luồng dữ liệu (Pipeline)
+
+```mermaid
+graph TD
+    A[Data Generation] --> B[Data Processing & Splitting]
+    B --> C[MLP Model Construction]
+    C --> D[Model Training]
+    D --> E[Validation & Checkpoint Selection]
+    E --> F[Experiments A/B/C]
+    F --> G[Test Evaluation]
+    G --> H[Visualization & Result Analysis]
 ```
 
-**Lưu ý:** Cấu trúc trên là cấu trúc mục tiêu để tổ chức dự án. Các thư mục hoặc file có dấu `...`, chưa được tạo hoặc chưa có trong repository cần được bổ sung theo tình trạng triển khai thực tế; không xem đây là danh sách file đã hoàn thành.
+### 4.2. Công nghệ sử dụng
 
-## 5. Chuẩn bị môi trường
+- **Ngôn ngữ:** `Python`
+- **Deep Learning:** `PyTorch`
+- **Xử lý dữ liệu:** `NumPy`, `Pandas`
+- **Trực quan hóa:** `Matplotlib`
+- **Quản lý cấu hình & Phiên bản:** `JSON`, `Git`
 
-Yêu cầu Python và các thư viện cần thiết được khai báo trong `requirements.txt`.
+---
 
-Tạo môi trường ảo:
+## 5. Cài đặt & Thiết lập
+
+### Yêu cầu hệ thống
+
+- Python (>= 3.8)
+- Khuyến nghị sử dụng môi trường ảo (`venv` hoặc `conda`).
+- Hỗ trợ CPU/GPU.
+
+### Các bước cài đặt
 
 ```bash
+# 1. Clone repository (Thay <REPOSITORY_URL> bằng link thực tế)
+git clone <REPOSITORY_URL>
+cd MLP-Exercise
+
+# 2. Tạo và kích hoạt môi trường ảo
+# Trên Windows:
 python -m venv .venv
-```
-
-Kích hoạt trên Windows:
-
-```bash
 .venv\Scripts\activate
-```
 
-Cài đặt thư viện:
+# Trên Linux/macOS:
+python3 -m venv .venv
+source .venv/bin/activate
 
-```bash
+# 3. Cài đặt thư viện
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Nếu chưa có `requirements.txt`, cần tạo file và ghi các thư viện thực sự được sử dụng trong dự án trước khi chạy lệnh cài đặt.
+---
 
-## 6. Sinh dữ liệu
+## 6. Mô hình MLP & Huấn luyện
 
-Từ thư mục gốc repository, chạy:
+### Kiến trúc MLP
 
-```bash
-python -m src.data.generate_data
+- **Input:** 2 chiều ($x_1, x_2$)
+- **Hidden Layers:** Tùy chỉnh (số tầng, số nơ-ron). Sử dụng các hàm kích hoạt như ReLU, Tanh, Sigmoid.
+- **Output:** 1 chiều (biến đổi tuyến tính).
+
+### Quy trình huấn luyện
+
+1. Khởi tạo mô hình, hàm mất mát (Loss) và bộ tối ưu hóa (Optimizer).
+2. Huấn luyện trên tập Training, tính loss trên tập Validation qua từng Epoch.
+3. **Lưu checkpoint** cho mô hình có Validation Loss thấp nhất.
+4. Đánh giá mô hình tốt nhất trên tập Test.
+
+---
+
+## 7. Thiết kế thực nghiệm
+
+Các thí nghiệm được tiến hành có kiểm soát (thay đổi một biến, giữ nguyên các điều kiện khác):
+
+-  **Thí nghiệm A - Ảnh hưởng của Dữ liệu:**
+
+  Khảo sát kích thước tập huấn luyện $N \in \{200, 400, \dots, 2000\}$. Đánh giá mối quan hệ giữa lượng dữ liệu và khả năng xấp xỉ.
+
+-  **Thí nghiệm B - Ảnh hưởng của Độ rộng (Số Nơ-ron):**
+
+  Khảo sát mạng 1 tầng ẩn với số nơ-ron $B \in \{1, 2, \dots, 10\}$. Đánh giá năng lực biểu diễn theo chiều ngang.
+
+-  **Thí nghiệm C - Ảnh hưởng của Độ sâu (Số Tầng):**
+
+  Khảo sát số lượng tầng ẩn $C \in \{1, 2, 3, 4\}$. Đánh giá khả năng xấp xỉ hàm phức tạp và thời gian huấn luyện.
+
+---
+
+## 8. Đánh giá & Kết quả
+
+### 8.1. Chỉ số đánh giá
+
+Chất lượng mô hình được đo lường bằng:
+
+1. **Mean Squared Error (MSE):**
+
+   $$\text{MSE} = \frac{1}{N}\sum_{i=1}^{N}(y_i-\hat{y}_i)^2$$
+
+2. **Mean Absolute Error (MAE):**
+
+   $$\text{MAE} = \frac{1}{N}\sum_{i=1}^{N}\vert y_i-\hat{y}_i\vert$$
+
+3. **Root Mean Squared Error (RMSE):**
+
+   $$\text{RMSE} = \sqrt{\text{MSE}}$$
+
+### 8.2. Sản phẩm đầu ra
+
+Toàn bộ kết quả được lưu tự động tại `outputs/`:
+
+- **Checkpoints:** Trọng số mô hình (`.pth`).
+- **Logs:** Lịch sử Training/Validation.
+- **Predictions:** Dữ liệu dự đoán trên tập test.
+- **Figures:**
+  - Biểu đồ hội tụ Loss.
+  - Phân tích xu hướng MSE theo cấu hình.
+  - Trực quan hóa so sánh bề mặt 3D: Actual vs. Predicted Surface.
+
+---
+
+## 9. Cấu trúc thư mục
+
+```text
+MLP-Exercise/
+├── configs/               # Lưu cấu hình (.json)
+├── data/
+│   ├── processed/         # Dữ liệu train/val/test (.csv, metadata.json)
+│   └── README.md
+├── docs/                  # Tài liệu hệ thống
+├── outputs/               # Kết quả thực nghiệm
+│   ├── checkpoints/
+│   ├── logs/
+│   ├── predictions/
+│   └── figures/
+├── src/
+│   ├── data/              # Module sinh và xử lý dữ liệu
+│   ├── models/            # Kiến trúc MLP
+│   ├── training/          # Vòng lặp huấn luyện
+│   ├── evaluation/        # Tính toán metrics
+│   ├── experiments/       # Chạy các thí nghiệm A, B, C
+│   └── visualization/     # Trực quan hóa
+├── tests/                 # Mã kiểm thử
+├── requirements.txt       # Các thư viện phụ thuộc
+└── README.md
 ```
 
-Theo cấu hình mặc định của chương trình sinh dữ liệu, các file được tạo trong `data/processed/`:
+---
 
-| File | Kích thước mặc định | Vai trò |
-|---|---:|---|
-| `train_pool.csv` | 2.000 mẫu | Nguồn lấy dữ liệu huấn luyện cho các thí nghiệm |
-| `val.csv` | 400 mẫu | Theo dõi và lựa chọn mô hình |
-| `test.csv` | 100 mẫu | Đánh giá cuối cùng |
-| `metadata.json` | — | Ghi seed, kích thước dữ liệu, miền đầu vào và tham số Gaussian |
+## 10. Nhóm thực hiện
 
-Các file CSV sử dụng ba cột `x1`, `x2`, `y`, không lưu thêm cột chỉ mục.
+| Thành viên | Nhiệm vụ chính |
+| --- | --- |
+| **Thành viên 1** | Xây dựng hàm Gaussian, sinh và quản lý dữ liệu. |
+| **Thành viên 2** | Lập trình kiến trúc MLP, quy trình Training/Validation, lưu checkpoint. |
+| **Thành viên 3** | Triển khai thực nghiệm (A, B, C), tính toán metrics và phân tích. |
+| **Thành viên 4** | Tích hợp hệ thống, kiểm thử, trực quan hóa và viết báo cáo. |
 
-Tập test cần được giữ riêng, không sử dụng để cập nhật trọng số hoặc lựa chọn cấu hình trong quá trình huấn luyện.
+---
 
-## 7. Mô hình MLP
-
-Mô hình được triển khai tại `src/models/mlp.py`.
-
-Các tham số cấu hình chính:
-
-| Tham số | Ý nghĩa |
-|---|---|
-| `input_dim` | Số chiều đầu vào, mặc định là 2 |
-| `hidden_dims` | Danh sách hoặc tuple số neuron của từng tầng ẩn |
-| `output_dim` | Số chiều đầu ra, mặc định là 1 |
-| `activation` | Hàm kích hoạt của tầng ẩn: `relu`, `tanh` hoặc `sigmoid` |
-
-Mô hình sử dụng các tầng `nn.Linear` kết hợp với hàm kích hoạt ở tầng ẩn. Tầng đầu ra là tầng tuyến tính, phù hợp với bài toán hồi quy.
-
-Đầu vào có dạng `(N, 2)` và đầu ra dự đoán có dạng `(N, 1)`.
-
-Kiểm tra nhanh mô hình:
-
-```bash
-python -m src.models.mlp
-```
-
-## 8. Thiết kế thí nghiệm
-
-Dự án tổ chức ba nhóm thí nghiệm. Trong mỗi nhóm, cần giữ các điều kiện khác nhất quán và chỉ thay đổi yếu tố đang khảo sát.
-
-### Thí nghiệm A – Ảnh hưởng của kích thước tập huấn luyện
-
-Khảo sát các kích thước:
-
-$$
-N \in \{200, 400, 600, \ldots, 2000\}
-$$
-
-Các tập con được lấy từ `train_pool.csv`. Mục tiêu là phân tích ảnh hưởng của số lượng mẫu huấn luyện đến khả năng tổng quát hóa của mô hình.
-
-### Thí nghiệm B – Ảnh hưởng của số neuron tầng ẩn
-
-Sử dụng một tầng ẩn, khảo sát số neuron từ 1 đến 10.
-
-Mục tiêu là đánh giá ảnh hưởng của độ rộng mạng đến khả năng xấp xỉ hàm Gaussian 2D.
-
-### Thí nghiệm C – Ảnh hưởng của số tầng ẩn
-
-Khảo sát số tầng ẩn từ 1 đến 4.
-
-Các điều kiện còn lại cần được quy định rõ trong cấu hình thí nghiệm để kết quả so sánh có ý nghĩa.
-
-### Nguyên tắc thực nghiệm
-
-- Sử dụng cùng một tập validation và tập test cho các cấu hình cần so sánh.
-- Không dùng tập test để lựa chọn siêu tham số.
-- Ghi lại cấu hình và seed cho mỗi lần chạy.
-- Lưu lịch sử loss và kết quả đánh giá.
-- Nếu chạy nhiều seed, báo cáo kết quả từng lần và thống kê tổng hợp phù hợp.
-- Chỉ công bố các kết quả đã thực sự được chạy và kiểm chứng.
-
-## 9. Đánh giá mô hình
-
-Chỉ số đánh giá chính là Mean Squared Error (MSE):
-
-$$
-\text{MSE} = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2
-$$
-
-Có thể bổ sung Mean Absolute Error (MAE):
-
-$$
-\text{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i|
-$$
-
-hoặc Root Mean Squared Error (RMSE):
-
-$$
-\text{RMSE} = \sqrt{\text{MSE}}
-$$
-
-Các kết quả cần được tính trên tập test độc lập sau khi lựa chọn mô hình bằng validation.
-
-## 10. Kết quả và trực quan hóa
-
-Dự án cần lưu các đầu ra phục vụ phân tích và báo cáo:
-
-- Loss huấn luyện và validation theo epoch.
-- Bảng kết quả các cấu hình thí nghiệm.
-- Biểu đồ so sánh chỉ số đánh giá giữa các cấu hình.
-- Đồ thị giá trị thật so với giá trị dự đoán.
-- Bề mặt hàm Gaussian mục tiêu và bề mặt do MLP xấp xỉ.
-- Checkpoint của mô hình tốt nhất nếu phù hợp với quy trình thực nghiệm.
-
-Các thư mục `logs/`, `figures/` và `models/` được sử dụng để tổ chức các đầu ra tương ứng. Tên file và định dạng cuối cùng cần thống nhất giữa các thành viên.
-
-## 11. Phân công và tích hợp
-
-Dự án được triển khai theo các nhóm nhiệm vụ:
-
-- **TV1 – Dữ liệu:** xây dựng hàm Gaussian, sinh và chia dữ liệu, phân tích dữ liệu và chuẩn hóa giao diện dữ liệu.
-- **TV2 – Mô hình và huấn luyện:** xây dựng MLP, vòng lặp huấn luyện, đánh giá và lưu checkpoint.
-- **TV3 – Thực nghiệm:** triển khai các thí nghiệm A/B/C, chạy mô hình theo cấu hình và tổng hợp kết quả.
-- **TV4 – Tích hợp và tài liệu:** kiểm tra cấu trúc repository, thống nhất cách chạy chương trình, hoàn thiện README, kiểm tra đầu ra và chuẩn bị tài liệu bàn giao.
-
-Các thành viên cần thống nhất giao diện hàm, schema dữ liệu, tên file đầu ra và cách lưu cấu hình trước khi tích hợp.
-
-## 12. Kiểm thử trước khi bàn giao
-
-- [ ] Sinh dữ liệu thành công và đúng kích thước.
-- [ ] Schema CSV thống nhất: `x1`, `x2`, `y`.
-- [ ] Mô hình nhận đầu vào `(N, 2)` và trả đầu ra `(N, 1)`.
-- [ ] Vòng lặp huấn luyện và validation hoạt động.
-- [ ] Checkpoint được lưu theo tiêu chí đã thống nhất.
-- [ ] Thí nghiệm A/B/C chạy theo đúng cấu hình.
-- [ ] Có log và bảng kết quả của các lần chạy.
-- [ ] Có biểu đồ cần thiết cho báo cáo.
-- [ ] README và `requirements.txt` phản ánh đúng repository.
-- [ ] Báo cáo và slide sử dụng kết quả thực nghiệm thực tế.
-- [ ] Kiểm tra lại gói bàn giao cuối cùng.
-
-## 13. Hạn chế và phạm vi
-
-Đây là bài toán xấp xỉ một hàm mục tiêu được xác định trước bằng dữ liệu tổng hợp. Kết quả phản ánh khả năng học và xấp xỉ của MLP trong thiết lập thực nghiệm này; không tự động chứng minh mô hình có hiệu quả tương tự trên dữ liệu thực tế.
-
-Các kết luận cần dựa trên số liệu, biểu đồ và thiết lập thí nghiệm đã được ghi nhận.
-
-## 14. Tài liệu tham khảo
-
-- Tài liệu PyTorch: https://pytorch.org/docs/stable/index.html
-- Tài liệu NumPy: https://numpy.org/doc/
-- Tài liệu pandas: https://pandas.pydata.org/docs/
-- Tài liệu Matplotlib: https://matplotlib.org/stable/
-
+*Dự án thực hiện cho mục đích nghiên cứu học thuật về Học sâu.*
