@@ -1,0 +1,24 @@
+{
+    "model": "Baseline MLP",
+    "architecture": "2-64-64-1",
+    "input_dim": 2,
+    "hidden_dims": [
+        64,
+        64
+    ],
+    "output_dim": 1,
+    "activation": "tanh",
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "seed": 42,
+    "best_epoch": 149,
+    "best_val_loss": 7.394605527224485e-06,
+    "epochs_run": 179,
+    "train_samples": 2000,
+    "validation_samples": 400,
+    "test_samples": 100,
+    "MSE": 6.37787297819159e-06,
+    "MAE": 0.0020159510895609856,
+    "RMSE": 0.0025254451049649823
+}
