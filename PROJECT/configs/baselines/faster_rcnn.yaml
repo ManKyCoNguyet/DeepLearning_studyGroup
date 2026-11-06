@@ -1,0 +1,28 @@
+_base_: ../common/default.yaml
+model:
+  name: faster_rcnn
+  pretrained: true
+training:
+  epochs: 3
+  batch_size: 2
+  optimizer: AdamW
+  learning_rate: 0.01
+  weight_decay: 0.0001
+  max_train_batches: 30
+  early_stopping:
+    monitor: val_map_50
+    mode: max
+    patience: 2
+baseline_run:
+  purpose: FAST_PIPELINE_SMOKE_TEST_NOT_FINAL_BASELINE
+  fold: 1
+  seed: 42
+  owner: Nghi
+  experiment_id: TODO_UNIQUE_ID
+  use_pretrained_weights: true
+  evaluate_full_validation: true
+  compare_as_final_model: false
+  note: Chạy nhanh để kiểm tra pipeline và lấy mốc tham chiếu sơ bộ. Giới hạn 3 epochs
+    và 30 training batches; không dùng kết quả này để kết luận mô hình tốt/xấu hoặc
+    so sánh công bằng cuối cùng.
+status: FAST_SMOKE_BASELINE_NOT_FOR_FINAL_COMPARISON
