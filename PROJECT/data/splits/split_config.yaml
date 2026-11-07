@@ -1,0 +1,7 @@
+# Quy tắc chia dữ liệu theo video nguồn; không chia ngẫu nhiên từng frame.
+seed: 42
+group_column: video_id
+test_holdout_ratio: 0.15
+development_folds: 3
+strategy: group_aware
+video_id_must_be_verified: true
