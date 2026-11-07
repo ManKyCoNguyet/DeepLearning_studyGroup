@@ -1,0 +1,9 @@
+_base_: ../baselines/detr.yaml
+status: TODO_AFTER_EXPERIMENTS
+selected_config: null
+evidence:
+  experiment_id: null
+  wandb_run_url: null
+  development_cv_mean: null
+  development_cv_std: null
+  selection_rationale: Chưa chọn. Chỉ điền sau khảo sát và xác nhận 3-fold CV.
