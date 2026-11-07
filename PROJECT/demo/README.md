@@ -1,0 +1,2 @@
+# demo
+Gradio là phần khuyến khích. Danh tích hợp inference bằng checkpoint được nhóm phê duyệt. Không tự chọn checkpoint bằng Test. README phải có lệnh chạy, ví dụ input, output, giới hạn và cảnh báo demo không thay thế hệ thống cứu hộ thực tế.

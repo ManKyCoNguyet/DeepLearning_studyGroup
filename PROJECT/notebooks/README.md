@@ -1,0 +1,2 @@
+# notebooks
+Notebook có số thứ tự, mục tiêu, nguồn dữ liệu, kết quả chính và kết luận. Không chứa logic production bị nhân bản từ `src/`. Notebook EDA dự kiến: `01_data_audit.ipynb`, `02_eda.ipynb`, `03_split_validation.ipynb`, `04_error_analysis.ipynb`. Mỗi notebook phải chạy từ đầu đến cuối trên môi trường đã hướng dẫn.

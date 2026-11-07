@@ -1,0 +1,15 @@
+torch
+torchvision
+numpy
+pandas
+matplotlib
+seaborn
+Pillow
+pycocotools
+scikit-learn
+PyYAML
+tqdm
+wandb
+optuna
+pytest
+gradio
