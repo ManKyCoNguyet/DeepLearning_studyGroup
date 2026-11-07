@@ -1,0 +1,2 @@
+# reports
+Báo cáo LaTeX trên Prism. Mỗi thành viên viết phần chuyên môn của mình theo phân công sau. Hình/bảng lấy từ artifacts đã kiểm tra; mọi số liệu phải truy ngược được Experiment ID và W&B Run. Không tự tạo hoặc làm đẹp số liệu theo cách thay đổi kết luận.

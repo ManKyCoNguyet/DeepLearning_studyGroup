@@ -1,0 +1,81 @@
+experiment:
+  name: faster_rcnn_optuna_search
+  model: faster_rcnn
+  owner: Nghi
+  method: optuna_tpe_with_pruning
+  objective: val_map_50_95
+  direction: maximize
+  max_trials: 20
+  timeout_minutes: 120
+  development_only: true
+baseline_reference: configs/baselines/faster_rcnn.yaml
+protocol:
+  stage_1: Chạy fast smoke baseline (3 epochs, tối đa 30 training batches) chỉ để
+    xác nhận pipeline; không dùng kết quả này làm cấu hình tối ưu.
+  stage_2: Nếu cần, screening nhanh trên Development fold 1 để loại phạm vi không
+    phù hợp; không dùng Test.
+  stage_3: Dùng Optuna TPE tìm tổ hợp siêu tham số trong search_space; mỗi trial chạy
+    tối đa 15 epochs, early stopping patience 4 và dùng pruning để dừng trial kém
+    triển vọng.
+  stage_4: Xác nhận best trial qua đủ 3 folds group-aware trên Development; sau đó
+    mới khóa selected config.
+  stage_5: Chỉ đánh giá Test một lần theo protocol cuối sau khi đã chốt mô hình/cấu
+    hình.
+optuna:
+  sampler: TPESampler
+  pruner: MedianPruner
+  n_startup_trials: 5
+  n_warmup_steps: 3
+  report_metric_each_epoch: true
+  save_all_trials: true
+  save_study_database: true
+search_budget:
+  max_epochs_per_trial: 15
+  early_stopping_patience: 4
+  screening_fold: 1
+  confirm_folds:
+  - 1
+  - 2
+  - 3
+  max_concurrent_trials: 1
+search_space:
+  learning_rate:
+    type: float
+    low: 1.0e-05
+    high: 0.01
+    log: true
+  weight_decay:
+    type: categorical
+    choices:
+    - 0.0
+    - 1.0e-05
+    - 0.0001
+    - 0.001
+  batch_size:
+    type: categorical
+    choices:
+    - 1
+    - 2
+    - 4
+  optimizer:
+    type: categorical
+    choices:
+    - SGD
+    - AdamW
+fixed_during_search:
+  pretrained: true
+  data_split: video_group_manifest.csv
+  objective: val_map_50_95
+  seed: 42
+  augmentation: giữ cố định trong lượt tuning này
+model_specific_note: Các lựa chọn batch size phải được kiểm tra bộ nhớ GPU; nếu OOM
+  thì ghi trial failed và điều chỉnh phạm vi trước khi tiếp tục. Không ép optimizer
+  không tương thích với implementation.
+required_outputs:
+- experiments/faster_rcnn/baseline/
+- experiments/faster_rcnn/optuna/
+- reports/tables/hyperparameter_study/faster_rcnn_optuna_trials.csv
+- reports/figures/hyperparameter_study/faster_rcnn/
+- configs/selected/faster_rcnn_best.yaml
+selection_rule: Chọn theo validation mAP@50:95, độ ổn định qua 3 folds, thời gian/tài
+  nguyên và khả năng tái lập. Không sử dụng Test để chọn trial hoặc cấu hình.
