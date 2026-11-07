@@ -1,0 +1,2 @@
+# tests
+Test tối thiểu: annotation parser, bbox validity, video group split leakage, dataset output contract, model adapter output contract, metric adapter, checkpoint round-trip. Split test phải chứng minh không có `video_id` giao nhau giữa partitions/folds.
