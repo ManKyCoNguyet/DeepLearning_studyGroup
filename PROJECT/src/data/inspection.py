@@ -1,349 +1,671 @@
 """
-Kiểm tra chất lượng dữ liệu ảnh, annotation và metadata video trước huấn luyện.
+Kiểm tra chất lượng ảnh, annotation YOLO và metadata nguồn video.
 
-Module này cung cấp ba API công khai để Nghi và các thành viên khác dùng chung:
+File gồm 3 hàm:
+    1. inspect_dataset()
+       Kiểm kê ảnh trong data/raw/images và data/raw/test.
+    2. inspect_annotations()
+       Kiểm tra nhãn YOLO bằng cách đối chiếu tên file ảnh và tên file .txt.
+    3. inspect_video_metadata()
+       Đối chiếu ảnh/frame với metadata video đã có.
 
-1. ``inspect_dataset()``
-   Kiểm kê file ảnh, kiểm tra ảnh có đọc được không, thống kê định dạng/kích
-   thước và tùy chọn phát hiện file ảnh trùng nội dung bằng SHA256.
-2. ``inspect_annotations()``
-   Kiểm tra annotation COCO, phân bố lớp, ảnh không có bounding box, bbox
-   không hợp lệ, ID trùng và tham chiếu image/category bị thiếu.
-3. ``inspect_video_metadata()``
-   Kiểm tra bảng ánh xạ image/frame với video nguồn, phát hiện mapping chưa
-   xác định, chưa xác minh hoặc trùng lặp trước khi chia tập theo video.
+Quy ước:
+    - Không thay đổi, di chuyển hoặc xóa dữ liệu gốc.
+    - Không ghép ảnh với nhãn theo thứ tự; luôn đối chiếu theo tên file
+      (stem), ví dụ frame_001.jpg <-> frame_001.txt.
+    - Không tự suy đoán video_id, video_name hoặc nguồn ảnh.
+    - Ảnh chưa có metadata xác minh được sẽ được đánh dấu unknown/False.
+    - Các hàm trả về dict để notebook sử dụng và hiển thị kết quả.
 
-Các hàm trả về ``dict`` để notebook EDA, script kiểm tra dữ liệu và những
-module khác có thể tái sử dụng. Các hàm chỉ kiểm tra và báo cáo; không tự ý
-sửa dữ liệu gốc hoặc loại bỏ annotation.
-
-QUY TẮC QUAN TRỌNG:
-    Không suy đoán ``video_id`` từ tên file ảnh. Chỉ chia tập dữ liệu theo
-    video sau khi mapping đã được xác minh. Các dòng chưa xác minh phải được
-    xử lý trong file mapping nguồn trước khi tạo train/validation/test split.
-
-DEPENDENCIES:
+Dependencies:
     pip install pandas pillow
 
-VÍ DỤ SỬ DỤNG:
-    from src.data.inspection import (
-        inspect_dataset, inspect_annotations, inspect_video_metadata
-    )
-
-    image_report = inspect_dataset(
-        image_dir="data/raw/images",
-        annotation_path="data/processed/annotations_coco.json",
-        recursive=True,
-        compute_hashes=False,
-    )
-    annotation_report = inspect_annotations(
-        "data/processed/annotations_coco.json"
-    )
-    video_report = inspect_video_metadata(
-        "data/metadata/video_mapping.csv"
-    )
-
-    if video_report["ready_for_group_split"]:
-        print("Mapping đủ điều kiện để chia tập theo video_id.")
-    else:
-        print("Cần xử lý mapping trước khi chia tập.")
+Tùy chọn phát hiện near-duplicate:
+    pip install ImageHash
 """
+
 from __future__ import annotations
 
 import hashlib
 import json
-from collections import Counter, defaultdict
+import math
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional
 
 import pandas as pd
-from PIL import Image, UnidentifiedImageError
-
-
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
-
-
-def _read_json(path: str | Path) -> dict:
-    """Đọc JSON và kiểm tra dữ liệu gốc là một object."""
-    with Path(path).open("r", encoding="utf-8") as f:
-        data = json.load(f)
-    if not isinstance(data, dict):
-        raise ValueError("COCO annotation phải là JSON object.")
-    return data
+from PIL import Image
 
 
 def inspect_dataset(
-    image_dir: str | Path,
-    annotation_path: Optional[str | Path] = None,
-    recursive: bool = True,
-    compute_hashes: bool = False,
-) -> Dict[str, Any]:
-    """Kiểm kê ảnh trong dataset, phát hiện ảnh lỗi và thống kê kích thước.
+    raw_dir: str | Path = "data/raw",
+    image_extensions: tuple[str, ...] = (".jpg", ".jpeg", ".png", ".bmp", ".webp"),
+    check_duplicates: bool = True,
+    check_near_duplicates: bool = True,
+) -> dict:
+    """
+    Kiểm kê và kiểm tra chất lượng ảnh trong data/raw.
+
+    Mỗi ảnh được ghi nhận:
+        image_id, file_name, image_path, width, height,
+        file_size_bytes, image_readable.
+
+    Chức năng:
+        - Kiểm tra ảnh có đọc được hay không.
+        - Thống kê định dạng, kích thước và dung lượng ảnh.
+        - Phát hiện file trùng nội dung bằng SHA256.
+        - Tùy chọn phát hiện near-duplicate bằng perceptual hash (pHash).
 
     Args:
-        image_dir: Thư mục gốc chứa ảnh.
-        annotation_path: Đường dẫn COCO JSON tùy chọn để đối chiếu số ảnh.
-        recursive: Nếu True, tìm ảnh trong toàn bộ thư mục con.
-        compute_hashes: Nếu True, tính SHA256 trên các ảnh đọc được để tìm
-            những file có nội dung giống hệt nhau. Tùy chọn này có thể làm
-            tăng thời gian chạy với dataset lớn.
+        raw_dir: Thư mục data/raw.
+        image_extensions: Các định dạng ảnh được kiểm tra.
+        check_duplicates: Có kiểm tra ảnh trùng SHA256 hay không.
+        check_near_duplicates: Có kiểm tra near-duplicate bằng ImageHash
+            hay không. Nếu thiếu ImageHash, phần kiểm tra này được bỏ qua.
 
     Returns:
-        dict với các trường:
-            image_dir: Đường dẫn thư mục ảnh.
-            total_image_files: Tổng số file có phần mở rộng ảnh được hỗ trợ.
-            readable_images: Số ảnh mở và xác thực được.
-            unreadable_images: Số ảnh không đọc được.
-            extensions: Số lượng file theo phần mở rộng.
-            dimensions: Số lượng ảnh theo kích thước (width x height).
-            unreadable_files: Danh sách file lỗi và thông báo lỗi.
-            coco_image_count: Số ảnh trong COCO JSON, hoặc None.
-            image_count_difference_vs_coco: Chênh lệch số file ảnh và COCO,
-                hoặc None nếu không truyền annotation_path.
-            duplicate_sha256_groups: Nhóm file trùng nội dung, hoặc None nếu
-                compute_hashes=False.
-
-    Raises:
-        FileNotFoundError: Nếu image_dir không tồn tại hoặc không phải thư mục.
-        ValueError: Nếu file COCO truyền vào không phải JSON object hợp lệ.
-
-    Note:
-        Hàm không xóa, di chuyển hoặc chỉnh sửa bất kỳ file ảnh nào.
+        dict gồm:
+            records: Danh sách thông tin từng ảnh.
+            summary: Thống kê tổng quan và theo split.
+            duplicates: Các nhóm ảnh trùng SHA256.
+            near_duplicates: Các cặp ảnh gần giống (nếu được bật).
+            errors: Danh sách lỗi khi kiểm tra file.
     """
-    base = Path(image_dir)
-    if not base.exists() or not base.is_dir():
-        raise FileNotFoundError(f"Không tìm thấy thư mục ảnh: {base}")
+    raw_dir = Path(raw_dir)
+    image_roots = [
+        ("data", raw_dir / "images"),
+        ("test", raw_dir / "test"),
+    ]
 
-    iterator: Iterable[Path] = base.rglob("*") if recursive else base.glob("*")
-    paths = sorted(p for p in iterator if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS)
+    extensions = {ext.lower() for ext in image_extensions}
+    image_paths = []
 
-    extensions = Counter()
-    dimensions = Counter()
-    unreadable = []
-    hashes = defaultdict(list)
+    for split, image_root in image_roots:
+        if image_root.exists():
+            for path in image_root.rglob("*"):
+                if path.is_file() and path.suffix.lower() in extensions:
+                    image_paths.append((split, path))
 
-    for path in paths:
-        extensions[path.suffix.lower()] += 1
+    image_paths.sort(key=lambda item: (item[0], str(item[1]).lower()))
+
+    records = []
+    errors = []
+    hash_groups = {}
+    perceptual_hashes = []
+    imagehash_module = None
+
+    if check_near_duplicates:
         try:
-            with Image.open(path) as img:
-                img.verify()
-            with Image.open(path) as img:
-                dimensions[f"{img.width}x{img.height}"] += 1
-        except (OSError, UnidentifiedImageError, ValueError) as exc:
-            unreadable.append({"file": str(path), "error": str(exc)})
-            continue
+            import imagehash as imagehash_module
+        except ImportError:
+            errors.append({
+                "file_path": None,
+                "error": "Chưa cài ImageHash; bỏ qua near-duplicate.",
+            })
 
-        if compute_hashes:
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            hashes[digest].append(str(path))
+    for index, (split, path) in enumerate(image_paths, start=1):
+        record = {
+            "image_id": f"IMG_{index:04d}",
+            "file_name": path.name,
+            "image_path": str(path),
+            "width": None,
+            "height": None,
+            "file_size_bytes": None,
+            "image_readable": False,
+            "split": split,
+        }
 
-    duplicate_groups = [files for files in hashes.values() if len(files) > 1]
-    coco_image_count = None
-    if annotation_path is not None:
-        coco = _read_json(annotation_path)
-        coco_image_count = len(coco.get("images", []))
+        try:
+            record["file_size_bytes"] = path.stat().st_size
+            with Image.open(path) as image:
+                image.verify()
+
+            with Image.open(path) as image:
+                record["width"], record["height"] = image.size
+
+            record["image_readable"] = True
+
+            if check_duplicates:
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                hash_groups.setdefault(digest, []).append(str(path))
+
+            if check_near_duplicates and imagehash_module is not None:
+                with Image.open(path) as image:
+                    perceptual_hashes.append(
+                        (str(path), imagehash_module.phash(image))
+                    )
+
+        except Exception as error:
+            errors.append({
+                "file_path": str(path),
+                "error": str(error),
+            })
+
+        records.append(record)
+
+    duplicates = [
+        {"sha256_group": digest, "file_paths": paths, "count": len(paths)}
+        for digest, paths in hash_groups.items()
+        if len(paths) > 1
+    ]
+
+    near_duplicates = []
+    if imagehash_module is not None:
+        for i in range(len(perceptual_hashes)):
+            path_a, hash_a = perceptual_hashes[i]
+            for j in range(i + 1, len(perceptual_hashes)):
+                path_b, hash_b = perceptual_hashes[j]
+                distance = hash_a - hash_b
+                if 0 < distance <= 5:
+                    near_duplicates.append({
+                        "file_path_1": path_a,
+                        "file_path_2": path_b,
+                        "hash_distance": int(distance),
+                    })
+
+    summary = {
+        "total_images": len(records),
+        "readable_images": sum(row["image_readable"] for row in records),
+        "unreadable_images": sum(not row["image_readable"] for row in records),
+        "data_images": sum(row["split"] == "data" for row in records),
+        "test_images": sum(row["split"] == "test" for row in records),
+        "format_distribution": {},
+        "size_distribution": {},
+        "total_size_bytes": sum(
+            row["file_size_bytes"] or 0 for row in records
+        ),
+    }
+
+    for row in records:
+        extension = Path(row["file_name"]).suffix.lower()
+        summary["format_distribution"][extension] = (
+            summary["format_distribution"].get(extension, 0) + 1
+        )
+
+        if row["width"] is not None and row["height"] is not None:
+            size = f'{row["width"]}x{row["height"]}'
+            summary["size_distribution"][size] = (
+                summary["size_distribution"].get(size, 0) + 1
+            )
 
     return {
-        "image_dir": str(base),
-        "total_image_files": len(paths),
-        "readable_images": sum(dimensions.values()),
-        "unreadable_images": len(unreadable),
-        "extensions": dict(extensions),
-        "dimensions": dict(dimensions),
-        "unreadable_files": unreadable,
-        "coco_image_count": coco_image_count,
-        "image_count_difference_vs_coco": (
-            len(paths) - coco_image_count if coco_image_count is not None else None
-        ),
-        "duplicate_sha256_groups": duplicate_groups if compute_hashes else None,
+        "records": records,
+        "summary": summary,
+        "duplicates": duplicates,
+        "near_duplicates": near_duplicates,
+        "errors": errors,
     }
 
 
-def inspect_annotations(annotation_path: str | Path) -> Dict[str, Any]:
-    """Kiểm tra annotation COCO, phân bố lớp và bounding box.
+def inspect_annotations(
+    image_records: list[dict],
+    label_dirs: list[str | Path] | None = None,
+    class_names: list[str] | None = None,
+    num_classes: int | None = None,
+) -> dict:
+    """
+    Kiểm tra annotation YOLO và ghép nhãn với ảnh theo tên file.
+    Không sử dụng thứ tự file, thứ tự duyệt thư mục hoặc image_id để ghép
+    ảnh với nhãn. Việc đối chiếu sử dụng tên file không kèm phần mở rộng.
+
+    Chức năng:
+        - Kiểm tra ảnh có file .txt tương ứng hay không.
+        - Kiểm tra định dạng YOLO: class_id x_center y_center width height.
+        - Kiểm tra class_id và tọa độ bounding box.
+        - Đếm số bbox và phân bố lớp cho từng ảnh.
+        - Ghi nhận file nhãn rỗng, thiếu nhãn và annotation lỗi.
 
     Args:
-        annotation_path: Đường dẫn đến file annotation COCO JSON. File cần có
-            các danh sách ``images``, ``annotations`` và ``categories``.
+        image_records: Danh sách records trả về từ inspect_dataset()["records"].
+        label_dirs: Các thư mục tìm file .txt. Mặc định gồm data/raw/labels
+            và data/raw/test/labels.
+        class_names: Danh sách tên lớp theo thứ tự class_id trong data.yaml.
+            Nếu có, số lớp được xác định từ độ dài danh sách này.
+        num_classes: Số lớp nếu không truyền class_names.
 
     Returns:
-        dict với các trường:
-            annotation_path: Đường dẫn file annotation.
-            num_images: Tổng số ảnh được khai báo trong COCO.
-            num_annotations: Tổng số annotation/bounding box.
-            num_categories: Tổng số lớp đối tượng.
-            categories: Danh sách category trong COCO.
-            class_distribution: Số annotation theo tên lớp.
-            images_without_annotations: Số ảnh không có bounding box.
-            images_without_annotations_ids: ID các ảnh không có bounding box.
-            bbox_per_image: Min, max và trung bình bbox trên ảnh có nhãn.
-            invalid_bbox_count: Số bbox không hợp lệ.
-            invalid_bboxes: Chi tiết annotation có bbox không hợp lệ.
-            duplicate_image_ids: Các image ID bị trùng.
-            duplicate_annotation_ids: Các annotation ID bị trùng.
-            annotations_with_missing_image: ID annotation tham chiếu ảnh
-                không tồn tại trong danh sách images.
-            annotations_with_missing_category: ID annotation tham chiếu lớp
-                không tồn tại trong danh sách categories.
-
-    Note:
-        COCO bbox có dạng ``[x_min, y_min, width, height]`` theo pixel. Hàm
-        chỉ báo cáo lỗi, không tự sửa hoặc âm thầm loại annotation khỏi file.
+        dict gồm:
+            records: Thông tin annotation tương ứng từng ảnh.
+            summary: Thống kê annotation và phân bố lớp.
+            errors: Danh sách lỗi theo file nhãn và dòng.
+            duplicate_label_names: Tên nhãn bị trùng ở nhiều đường dẫn.
     """
-    coco = _read_json(annotation_path)
-    images = coco.get("images", [])
-    annotations = coco.get("annotations", [])
-    categories = coco.get("categories", [])
+    if label_dirs is None:
+        label_dirs = [
+            Path("data/raw/labels"),
+            Path("data/raw/test/labels"),
+        ]
 
-    image_by_id = {img.get("id"): img for img in images}
-    category_by_id = {cat.get("id"): cat.get("name") for cat in categories}
-    image_ids = [img.get("id") for img in images]
-    ann_ids = [ann.get("id") for ann in annotations]
+    label_map = {}
+    for label_dir in label_dirs:
+        label_dir = Path(label_dir)
+        if label_dir.exists():
+            for label_path in label_dir.rglob("*.txt"):
+                label_map.setdefault(label_path.stem, []).append(label_path)
 
-    duplicate_image_ids = [k for k, n in Counter(image_ids).items() if n > 1]
-    duplicate_annotation_ids = [k for k, n in Counter(ann_ids).items() if n > 1]
+    duplicate_label_names = {
+        name: [str(path) for path in paths]
+        for name, paths in label_map.items()
+        if len(paths) > 1
+    }
 
-    class_counts = Counter()
-    invalid_boxes = []
-    missing_image_refs = []
-    missing_category_refs = []
-    boxes_per_image = Counter()
+    if class_names is not None:
+        num_classes = len(class_names)
 
-    for ann in annotations:
-        image_id = ann.get("image_id")
-        category_id = ann.get("category_id")
-        if image_id not in image_by_id:
-            missing_image_refs.append(ann.get("id"))
-            continue
-        if category_id not in category_by_id:
-            missing_category_refs.append(ann.get("id"))
+    records = []
+    errors = []
+    total_class_counts = {}
+    bbox_records = []
 
-        class_counts[str(category_by_id.get(category_id, category_id))] += 1
-        boxes_per_image[image_id] += 1
+    for image in image_records:
+        image_stem = Path(image["file_name"]).stem
+        matching_labels = label_map.get(image_stem, [])
 
-        bbox = ann.get("bbox")
-        img = image_by_id[image_id]
-        reason = None
-        if not isinstance(bbox, (list, tuple)) or len(bbox) != 4:
-            reason = "bbox phải có 4 phần tử [x,y,width,height]"
-        else:
+        label_path = None
+        label_exists = len(matching_labels) > 0
+        num_boxes = 0
+        class_counts = {}
+        valid_boxes = 0
+        invalid_boxes = 0
+        annotation_status = "missing"
+
+        if len(matching_labels) == 1:
+            label_path = matching_labels[0]
+            annotation_status = "valid"
+
             try:
-                x, y, width, height = map(float, bbox)
-                image_width = float(img["width"])
-                image_height = float(img["height"])
-                if width <= 0 or height <= 0:
-                    reason = "width/height phải lớn hơn 0"
-                elif x < 0 or y < 0 or x + width > image_width or y + height > image_height:
-                    reason = "bbox nằm ngoài kích thước ảnh"
-            except (TypeError, ValueError, KeyError):
-                reason = "bbox hoặc kích thước ảnh không hợp lệ"
+                lines = label_path.read_text(encoding="utf-8").splitlines()
 
-        if reason:
-            invalid_boxes.append({"annotation_id": ann.get("id"), "image_id": image_id, "reason": reason})
+                for line_number, line in enumerate(lines, start=1):
+                    if not line.strip():
+                        continue
 
-    images_without_annotations = [img_id for img_id in image_ids if boxes_per_image[img_id] == 0]
+                    values = line.split()
+                    if len(values) != 5:
+                        invalid_boxes += 1
+                        errors.append({
+                            "label_path": str(label_path),
+                            "line": line_number,
+                            "error": "Mỗi dòng YOLO phải có đúng 5 giá trị.",
+                            "content": line,
+                        })
+                        continue
+
+                    try:
+                        class_value = float(values[0])
+                        coordinates = [float(value) for value in values[1:]]
+
+                        if not class_value.is_integer():
+                            raise ValueError("class_id phải là số nguyên.")
+
+                        class_id = int(class_value)
+                        x_center, y_center, width, height = coordinates
+
+                        if not all(math.isfinite(value) for value in coordinates):
+                            raise ValueError("Tọa độ không hợp lệ hoặc không hữu hạn.")
+
+                        if class_id < 0:
+                            raise ValueError("class_id không được âm.")
+
+                        if num_classes is not None and class_id >= num_classes:
+                            raise ValueError("class_id nằm ngoài danh sách lớp.")
+
+                        if not (
+                            0 <= x_center <= 1
+                            and 0 <= y_center <= 1
+                            and 0 < width <= 1
+                            and 0 < height <= 1
+                        ):
+                            raise ValueError("Tọa độ bbox nằm ngoài khoảng YOLO.")
+
+                        if (
+                            x_center - width / 2 < 0
+                            or x_center + width / 2 > 1
+                            or y_center - height / 2 < 0
+                            or y_center + height / 2 > 1
+                        ):
+                            raise ValueError("Bounding box vượt khỏi ảnh.")
+
+                        num_boxes += 1
+                        valid_boxes += 1
+                        class_counts[class_id] = class_counts.get(class_id, 0) + 1
+                        total_class_counts[class_id] = (
+                            total_class_counts.get(class_id, 0) + 1
+                        )
+                        bbox_records.append({
+                            "image_id": image["image_id"],
+                            "file_name": image["file_name"],
+                            "class_id": class_id,
+                            "x_center": x_center,
+                            "y_center": y_center,
+                            "bbox_width": width,
+                            "bbox_height": height,
+                            "bbox_area": width * height,
+                            "line_number": line_number,
+                        })
+
+                    except (ValueError, OverflowError) as error:
+                        invalid_boxes += 1
+                        errors.append({
+                            "label_path": str(label_path),
+                            "line": line_number,
+                            "error": str(error),
+                            "content": line,
+                        })
+
+                if invalid_boxes:
+                    annotation_status = "invalid"
+                elif not any(line.strip() for line in lines):
+                    annotation_status = "empty"
+
+            except Exception as error:
+                annotation_status = "unreadable"
+                errors.append({
+                    "label_path": str(label_path),
+                    "line": None,
+                    "error": str(error),
+                    "content": None,
+                })
+
+        elif len(matching_labels) > 1:
+            annotation_status = "ambiguous"
+            errors.append({
+                "label_path": "; ".join(str(path) for path in matching_labels),
+                "line": None,
+                "error": "Có nhiều file nhãn cùng tên; không tự chọn file.",
+                "content": None,
+            })
+
+        class_distribution = "; ".join(
+            f"{class_id}:{count}"
+            for class_id, count in sorted(class_counts.items())
+        )
+
+        records.append({
+            "image_id": image["image_id"],
+            "file_name": image["file_name"],
+            "label_path": str(label_path) if label_path else None,
+            "label_exists": label_exists,
+            "num_boxes": num_boxes,
+            "class_distribution": class_distribution,
+            "valid_boxes": valid_boxes,
+            "invalid_boxes": invalid_boxes,
+            "annotation_status": annotation_status,
+        })
+
+    summary = {
+        "total_images": len(image_records),
+        "images_with_label": sum(row["label_exists"] for row in records),
+        "images_without_label": sum(not row["label_exists"] for row in records),
+        "images_without_boxes": sum(
+            row["label_exists"] and row["num_boxes"] == 0 for row in records
+        ),
+        "total_boxes": sum(row["num_boxes"] for row in records),
+        "valid_boxes": sum(row["valid_boxes"] for row in records),
+        "invalid_boxes": sum(row["invalid_boxes"] for row in records),
+        "class_distribution": total_class_counts,
+        "annotation_status_distribution": {},
+    }
+
+    for row in records:
+        status = row["annotation_status"]
+        summary["annotation_status_distribution"][status] = (
+            summary["annotation_status_distribution"].get(status, 0) + 1
+        )
+
     return {
-        "annotation_path": str(annotation_path),
-        "num_images": len(images),
-        "num_annotations": len(annotations),
-        "num_categories": len(categories),
-        "categories": categories,
-        "class_distribution": dict(class_counts),
-        "images_without_annotations": len(images_without_annotations),
-        "images_without_annotations_ids": images_without_annotations,
-        "bbox_per_image": {
-            "min": min(boxes_per_image.values(), default=0),
-            "max": max(boxes_per_image.values(), default=0),
-            "mean_over_annotated_images": (
-                sum(boxes_per_image.values()) / len(boxes_per_image) if boxes_per_image else 0
-            ),
-        },
-        "invalid_bbox_count": len(invalid_boxes),
-        "invalid_bboxes": invalid_boxes,
-        "duplicate_image_ids": duplicate_image_ids,
-        "duplicate_annotation_ids": duplicate_annotation_ids,
-        "annotations_with_missing_image": missing_image_refs,
-        "annotations_with_missing_category": missing_category_refs,
+        "records": records,
+        "summary": summary,
+        "errors": errors,
+        "duplicate_label_names": duplicate_label_names,
+        "bbox_records": bbox_records,
     }
 
 
 def inspect_video_metadata(
-    mapping_path: str | Path,
-    image_id_col: str = "image_id",
-    video_id_col: str = "video_id",
-    verification_col: str = "verification_status",
-) -> Dict[str, Any]:
-    """Kiểm tra bảng ánh xạ image/frame với video nguồn.
+    image_records: list[dict],
+    metadata_path: str | Path = "data/metadata/video_mapping_template.csv",
+) -> dict:
+    """
+    Kiểm tra mapping ảnh/frame với video nguồn từ file video_mapping_template.csv
+
+    Cấu trúc CSV:
+        image_id, file_name, video_id, source_video,
+        source_reference, verification_status
+
+    File template hiện có thể chỉ chứa hàng tiêu đề, chưa có mapping.
+    Trong trường hợp đó, tất cả ảnh/frame được ghi nhận là chưa xác định
+    nguồn; hàm không tự tạo hoặc suy đoán thông tin video
+
+    Chức năng:
+        - Đọc metadata
+        - Đối chiếu ảnh với metadata theo file_name; dùng image_id làm
+        phương án đối chiếu khi metadata không có file_name.
+        - Kiểm tra video_id và mapping_verified.
+        - Phát hiện ảnh thiếu metadata, mapping trùng hoặc chưa xác minh.
+        - Chỉ gán source_type="video" và source_group_id khi mapping
+          có video_id và verification_status là trạng thái đã xác minh.
+        - Không tự suy đoán hoặc tự gán video_id.
 
     Args:
-        mapping_path: Đường dẫn CSV chứa thông tin ánh xạ ảnh/frame sang video.
-        image_id_col: Tên cột định danh ảnh/frame; mặc định ``image_id``.
-        video_id_col: Tên cột định danh video nguồn; mặc định ``video_id``.
-        verification_col: Tên cột trạng thái xác minh; mặc định
-            ``verification_status``. Các giá trị được xem là đã xác minh gồm
-            ``verified``, ``true``, ``1`` và ``yes`` (không phân biệt hoa thường).
+        image_records: Danh sách records từ inspect_dataset()["records"].
+        metadata_path: Đường dẫn file CSV mapping video.
 
     Returns:
-        dict với các trường:
-            mapping_path: Đường dẫn file CSV.
-            num_mapping_rows: Tổng số dòng mapping.
-            num_unique_images: Số image ID duy nhất.
-            num_unique_videos: Số video ID duy nhất, không tính giá trị chưa rõ.
-            unresolved_video_id_count: Số dòng thiếu/chưa xác định video ID.
-            unverified_mapping_count: Số dòng chưa được xác minh.
-            duplicate_image_mapping_count: Số dòng thuộc nhóm image ID trùng.
-            unresolved_rows: Các dòng chưa xác định video ID.
-            unverified_rows: Các dòng chưa xác minh.
-            duplicate_image_rows: Các dòng có image ID bị ánh xạ trùng.
-            ready_for_group_split: True chỉ khi mapping không rỗng, mọi video ID
-                đã xác định, mọi dòng đã xác minh và image ID không bị trùng.
-            note: Nhắc nhở về điều kiện chia tập theo video.
-
-    Raises:
-        FileNotFoundError: Nếu không tìm thấy file CSV.
-        ValueError: Nếu CSV thiếu cột image ID hoặc video ID bắt buộc.
-
-    Note:
-        Không suy đoán ``video_id`` từ tên file. Cần xử lý các dòng chưa xác
-        minh trong mapping nguồn; tuyệt đối không dùng chúng để chia group split.
+        dict gồm:
+            records: Mapping nguồn tương ứng từng ảnh/frame.
+            summary: Thống kê metadata và tình trạng mapping.
+            issues: Danh sách ảnh/mapping cần nhóm xác minh.
+            duplicate_mappings: Các tên ảnh hoặc image_id bị mapping trùng.
     """
-    df = pd.read_csv(mapping_path, dtype={image_id_col: "string", video_id_col: "string"})
-    required = {image_id_col, video_id_col}
-    missing_columns = sorted(required - set(df.columns))
-    if missing_columns:
-        raise ValueError(f"Thiếu cột bắt buộc trong mapping: {missing_columns}")
 
-    image_ids = df[image_id_col].fillna("").str.strip()
-    video_ids = df[video_id_col].fillna("").str.strip()
-    unresolved_mask = video_ids.eq("") | video_ids.str.lower().isin({"nan", "none", "unresolved", "unknown"})
+    
+    metadata_path = Path(metadata_path)
+    metadata_path = Path(metadata_path)
+    expected_columns = (
+        "image_id",
+        "file_name",
+        "video_id",
+        "source_video",
+        "source_reference",
+        "verification_status",
+    )
+    metadata_columns = []
+    metadata_rows = []
 
-    duplicate_image_rows = df[image_ids.duplicated(keep=False)].to_dict(orient="records")
-    unresolved_rows = df[unresolved_mask].to_dict(orient="records")
+    if metadata_path.exists():
+        metadata_df = pd.read_csv(metadata_path, dtype=str).fillna("")
+        metadata_columns = list(metadata_df.columns)
+        metadata_rows = metadata_df.to_dict("records")
 
-    if verification_col in df.columns:
-        verified_values = df[verification_col].fillna("").astype(str).str.strip().str.lower()
-        verified_mask = verified_values.isin({"verified", "true", "1", "yes"})
-        unverified_rows = df[~verified_mask].to_dict(orient="records")
+    missing_columns = sorted(set(expected_columns) - set(metadata_columns))
+    metadata_by_name = {}
+    metadata_by_id = {}
+
+    for row in metadata_rows:
+        file_name = str(row.get("file_name", "")).strip()
+        image_id = str(row.get("image_id", "")).strip()
+
+        if file_name:
+            metadata_by_name.setdefault(
+                Path(file_name).name.casefold(), []
+            ).append(row)
+        if image_id:
+            metadata_by_id.setdefault(image_id.casefold(), []).append(row)
+
+    duplicate_mappings = {
+        "file_name": {
+            name: rows for name, rows in metadata_by_name.items()
+            if len(rows) > 1
+        },
+        "image_id": {
+            image_id: rows for image_id, rows in metadata_by_id.items()
+            if len(rows) > 1
+        },
+    }
+
+    verified_statuses = {
+        "verified",
+        "confirmed",
+        "true",
+        "1",
+        "yes",
+        "đã xác minh",
+        "da xac minh",
+    }
+    unresolved_values = {"", "nan", "none", "unresolved", "unknown"}
+
+    records = []
+    issues = []
+    verified_video_ids = set()
+
+    if not metadata_path.exists():
+        issues.append({
+            "file_name": None,
+            "issue": f"Không tìm thấy file metadata: {metadata_path}",
+        })
     else:
-        verified_mask = pd.Series([False] * len(df))
-        unverified_rows = df.to_dict(orient="records")
+        if missing_columns:
+            issues.append({
+                "file_name": None,
+                "issue": (
+                    "Metadata thiếu cột theo template: "
+                    + ", ".join(missing_columns)
+                ),
+            })
+    if metadata_path.exists() and not metadata_rows:
+        issues.append({
+            "file_name": None,
+            "issue": (
+                "File video_mapping_template.csv chưa có bản ghi mapping. "
+                "Chưa thể xác định video nguồn cho các ảnh/frame."
+            ),
+        })
+
+    for image in image_records:
+        file_name = image["file_name"]
+        image_id = str(image.get("image_id", "")).strip()
+
+        # Ưu tiên ghép theo tên file. Chỉ dùng image_id nếu không có
+        # file_name trong metadata tương ứng.
+        matches = metadata_by_name.get(Path(file_name).name.casefold(), [])
+        if not matches and image_id:
+            matches = metadata_by_id.get(image_id.casefold(), [])
+
+        video_id = None
+        source_video = None
+        source_reference = None
+        verification_status = "unmapped"
+        mapping_verified = False
+        source_type = "unknown"
+        source_group_id = None
+        mapping_found = bool(matches)
+
+        if len(matches) == 1:
+            metadata = matches[0]
+            video_id_value = str(metadata.get("video_id", "")).strip()
+            video_id = (
+                None
+                if video_id_value.casefold() in unresolved_values
+                else video_id_value
+            )
+            source_video_value = str(metadata.get("source_video", "")).strip()
+            source_video = source_video_value or None
+            source_reference_value = str(
+                metadata.get("source_reference", "")
+            ).strip()
+            source_reference = source_reference_value or None
+            verification_status = (
+                str(metadata.get("verification_status", "")).strip()
+                or "unverified"
+            )
+
+            mapping_verified = (
+                verification_status.casefold() in verified_statuses
+                and video_id is not None
+            )
+
+            if mapping_verified:
+                source_type = "video"
+                source_group_id = video_id
+                verified_video_ids.add(video_id)
+            else:
+                if not video_id:
+                    issues.append({
+                        "file_name": file_name,
+                        "issue": "Mapping thiếu video_id đã xác định.",
+                    })
+                if not mapping_verified:
+                    issues.append({
+                        "file_name": file_name,
+                        "issue": (
+                            "Mapping chưa được xác minh hoặc thiếu "
+                            "verification_status."
+                        ),
+                    })
+        elif len(matches) == 0:
+            issues.append({
+                "file_name": file_name,
+                "issue": "Chưa có mapping ảnh/frame với video nguồn.",
+            })
+
+        else:
+            verification_status = "duplicate_mapping"
+            issues.append({
+                "file_name": file_name,
+                "issue": (
+                    "Có nhiều dòng mapping cho ảnh này; cần nhóm xác minh."
+                ),
+            })
+
+        records.append({
+            "image_id": image_id,
+            "file_name": file_name,
+            "mapping_found": mapping_found,
+            "source_type": source_type,
+            "source_group_id": source_group_id,
+            "mapping_verified": mapping_verified,
+            "video_id": video_id,
+            "source_video": source_video,
+            "source_reference": source_reference,
+            "verification_status": verification_status,
+        })
+
+    summary = {
+        "metadata_path": str(metadata_path),
+        "metadata_file_exists": metadata_path.exists(),
+        "metadata_columns": metadata_columns,
+        "missing_columns": missing_columns,
+        "metadata_records": len(metadata_rows),
+        "total_images": len(image_records),
+        "images_with_mapping": sum(
+            row["mapping_found"] for row in records
+        ),
+        "images_without_mapping": sum(
+            not row["mapping_found"] for row in records
+        ),
+        "verified_images": sum(row["mapping_verified"] for row in records),
+        "unverified_images": sum(
+            row["mapping_found"] and not row["mapping_verified"]
+            for row in records
+        ),
+        "verified_video_count": len(verified_video_ids),
+        "duplicate_file_name_count": len(
+            duplicate_mappings["file_name"]
+        ),
+        "duplicate_image_id_count": len(
+            duplicate_mappings["image_id"]
+        ),
+        "ready_for_group_split": bool(
+            image_records
+            and not missing_columns
+            and all(row["mapping_verified"] for row in records)
+            and not duplicate_mappings["file_name"]
+            and not duplicate_mappings["image_id"]
+        ),
+    }
 
     return {
-        "mapping_path": str(mapping_path),
-        "num_mapping_rows": int(len(df)),
-        "num_unique_images": int(image_ids.nunique()),
-        "num_unique_videos": int(video_ids[~unresolved_mask].nunique()),
-        "unresolved_video_id_count": int(unresolved_mask.sum()),
-        "unverified_mapping_count": int((~verified_mask).sum()),
-        "duplicate_image_mapping_count": int(image_ids.duplicated(keep=False).sum()),
-        "unresolved_rows": unresolved_rows,
-        "unverified_rows": unverified_rows,
-        "duplicate_image_rows": duplicate_image_rows,
-        "ready_for_group_split": bool(
-            len(df) > 0
-            and not unresolved_mask.any()
-            and verified_mask.all()
-            and not image_ids.duplicated().any()
-        ),
-        "note": "Không chia split cho các frame chưa xác minh được video_id.",
+        "records": records,
+        "summary": summary,
+        "issues": issues,
+        "duplicate_mappings": duplicate_mappings,
     }
