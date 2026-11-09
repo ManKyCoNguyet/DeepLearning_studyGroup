@@ -94,7 +94,7 @@ Tệp `data/raw_inventory.csv` lưu một bản ghi cho mỗi ảnh, tổng hợ
 | Tệp nhãn rỗng | 0 |
 | Tên nhãn trùng ở nhiều đường dẫn | 0 |
 | Dòng annotation lỗi (sai định dạng, `class_id` hoặc tọa độ không hợp lệ) | 0 |
-| Tổng số khung bao | 2393+257=2650 |
+| Tổng số khung bao | 2393 |
 
 **Phân bố lớp cảu tập Train:**
 
