@@ -22,25 +22,25 @@ Dữ liệu thuộc loại ảnh tĩnh, được gán nhãn theo định dạng 
 ### 2.3. Cấu trúc dữ liệu gốc
 Bộ dữ liệu do tác giả công bố đã được phân chia sẵn thành ba tập con như sau:
 
-​```text
-Drowning Detect.v6-2000.yolov11/
-├── Train/
-│   ├── images/
-│   └── labels/
-├── Test/
-│   ├── images/
-│   └── labels/
-└── Valid/
-    ├── images/
-    └── labels/
-​```
+```text
+├──Drowning Detect.v6-2000.yolov11/
+│   ├── Train/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── Test/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── Valid/
+│   │   ├── images/
+│   │   └── labels/
+```
 
 ### 2.4. Điều chỉnh cách phân chia dữ liệu
 Công trình gốc không nêu rõ cơ sở và tiêu chí của việc phân chia dữ liệu thành các tập Train, Valid và Test. Do đó, để bảo đảm tính minh bạch và khả năng tái lập của thực nghiệm, nhóm nghiên cứu gộp hai tập Train và Valid thành một tập thống nhất, sau đó phân chia lại bằng phương pháp kiểm định chéo 3-fold (*3-fold cross-validation*). Tập Test được giữ nguyên nhằm kiểm tra mô hình.
 
 Cấu trúc dữ liệu sau khi gộp:
 
-​```text
+```text
 data
 ├── raw/
 │   ├── images/
@@ -48,7 +48,7 @@ data
 ├── Test/
 │   ├── images/
 │   └── labels/
-​```
+```
 
 Số lượng mẫu sau khi gộp: Train + Valid = 1800, Test = 200
 ## 3. Tệp kiểm kê `raw_inventory.csv`
