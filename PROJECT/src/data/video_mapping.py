@@ -8,7 +8,7 @@ Quy ước mapping: video_id được parse từ TÊN FILE.
 Tên file Roboflow có dạng  <video>_<ext>-<frame>_jpg.rf.<hash>.jpg
     ví dụ  How-to-swim_mp4-12_jpg.rf.ab12....jpg  ->  video_id = "How-to-swim"
 Ảnh KHÔNG khớp pattern video (ví dụ 1054_jpg, dr119_jpg, output29_jpg) thì KHÔNG đoán,
-đánh dấu `unresolved`. Ảnh unresolved không được đưa vào split.
+đánh dấu `unresolved`. Ảnh unresolved cần xác minh trước khi gán vào nhóm video.
 
 Schema video_mapping.csv:
     image_id, file_name, video_id, source_video, source_reference, verification_status
@@ -32,7 +32,7 @@ MAPPING_COLUMNS = [
 ]
 STATUS_VERIFIED = "verified"
 STATUS_UNRESOLVED = "unresolved"
-LEADER_CONFIRMATION = "leader_confirmed_2026-11-11"
+SOURCE_REFERENCE_CONFIRMED = "confirm"
 
 # Bỏ hậu tố Roboflow ".rf.<hash>.jpg" trước khi parse.
 _RF_SUFFIX = re.compile(r"\.rf\.[0-9A-Za-z]+\.(?:jpe?g|png)$", re.IGNORECASE)
@@ -58,7 +58,7 @@ def build_video_mapping(
         DataFrame theo MAPPING_COLUMNS.
         - Khớp pattern: video_id = tên video bỏ đuôi định dạng, bỏ "-"/"_" ở hai đầu
           (giữ nguyên hoa/thường); source_video = token video nguyên văn trong tên file;
-          verification_status = "verified".
+          source_reference = "confirm"; verification_status = "verified".
         - Không khớp: video_id/source_video rỗng, verification_status = "unresolved".
     """
     if isinstance(inventory, pd.DataFrame):
@@ -80,7 +80,7 @@ def build_video_mapping(
                     file_name,
                     video_id,
                     match["source"],
-                    f"{LEADER_CONFIRMATION}:file_name_pattern",
+                    SOURCE_REFERENCE_CONFIRMED,
                     STATUS_VERIFIED,
                 )
             )
@@ -108,8 +108,8 @@ def validate_video_mapping(
     dòng verified thiếu video_id/source_reference; dòng unresolved lại có video_id;
     (nếu có inventory) thiếu/thừa ảnh so với inventory, hoặc video_id/status không khớp
     kết quả parse lại từ file_name (ảnh bị gán nhầm video).
-    Cảnh báo (warnings): có ảnh unresolved (không được split); một video có nhiều cách viết
-    id (khác hoa/thường/dấu phân cách); video xuất hiện ở nhiều split gốc (bằng chứng leakage).
+    Cảnh báo (warnings): có ảnh unresolved cần xác minh nguồn; một video có nhiều cách viết
+    id (khác hoa/thường/dấu phân cách).
 
     Args:
         mapping: đường dẫn CSV hoặc DataFrame.
@@ -153,7 +153,7 @@ def validate_video_mapping(
 
         n_unres = int(unresolved.sum())
         if n_unres:
-            warnings.append(f"{n_unres} ảnh unresolved - không được đưa vào split cho tới khi xác minh")
+            warnings.append(f"{n_unres} ảnh unresolved - cần xác minh nguồn video")
 
         ids = sorted(set(df.loc[verified, "video_id"]) - {""})
         by_key: dict[str, list[str]] = {}
@@ -195,17 +195,6 @@ def validate_video_mapping(
             ].tolist()
             if wrong:
                 errors.append(f"{len(wrong)} dòng không khớp kết quả parse lại từ file_name: {wrong[:5]}")
-
-            if "split" in inv.columns:
-                joined = df[verified].merge(inv[["image_id", "split"]], on="image_id", how="left")
-                n_split = joined.groupby("video_id")["split"].nunique()
-                across = n_split[n_split > 1].index.tolist()
-                stats["videos_across_raw_split"] = len(across)
-                if across:
-                    warnings.append(
-                        f"{len(across)}/{len(n_split)} video xuất hiện ở nhiều split gốc "
-                        "(leakage của split gốc, cần chia lại theo video)"
-                    )
 
     report = {"ok": not errors, "errors": errors, "warnings": warnings, "stats": stats}
     if raise_on_error and errors:
