@@ -1,0 +1,6 @@
+run_id,model,seed,best_val_loss,best_val_accuracy,best_val_macro_f1,parameter_count,runtime_minutes,delta_val_loss_vs_EXP01,delta_val_accuracy_vs_EXP01,delta_val_macro_f1_vs_EXP01,delta_params_vs_EXP01,delta_runtime_vs_EXP01,wandb_url,checkpoint_path
+EXP01,small,42,,,,,,,,,,,,
+EXP02,medium,42,,,,,,,,,,,,
+EXP03,medium01,42,,,,,,,,,,,,
+EXP04,large,42,,,,,,,,,,,,
+EXP05,selected_by_publictest,42,,,,,,,,,,,,
