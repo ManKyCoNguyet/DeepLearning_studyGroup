@@ -1,7 +1,6 @@
 # Data Audit 
 - Task: N01 – Data audit
 - Người phụ trách: Nghi
-- Ngày audit: 07/11/2026 – 09/11/2026
 
 ## 1. Mục đích và phạm vi
 - Mục đích: kiểm kê dataset raw và phát hiện thiếu sót về metadata/annotation để nhóm quyết định cách xử lý dữ liệu.
@@ -22,35 +21,33 @@ Dữ liệu thuộc loại ảnh tĩnh, được gán nhãn theo định dạng 
 ### 2.3. Cấu trúc dữ liệu gốc
 Bộ dữ liệu do tác giả công bố đã được phân chia sẵn thành ba tập con như sau:
 
-```text
-├──Drowning Detect.v6-2000.yolov11/
-│   ├── Train/
-│   │   ├── images/
-│   │   └── labels/
-│   ├── Test/
-│   │   ├── images/
-│   │   └── labels/
-│   ├── Valid/
-│   │   ├── images/
-│   │   └── labels/
-```
-
-### 2.4. Điều chỉnh cách phân chia dữ liệu
-Công trình gốc không nêu rõ cơ sở và tiêu chí của việc phân chia dữ liệu thành các tập Train, Valid và Test. Do đó, để bảo đảm tính minh bạch và khả năng tái lập của thực nghiệm, nhóm nghiên cứu gộp hai tập Train và Valid thành một tập thống nhất, sau đó phân chia lại bằng phương pháp kiểm định chéo 3-fold (*3-fold cross-validation*). Tập Test được giữ nguyên nhằm kiểm tra mô hình.
-
-Cấu trúc dữ liệu sau khi gộp:
-
-```text
-data
-├── raw/
+​```
+Drowning Detect.v6-2000.yolov11/
+├── Train/
 │   ├── images/
-│   ├── labels/
+│   └── labels/
 ├── Test/
 │   ├── images/
 │   └── labels/
-```
+└── Valid/
+    ├── images/
+    └── labels/
+​```
 
-Số lượng mẫu sau khi gộp: Train + Valid = 1800, Test = 200
+### 2.4. Điều chỉnh cách phân chia dữ liệu
+Công trình gốc không nêu rõ cơ sở và tiêu chí của việc phân chia dữ liệu thành các tập Train, Valid và Test. Do đó, để bảo đảm tính minh bạch và khả năng tái lập của thực nghiệm, nhóm nghiên cứu gộp 3 tập Train, Valid và Test thành một tập thống nhất, sau đó phân chia lại bằng phương pháp kiểm định chéo 3-fold (*3-fold cross-validation*). 
+
+Cấu trúc dữ liệu sau khi gộp:
+​```
+data/
+└── raw/
+    ├── README.md
+    ├── images/
+    │   └── ...
+    └── labels/
+        └── ...
+​```
+Số lượng mẫu sau khi gộp: Train + Valid + Test = 2000
 ## 3. Tệp kiểm kê `raw_inventory.csv`
 
 Tệp `data/raw_inventory.csv` lưu một bản ghi cho mỗi ảnh, tổng hợp kết quả của ba hàm kiểm tra (`inspect_dataset()`, `inspect_annotations()`, `inspect_video_metadata()`). Tệp gồm 14 cột, chia thành ba nhóm:
@@ -76,7 +73,7 @@ Tệp `data/raw_inventory.csv` lưu một bản ghi cho mỗi ảnh, tổng hợ
 
 | Chỉ tiêu | Kết quả |
 |---|---|
-| Tổng số ảnh | 2000 (Train: 1800, Test: 200) |
+| Tổng số ảnh | 2000 |
 | Ảnh không đọc được | 0 |
 | Nhóm ảnh trùng nội dung (SHA256) | 14 nhóm |
 | Kích thước ảnh phổ biến | 640x640 |
@@ -94,17 +91,21 @@ Tệp `data/raw_inventory.csv` lưu một bản ghi cho mỗi ảnh, tổng hợ
 | Tệp nhãn rỗng | 0 |
 | Tên nhãn trùng ở nhiều đường dẫn | 0 |
 | Dòng annotation lỗi (sai định dạng, `class_id` hoặc tọa độ không hợp lệ) | 0 |
-| Tổng số khung bao | 2393 |
+| Tổng số khung bao | 2650 |
 
 **Phân bố lớp cảu tập Train:**
 
-| Lớp | Số khung bao |
-|---|---|
-| 0 | 867 |
-| 1 | 1526 |
+| Lớp | Số khung bao | Tên lớp |
+|---|---|---|
+| 0 | 969 | Drowning |
+| 1 | 1681 | Swimming |
 
 ## 6. Ánh xạ nguồn video (metadata)
 
 Tệp `data/metadata/video_mapping_template.csv` gồm các cột `image_id`, `file_name`, `video_id`, `source_video`, `source_reference`, `verification_status`. Hàm `inspect_video_metadata()` chỉ gán `source_type = "video"` và `source_group_id` khi ánh xạ có `video_id` và đã được xác minh, đồng thời không tự suy đoán `video_id`.
 
-**Kết quả.** Không ảnh nào được ánh xạ tới video nguồn (0/... ảnh), do bộ dữ liệu gốc không cung cấp `video_id`; tệp mẫu hiện chỉ chứa hàng tiêu đề. Toàn bộ ảnh vì vậy được ghi nhận là chưa xác định nguồn.
+**Kết quả.** Không ảnh nào trong 2.000 ảnh được ánh xạ tới video nguồn (0/2.000 ảnh), do bộ dữ liệu hiện có không cung cấp `video_id`; tệp mẫu hiện chỉ chứa hàng tiêu đề. Toàn bộ ảnh vì vậy được ghi nhận là chưa xác định nguồn.
+
+Tuy nhiên, khi kiểm tra tên file thì giữa các ảnh giống nhau có điểm tương đồng về cách đặt tên. Có thể xác nhận rằng tuy không có metadata nhưng các ảnh thuộc cùng video đã được gom bằng tên với nhiều cấu trúc khác nhau.
+
+Notebook `notebooks/01_data_audit.ipynb` xuất `data/metadata/video_mapping.csv` với một dòng cho mỗi ảnh, gồm `image_id`, `file_name`, `video_id`, `source_video`, `source_reference` và `verification_status`. Cell xuất gọi `build_video_mapping()` và `validate_video_mapping()` trước khi lưu. Khi không có bằng chứng theo từng ảnh, `video_id` và `source_video` để trống, trạng thái là `unresolved`; không suy luận mapping từ tên tệp. Trạng thái chỉ chuyển thành `verified` khi metadata cung cấp video ID, video nguồn và trích dẫn nguồn.
