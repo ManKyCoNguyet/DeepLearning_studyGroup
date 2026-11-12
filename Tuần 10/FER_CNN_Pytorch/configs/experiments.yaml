@@ -1,0 +1,44 @@
+# EXP05: `model: medium` chỉ là giá trị tạm ban đầu.
+# Sau EXP01-EXP04, TV4 phải thay bằng model có validation tốt nhất theo PublicTest
+# trước khi chạy EXP05. Giữ nguyên epochs=40 để chỉ thay đổi learning_rate.
+experiments:
+  - id: EXP01
+    model: small
+    purpose: baseline
+    seed: 42
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 40
+    augmentation: basic
+  - id: EXP02
+    model: medium
+    purpose: architecture_comparison
+    seed: 42
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 40
+    augmentation: basic
+  - id: EXP03
+    model: medium01
+    purpose: depth_comparison
+    seed: 42
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 40
+    augmentation: basic
+  - id: EXP04
+    model: large
+    purpose: capacity_comparison
+    seed: 42
+    learning_rate: 0.001
+    batch_size: 128
+    epochs: 40
+    augmentation: basic
+  - id: EXP05
+    model: medium  # PLACEHOLDER: thay bằng model tốt nhất theo PublicTest trước khi chạy
+    purpose: learning_rate_comparison
+    seed: 42
+    learning_rate: 0.0005
+    batch_size: 128
+    epochs: 40
+    augmentation: basic

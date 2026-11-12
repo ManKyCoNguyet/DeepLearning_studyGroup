@@ -1,0 +1,29 @@
+project:
+  name: fer2013-cnn-homework
+  seed: 42
+  device: auto
+data:
+  csv_path: data/raw/fer2013.csv
+  image_size: 48
+  num_channels: 1
+  num_classes: 7
+  batch_size: 128
+  num_workers: 2
+  train_usage: Training
+  val_usage: PublicTest
+  test_usage: PrivateTest
+training:
+  epochs: 40
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: adam
+  patience: 8
+  scheduler: reduce_on_plateau
+  class_weighted_loss: false
+logging:
+  use_wandb: true
+  wandb_project: fer2013-cnn-homework
+  run_name: EXP01_small_baseline_seed42
+  log_dir: logs/experiments
+  checkpoint_dir: checkpoints
+  figure_dir: figures
