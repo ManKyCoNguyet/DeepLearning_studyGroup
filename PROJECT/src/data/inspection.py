@@ -3,7 +3,7 @@ Kiểm tra chất lượng ảnh, annotation YOLO và metadata nguồn video.
 
 File gồm 3 hàm:
     1. inspect_dataset()
-       Kiểm kê ảnh trong data/raw/images và data/raw/test.
+       Kiểm kê ảnh trong data/raw/images.
     2. inspect_annotations()
        Kiểm tra nhãn YOLO bằng cách đối chiếu tên file ảnh và tên file .txt.
     3. inspect_video_metadata()
@@ -64,27 +64,23 @@ def inspect_dataset(
     Returns:
         dict gồm:
             records: Danh sách thông tin từng ảnh.
-            summary: Thống kê tổng quan và theo split.
+            summary: Thống kê tổng quan.
             duplicates: Các nhóm ảnh trùng SHA256.
             near_duplicates: Các cặp ảnh gần giống (nếu được bật).
             errors: Danh sách lỗi khi kiểm tra file.
     """
     raw_dir = Path(raw_dir)
-    image_roots = [
-        ("data", raw_dir / "images"),
-        ("test", raw_dir / "test"),
-    ]
+    image_root = raw_dir / "images"
 
     extensions = {ext.lower() for ext in image_extensions}
-    image_paths = []
-
-    for split, image_root in image_roots:
-        if image_root.exists():
-            for path in image_root.rglob("*"):
-                if path.is_file() and path.suffix.lower() in extensions:
-                    image_paths.append((split, path))
-
-    image_paths.sort(key=lambda item: (item[0], str(item[1]).lower()))
+    image_paths = sorted(
+        (
+            path
+            for path in image_root.rglob("*")
+            if path.is_file() and path.suffix.lower() in extensions
+        ),
+        key=lambda path: str(path).lower(),
+    ) if image_root.exists() else []
 
     records = []
     errors = []
@@ -101,7 +97,7 @@ def inspect_dataset(
                 "error": "Chưa cài ImageHash; bỏ qua near-duplicate.",
             })
 
-    for index, (split, path) in enumerate(image_paths, start=1):
+    for index, path in enumerate(image_paths, start=1):
         record = {
             "image_id": f"IMG_{index:04d}",
             "file_name": path.name,
@@ -110,7 +106,6 @@ def inspect_dataset(
             "height": None,
             "file_size_bytes": None,
             "image_readable": False,
-            "split": split,
         }
 
         try:
@@ -165,8 +160,6 @@ def inspect_dataset(
         "total_images": len(records),
         "readable_images": sum(row["image_readable"] for row in records),
         "unreadable_images": sum(not row["image_readable"] for row in records),
-        "data_images": sum(row["split"] == "data" for row in records),
-        "test_images": sum(row["split"] == "test" for row in records),
         "format_distribution": {},
         "size_distribution": {},
         "total_size_bytes": sum(
@@ -215,8 +208,7 @@ def inspect_annotations(
 
     Args:
         image_records: Danh sách records trả về từ inspect_dataset()["records"].
-        label_dirs: Các thư mục tìm file .txt. Mặc định gồm data/raw/labels
-            và data/raw/test/labels.
+        label_dirs: Các thư mục tìm file .txt. Mặc định là data/raw/labels.
         class_names: Danh sách tên lớp theo thứ tự class_id trong data.yaml.
             Nếu có, số lớp được xác định từ độ dài danh sách này.
         num_classes: Số lớp nếu không truyền class_names.
@@ -229,10 +221,7 @@ def inspect_annotations(
             duplicate_label_names: Tên nhãn bị trùng ở nhiều đường dẫn.
     """
     if label_dirs is None:
-        label_dirs = [
-            Path("data/raw/labels"),
-            Path("data/raw/test/labels"),
-        ]
+        label_dirs = [Path("data/raw/labels")]
 
     label_map = {}
     for label_dir in label_dirs:
