@@ -19,9 +19,9 @@ Bộ dữ liệu được sử dụng trong nghiên cứu này là bộ dữ li�
 Dữ liệu thuộc loại ảnh tĩnh, được gán nhãn theo định dạng YOLO11 (mỗi ảnh tương ứng một tệp nhãn `.txt` chứa lớp đối tượng và tọa độ bounding box đã chuẩn hóa).
 
 ### 2.3. Cấu trúc dữ liệu gốc
-Bộ dữ liệu do tác giả công bố đã được phân chia sẵn thành ba tập con như sau:
+Bộ dữ liệu do tác giả công bố đã được phân chia sẵn thành ba tập con như sau.
 
-​```
+``` text
 Drowning Detect.v6-2000.yolov11/
 ├── Train/
 │   ├── images/
@@ -32,13 +32,13 @@ Drowning Detect.v6-2000.yolov11/
 └── Valid/
     ├── images/
     └── labels/
-​```
+```
 
 ### 2.4. Điều chỉnh cách phân chia dữ liệu
 Công trình gốc không nêu rõ cơ sở và tiêu chí của việc phân chia dữ liệu thành các tập Train, Valid và Test. Do đó, để bảo đảm tính minh bạch và khả năng tái lập của thực nghiệm, nhóm nghiên cứu gộp 3 tập Train, Valid và Test thành một tập thống nhất, sau đó phân chia lại bằng phương pháp kiểm định chéo 3-fold (*3-fold cross-validation*). 
 
 Cấu trúc dữ liệu sau khi gộp:
-​```
+```text
 data/
 └── raw/
     ├── README.md
@@ -46,7 +46,7 @@ data/
     │   └── ...
     └── labels/
         └── ...
-​```
+```
 Số lượng mẫu sau khi gộp: Train + Valid + Test = 2000
 ## 3. Tệp kiểm kê `raw_inventory.csv`
 
