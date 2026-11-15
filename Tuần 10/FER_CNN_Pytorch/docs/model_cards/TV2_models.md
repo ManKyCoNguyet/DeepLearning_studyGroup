@@ -1,118 +1,176 @@
-# Model Card – SmallCNN
+# Model Cards – TV2
 
-## 1. Thông tin chung
+**Thành viên phụ trách:** TV2  
+**Dự án:** Facial Expression Recognition using CNN  
+**Dataset:** FER2013  
+**Input format:** Grayscale image, 48 × 48 pixels  
+**Number of classes:** 7
 
-| Thuộc tính | Giá trị |
+---
+
+## 1. M01 – SmallCNN
+
+### 1.1. Model Overview
+
+SmallCNN là kiến trúc CNN cơ sở gồm hai convolution block. Mô hình được thiết kế tương đối gọn nhẹ, phù hợp làm baseline để đánh giá khả năng nhận diện biểu cảm khuôn mặt và so sánh với các kiến trúc phức tạp hơn.
+
+### 1.2. Architecture
+
+| Thành phần | Cấu hình |
 |---|---|
-| Model name | SmallCNN |
-| Model ID | M01 |
-| Người phụ trách | TV2 |
-| Framework | PyTorch |
-| Input shape | `[B, 1, 48, 48]` |
-| Output shape | `[B, 7]` |
-| Number of classes | 7 |
-| Output type | Raw logits |
-| Loss compatibility | CrossEntropyLoss |
+| Input | 1 × 48 × 48 |
+| Block 1 | 2 Conv2D, 64 channels |
+| Block 2 | 2 Conv2D, 128 channels |
+| Pooling | MaxPool2D (2 × 2) sau mỗi block |
+| Normalization | Batch Normalization |
+| Activation | ReLU |
+| Dropout trong block | Dropout2D (0.2) |
+| Flatten | 128 × 12 × 12 = 18,432 |
+| Fully Connected 1 | 18,432 → 512 |
+| Activation | ReLU |
+| Dropout classifier | 0.5 |
+| Output Layer | 512 → 7 |
 
-## 2. Mục tiêu thiết kế
+### 1.3. Feature Map Dimensions
 
-SmallCNN được xây dựng làm mô hình CNN baseline cho bài toán nhận diện cảm xúc khuôn mặt FER2013.
+| Stage | Output Shape |
+|---|---|
+| Input | (B, 1, 48, 48) |
+| Block 1 | (B, 64, 24, 24) |
+| Block 2 | (B, 128, 12, 12) |
+| Flatten | (B, 18,432) |
+| FC 1 | (B, 512) |
+| Output | (B, 7) |
 
-Mô hình sử dụng hai convolution blocks để trích xuất đặc trưng từ ảnh grayscale kích thước 48×48, sau đó sử dụng fully connected layers để phân loại thành 7 lớp cảm xúc.
+### 1.4. Model Parameters
 
-Mục tiêu là tạo một kiến trúc tương đối gọn, dễ kiểm tra và có thể sử dụng làm baseline để so sánh với các kiến trúc CNN sâu hơn.
+- Trainable parameters: **9,700,679**
+- Output: 7 raw logits tương ứng với 7 lớp biểu cảm.
+- Không áp dụng Softmax bên trong mô hình; sử dụng trực tiếp logits với CrossEntropyLoss.
 
-## 3. Kiến trúc mô hình
+### 1.5. Advantages and Limitations
 
-### 3.1. Feature Extraction
-
-**Block 1**
-
-- Conv2d: 1 → 64 channels, kernel 3×3, padding 1.
-- BatchNorm2d: 64.
-- ReLU.
-- Lặp lại convolution block lần thứ hai với 64 channels.
-- MaxPool2d: 2×2.
-- Dropout2d: 0.2.
-
-Output shape: `[B, 64, 24, 24]`.
-
-**Block 2**
-
-- Conv2d: 64 → 128 channels, kernel 3×3, padding 1.
-- BatchNorm2d: 128.
-- ReLU.
-- Lặp lại convolution block lần thứ hai với 128 channels.
-- MaxPool2d: 2×2.
-- Dropout2d: 0.2.
-
-Output shape: `[B, 128, 12, 12]`.
-
-### 3.2. Classifier
-
-- Flatten: chuyển feature map thành vector 18,432 chiều.
-- Linear: 18,432 → 512.
-- ReLU.
-- Dropout: 0.5.
-- Linear: 512 → 7.
-
-Output cuối cùng là raw logits, không áp dụng Softmax trong forward().
-
-## 4. Luồng dữ liệu
-
-Input: `[B, 1, 48, 48]`
-
-→ Block 1: `[B, 64, 24, 24]`
-
-→ Block 2: `[B, 128, 12, 12]`
-
-→ Flatten: `[B, 18432]`
-
-→ Linear + ReLU + Dropout: `[B, 512]`
-
-→ Output Linear: `[B, 7]`
-
-## 5. Thông số mô hình
-
-| Thuộc tính | Giá trị |
-|---|---:|
-| Convolution blocks | 2 |
-| Convolution layers | 4 |
-| Channels | 64, 128 |
-| Kernel size | 3×3 |
-| Pooling | MaxPool 2×2 |
-| Block dropout | 0.2 |
-| Classifier hidden units | 512 |
-| Classifier dropout | 0.5 |
-| Trainable parameters | 9,700,679 |
-
-## 6. Ưu điểm và hạn chế
-
-**Ưu điểm**
+**Advantages**
 - Kiến trúc đơn giản, dễ triển khai và kiểm thử.
-- Số convolution blocks ít hơn các mô hình sâu hơn.
-- Có BatchNorm và Dropout để hỗ trợ quá trình huấn luyện.
-- Có thể sử dụng làm baseline để so sánh với MediumCNN, Medium01CNN và LargeCNN.
+- Số convolution block ít hơn MediumCNN.
+- Phù hợp làm mô hình baseline để so sánh.
 
-**Hạn chế**
-- Chỉ sử dụng hai convolution blocks nên khả năng học đặc trưng phân cấp có thể hạn chế hơn các mô hình sâu.
-- Lớp Linear đầu tiên có số lượng tham số lớn do sử dụng Flatten trên feature map 128×12×12.
-- Số tham số lớn có thể làm tăng chi phí bộ nhớ và nguy cơ overfitting.
+**Limitations**
+- Độ sâu mạng còn hạn chế.
+- Khả năng học các đặc trưng phức tạp có thể thấp hơn các kiến trúc sâu hơn.
+- Hiệu năng thực tế cần được xác định thông qua quá trình huấn luyện và đánh giá.
 
-## 7. Kiểm thử
+### 1.6. Source Files
 
-Các kiểm tra cần thực hiện:
-
-- Input `[B, 1, 48, 48]` tạo output `[B, 7]`.
-- Hỗ trợ nhiều batch sizes.
-- Forward pass trên CPU.
-- Output là raw logits.
-- Tương thích với `torch.nn.CrossEntropyLoss`.
-- Backpropagation tạo gradient cho các tham số mô hình.
-
-## 8. Tệp triển khai
-
-- Model implementation: `src/models/cnn_small.py`
-- Shared blocks: `src/models/common.py`
+- Implementation: `src/models/cnn_small.py`
+- Shared components: `src/models/common.py`
 - Model factory: `src/models/__init__.py`
-- Model tests: `tests/test_models.py`
+- Unit tests: `tests/test_models.py`
+
+---
+
+## 2. M02 – MediumCNN
+
+### 2.1. Model Overview
+
+MediumCNN là kiến trúc CNN gồm ba convolution block với số lượng channels tăng dần. So với SmallCNN, mô hình có thêm một block tích chập và sử dụng classifier có kích thước lớn hơn.
+
+Mục tiêu là tăng khả năng trích xuất đặc trưng từ ảnh khuôn mặt thông qua kiến trúc sâu hơn.
+
+### 2.2. Architecture
+
+| Thành phần | Cấu hình |
+|---|---|
+| Input | 1 × 48 × 48 |
+| Block 1 | 2 Conv2D, 64 channels |
+| Block 2 | 3 Conv2D, 128 channels |
+| Block 3 | 3 Conv2D, 256 channels |
+| Pooling | MaxPool2D (2 × 2) sau mỗi block |
+| Normalization | Batch Normalization |
+| Activation | ReLU |
+| Dropout trong block | Dropout2D (0.2) |
+| Flatten | 256 × 6 × 6 = 9,216 |
+| Fully Connected 1 | 9,216 → 1,024 |
+| Activation | ReLU |
+| Dropout classifier | 0.5 |
+| Output Layer | 1,024 → 7 |
+
+### 2.3. Feature Map Dimensions
+
+| Stage | Output Shape |
+|---|---|
+| Input | (B, 1, 48, 48) |
+| Block 1 | (B, 64, 24, 24) |
+| Block 2 | (B, 128, 12, 12) |
+| Block 3 | (B, 256, 6, 6) |
+| Flatten | (B, 9,216) |
+| FC 1 | (B, 1,024) |
+| Output | (B, 7) |
+
+### 2.4. Model Parameters
+
+- Trainable parameters: **11,328,583**
+- Output: 7 raw logits tương ứng với 7 lớp biểu cảm.
+- Không áp dụng Softmax bên trong mô hình; sử dụng trực tiếp logits với CrossEntropyLoss.
+
+### 2.5. Advantages and Limitations
+
+**Advantages**
+- Có ba convolution block, tăng chiều sâu so với SmallCNN.
+- Số lượng channels tăng dần giúp trích xuất đặc trưng ở nhiều mức độ.
+- Có thể sử dụng để so sánh ảnh hưởng của kiến trúc sâu hơn trong thực nghiệm.
+
+**Limitations**
+- Số lượng tham số lớn hơn SmallCNN.
+- Chi phí tính toán và bộ nhớ có thể cao hơn.
+- Hiệu quả thực tế cần được xác minh bằng kết quả huấn luyện và đánh giá trên tập dữ liệu.
+
+### 2.6. Source Files
+
+- Implementation: `src/models/cnn_medium.py`
+- Shared components: `src/models/common.py`
+- Model factory: `src/models/__init__.py`
+- Unit tests: `tests/test_models.py`
+
+---
+
+## 3. Shared Components and Integration
+
+Hai mô hình sử dụng hàm `conv_block()` được định nghĩa trong `src/models/common.py`.
+
+Mỗi convolution block gồm:
+- Conv2D
+- Batch Normalization
+- ReLU
+- MaxPool2D
+- Dropout2D
+
+Các mô hình được đăng ký thông qua Model Factory tại `src/models/__init__.py` và có thể được khởi tạo bằng:
+
+```python
+from src.models import build_model
+
+small_model = build_model("small", num_classes=7)
+medium_model = build_model("medium", num_classes=7)
+```
+
+## 4. Testing Summary
+
+Các kiểm thử tập trung vào:
+
+1. Kiểm tra kích thước đầu ra.
+2. Kiểm tra nhiều batch size.
+3. Kiểm tra forward trên CPU.
+4. Kiểm tra CrossEntropyLoss và backward propagation.
+
+**M02 – MediumCNN:** Đã xác nhận 4/4 kiểm thử riêng thành công.
+
+Kết quả kiểm thử toàn bộ và contract test được ghi nhận sau khi chạy hoàn tất trên môi trường tích hợp.
+
+## 5. Notes
+
+- Các mô hình nhận đầu vào grayscale có shape `(B, 1, 48, 48)`.
+- Số lớp mặc định là 7.
+- Đầu ra là logits, không phải xác suất.
+- Model Card mô tả cấu trúc kiến trúc, không khẳng định mô hình nào có accuracy tốt hơn khi chưa có kết quả thực nghiệm.
+- Việc huấn luyện, cấu hình thiết bị và ghi nhận kết quả thực nghiệm thuộc pipeline huấn luyện do thành viên phụ trách training đảm nhận.
