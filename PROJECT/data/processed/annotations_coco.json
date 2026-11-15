@@ -3330,18 +3330,6 @@
       "height": 640
     },
     {
-      "id": 555,
-      "file_name": "both2_mp4-7_jpg.rf.3d3c2e69642b4eb3380776c915ac485d.jpg",
-      "width": 640,
-      "height": 640
-    },
-    {
-      "id": 556,
-      "file_name": "both2_mp4-8_jpg.rf.2592b798e6d4fce24c3170f13767a86d.jpg",
-      "width": 640,
-      "height": 640
-    },
-    {
       "id": 557,
       "file_name": "Caught-on-tape-A-man-is-drowning-and-no-one-saves-him_mp4-0018_jpg.rf.763d07b2a0b2ae1076a3ddef821a15d3.jpg",
       "width": 640,
@@ -6602,18 +6590,6 @@
     {
       "id": 1100,
       "file_name": "notdrowning_mp4-3_jpg.rf.f783ca2f73bf7baf1316e0515f104dd7.jpg",
-      "width": 640,
-      "height": 640
-    },
-    {
-      "id": 1101,
-      "file_name": "notdrowning_mp4-4_jpg.rf.332b815e7dd0d44aab37ccc3d22ffcbc.jpg",
-      "width": 640,
-      "height": 640
-    },
-    {
-      "id": 1102,
-      "file_name": "notdrowning_mp4-8_jpg.rf.04c05865d46419dec0449e062fd3e9af.jpg",
       "width": 640,
       "height": 640
     },
@@ -16029,32 +16005,6 @@
       "iscrowd": 0
     },
     {
-      "id": 608,
-      "image_id": 555,
-      "category_id": 0,
-      "bbox": [
-        256.25,
-        81.25,
-        381.5,
-        558.5
-      ],
-      "area": 213067.75,
-      "iscrowd": 0
-    },
-    {
-      "id": 609,
-      "image_id": 556,
-      "category_id": 0,
-      "bbox": [
-        255.75,
-        21.25,
-        292.5,
-        532.5
-      ],
-      "area": 155756.25,
-      "iscrowd": 0
-    },
-    {
       "id": 610,
       "image_id": 557,
       "category_id": 0,
@@ -23371,32 +23321,6 @@
         278.0
       ],
       "area": 176530.0,
-      "iscrowd": 0
-    },
-    {
-      "id": 1173,
-      "image_id": 1101,
-      "category_id": 0,
-      "bbox": [
-        99.5,
-        41.75,
-        365.0,
-        357.5
-      ],
-      "area": 130487.5,
-      "iscrowd": 0
-    },
-    {
-      "id": 1174,
-      "image_id": 1102,
-      "category_id": 0,
-      "bbox": [
-        85.5,
-        32.25,
-        471.0,
-        379.5
-      ],
-      "area": 178744.5,
       "iscrowd": 0
     },
     {
