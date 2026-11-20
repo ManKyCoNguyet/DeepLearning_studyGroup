@@ -1,0 +1,9 @@
+# Danh sách khởi đầu – cần rà soát theo import thực tế của từng module
+torch
+torchvision
+numpy
+pandas
+matplotlib
+Pillow
+scikit-learn
+tqdm
