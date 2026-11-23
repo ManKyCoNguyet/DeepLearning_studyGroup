@@ -1,0 +1,17 @@
+﻿metric,value
+coco_image_count,1355.0
+annotation_count,1461.0
+images_without_bbox,0.0
+images_with_1_bbox,1279.0
+images_with_2_bbox,61.0
+images_with_3plus_bbox,15.0
+declared_candidate_video_count,90.0
+source_evidence_verified_video_count,90.0
+source_evidence_verified_image_count,1355.0
+images_per_video_min,1.0
+images_per_video_median,5.0
+images_per_video_mean,15.055555555555555
+images_per_video_max,142.0
+class_imbalance_ratio_max_over_min,1.0433566433566435
+images_with_both_classes,29.0
+images_without_any_class,0.0

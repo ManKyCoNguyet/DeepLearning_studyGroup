@@ -1,0 +1,12 @@
+﻿metric,value
+annotation_count,1461
+invalid_bbox_count,0
+negative_coordinate_count,0
+out_of_bounds_count,0
+nonpositive_dimensions_count,0
+nonpositive_area_count,0
+duplicate_bbox_count,0
+small_area_fraction_threshold,0.01
+medium_area_fraction_threshold,0.1
+video_mapping_complete,True
+unmapped_or_unverified_image_count,0
