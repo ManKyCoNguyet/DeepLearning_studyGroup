@@ -236,6 +236,7 @@ def run_experiment(
     early_stopping: Optional[Any] = None,
     resume_path: Optional[str | Path] = None,
     on_epoch_end: Optional[Callable[[dict], None]] = None,
+    on_resume: Optional[Callable[[dict], None]] = None,
 ) -> dict:
     """
     Điều phối một thực nghiệm training hoàn chỉnh.
@@ -317,6 +318,13 @@ def run_experiment(
         start_epoch = resume_info["start_epoch"]
         best_val_loss = resume_info["best_val_loss"]
         best_epoch = resume_info["best_epoch"]
+
+        # Callback mở rộng sau khi khôi phục checkpoint.
+        if on_resume is not None:
+            on_resume({
+                "resume_path": Path(resume_path),
+                "resume_info": resume_info,
+            })
 
     if start_epoch > epochs:
         raise ValueError(
