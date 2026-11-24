@@ -1,0 +1,20 @@
+{
+  "experiment_id": "ssd300_hpo_f1_s42_20261118-121910",
+  "model": "SSD300",
+  "experiment_type": "hpo",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 13,
+  "best_val_map_50": 0.5966733631519905,
+  "best_val_map_50_95": 0.30171420810608557,
+  "precision": 0.637223974763407,
+  "recall": 0.5037406483790524,
+  "latency_ms_per_image": "NA",
+  "fps": "NA",
+  "num_parameters": 23879570,
+  "train_time_sec": 784.1778031210001,
+  "checkpoint_path": "experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-121910/best.pt",
+  "wandb_run_url": "NA",
+  "status": "completed",
+  "notes": "Optuna trial #2 (TPE + MedianPruner, chỉ fold 1). Đây là trial tốt nhất, được chọn để xác nhận 3-fold."
+}

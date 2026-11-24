@@ -1,0 +1,20 @@
+{
+  "experiment_id": "ssd300_hpo_f1_s42_20261118-124528",
+  "model": "SSD300",
+  "experiment_type": "hpo",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 15,
+  "best_val_map_50": 0.1033146630346356,
+  "best_val_map_50_95": 0.04560000015470232,
+  "precision": 0.28125,
+  "recall": 0.06733167082294264,
+  "latency_ms_per_image": "NA",
+  "fps": "NA",
+  "num_parameters": 23879570,
+  "train_time_sec": 794.3267893850002,
+  "checkpoint_path": "experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-124528/best.pt",
+  "wandb_run_url": "NA",
+  "status": "completed",
+  "notes": "Optuna trial #4 (TPE + MedianPruner, chỉ fold 1)."
+}
