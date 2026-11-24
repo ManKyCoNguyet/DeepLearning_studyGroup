@@ -1,9 +1,46 @@
 _base_: ../baselines/ssd300.yaml
-status: TODO_AFTER_EXPERIMENTS
-selected_config: null
+status: SELECTED_DEVELOPMENT_ONLY
+model:
+  name: ssd300
+  pretrained: coco
+  num_classes: 2
+  image_size: 300
+  original_size: 640
+  score_thresh: 0.001
+  nms_thresh: 0.45
+  detections_per_img: 100
+training:
+  optimizer: SGD
+  learning_rate: 0.000684792009557478
+  weight_decay: 0.001
+  batch_size: 8
+  epochs: 15
+  max_train_batches: null
+  early_stopping:
+    monitor: val_map50_95
+    mode: max
+    patience: 4
 evidence:
-  experiment_id: null
-  wandb_run_url: null
-  development_cv_mean: null
-  development_cv_std: null
-  selection_rationale: Chưa chọn. Chỉ điền sau khảo sát và xác nhận 3-fold CV.
+  study_name: ssd300_optuna_v1
+  best_trial: 2
+  experiment_id: ssd300_hpo_f1_s42_20261118-121910
+  wandb_run_url: NA
+  trial_val_map50_95_fold1: 0.30171420810608557
+  development_cv_mean: 0.29626345937521503
+  development_cv_std: 0.028340666728107235
+  confirm_runs:
+  - fold: 1
+    experiment_id: ssd300_hpo_f1_s42_20261118-134134
+    wandb_url: NA
+    val_map50_95: 0.3009480796245923
+  - fold: 2
+    experiment_id: ssd300_hpo_f2_s42_20261118-135446
+    wandb_url: NA
+    val_map50_95: 0.32196993069345164
+  - fold: 3
+    experiment_id: ssd300_hpo_f3_s42_20261118-140611
+    wandb_url: NA
+    val_map50_95: 0.26587236780760115
+  selection_rationale: 'Trial #2 có val_map50_95 cao nhất trên fold 1 trong 20 trial
+    Optuna (TPE + MedianPruner); xác nhận 3 fold Development đạt 0.2963 ± 0.0283.
+    Không dùng Test.'
