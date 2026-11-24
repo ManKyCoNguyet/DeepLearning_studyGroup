@@ -1,0 +1,12 @@
+# C03 CNN MNIST (TV2) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT | 1.4s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/CNN/
+  [PASS] import mnist_cnn_model / _train / _predict
+  [PASS] đọc dữ liệu MNIST (get_loaders): train 60000 / test 10000, batch x(128, 1, 28, 28) y(128,), pixel [0, 1]
+  [PASS] forward và shape output: (4,1,28,28) -> (4, 10), params 1,817,610
+  [PASS] loss + backward + optimizer.step: CrossEntropy=2.3021, 12/12 tensor tham số được cập nhật
+  [PASS] train/evaluate ngắn (2048 ảnh train, 1024 ảnh test): train loss 2.3046 acc 0.092 | test loss 2.3054 acc 0.089
+  [PASS] predict + trích đặc trưng fc2/pool3: probs (12, 10) (tổng = 1), fc2 (3, 512), pool3-GAP (3, 256)
+  [PASS] lưu checkpoint + load_model: output trước/sau khi nạp lại trùng khớp

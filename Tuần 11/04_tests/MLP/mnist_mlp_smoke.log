@@ -1,0 +1,25 @@
+torch 2.14.0+cu130 | device: cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+60000 train samples
+10000 test samples
+x_train (60000, 28, 28) torch.float32 | y_train (60000,) torch.int64
+MnistMLP(
+  (flatten): Flatten(start_dim=1, end_dim=-1)
+  (fc1): Linear(in_features=784, out_features=512, bias=True)
+  (dropout1): Dropout(p=0.2, inplace=False)
+  (fc2): Linear(in_features=512, out_features=512, bias=True)
+  (dropout2): Dropout(p=0.2, inplace=False)
+  (fc3): Linear(in_features=512, out_features=10, bias=True)
+)
+  fc1                  out=512  params=401920
+  fc2                  out=512  params=262656
+  fc3_10ways_softmax   out=10   params=5130
+  Total params: 669706
+forward check: input (128, 28, 28) -> output (128, 10)
+Epoch 1/1 - loss: 2.2791 - accuracy: 0.1574 - val_loss: 2.2020 - val_accuracy: 0.3258
+> training time is 0.0042 minutes
+Test loss: 2.1815639343261717
+Test accuracy: 0.355
+sample #2732: input (1, 28, 28) -> y_pred (1, 10), sum=1.000000, true=6, pred=6
+y_feat (1, 512), y_pred (1, 10)
+reloaded state_dict -> test accuracy 0.3550
+saved outputs to D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\02_pytorch\MLP\outputs\mnist_mlp\smoke

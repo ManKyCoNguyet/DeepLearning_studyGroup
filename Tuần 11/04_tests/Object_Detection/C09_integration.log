@@ -1,0 +1,14 @@
+# C09 Object Detection (TV4) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT MỘT PHẦN | 5.7s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/Object_Detection/
+  [PASS] đường dẫn dữ liệu car_data: 03_data/car_data/data/obj_detection (notebook gốc trỏ /kaggle/input/..., bộ test thay ROOT)
+  [PASS] nạp class/hàm từ notebook detection
+  [PASS] liệt kê ảnh và chia train/test (theo cell 2 của notebook): vehicles 8792, non-vehicles 8968; train 12432 / test 5328
+  [PASS] đọc batch, nhãn +1/-1: x(128, 3, 64, 64) [-1.00, 1.00] (x/127.5 - 1 như Lambda gốc), y(128,) giá trị [-1.0, 1.0]
+  [PASS] forward và shape output: (4,3,64,64) -> (4,) trong [-1, 1] (tanh), params 83,367
+  [PASS] loss (MSE) + backward + step, train/evaluate ngắn qua run_epoch của notebook: 1 bước: MSE 0.9888; train MSE 0.9278 acc 0.560 | test MSE 0.8404 acc 0.732 (1024 ảnh mỗi tập)
+  [PASS] nạp checkpoint bàn giao vehicle_cnn_best.zip, đánh giá trên toàn bộ tập test: file .zip thực chất là checkpoint torch.save (.pth); epoch 5, best_val_loss 0.05433; chạy lại trên 5328 ảnh test: MSE 0.05433, patch accuracy 0.9835
+  [PASS] chạy mô hình fully-convolutional trên ảnh lớn test.jpg (heatmap): ảnh (720, 1280) -> heatmap (83, 153), 85 ô > 0.99 (ngưỡng của notebook gốc)
+  [MISSING] định vị xe trên test.jpg (heatmap -> vẽ khung): notebook gốc có get_conv(input_shape=(None,None,3)) + locate() vẽ bounding box; bản PyTorch bàn giao chỉ có phần huấn luyện bộ phân loại patch, phần định vị nhắc tới 'Notebook 03' nhưng không có trong thư mục
