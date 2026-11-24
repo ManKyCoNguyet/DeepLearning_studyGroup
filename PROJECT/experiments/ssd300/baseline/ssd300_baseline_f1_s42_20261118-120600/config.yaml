@@ -1,0 +1,16 @@
+model: ssd300
+params:
+  optimizer: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  batch_size: 16
+fold: 1
+seed: 42
+max_epochs: 3
+patience: 2
+monitor: val_map50
+max_train_batches: 30
+pretrained: torchvision 0.29.1+cu130 SSD300_VGG16_Weights.COCO_V1
+image_size: 300
+device: Tesla T4
+trial: null
