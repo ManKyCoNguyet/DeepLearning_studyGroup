@@ -65,21 +65,33 @@ def test_predict_output_format():
         if len(p["labels"]):
             assert p["labels"].min() >= 0 and p["labels"].max() <= 1   # id lớp của nhóm
             assert p["scores"].min() >= 0 and p["scores"].max() <= 1
-            assert p["boxes"].max() <= 640 + 1  # đã đổi về ảnh gốc 640
+            assert p["boxes"].max() <= 300 + 1  # mặc định box theo ảnh đầu vào 300
         assert int(p["image_id"]) == int(iid)
 
 
-def test_predict_scales_boxes_to_original_size():
-    """Box ở hệ 300 phải được nhân 640/300 khi trả ra."""
+def test_predict_without_image_ids_and_list_input():
+    """Evaluator mới và measure_latency gọi predict không có image_ids, có khi truyền list ảnh."""
+    model = build_ssd300(pretrained=None).eval()
+    images = [torch.rand(3, 300, 300), torch.rand(3, 300, 300)]
+    preds = model.predict(images, score_threshold=0.0)
+    assert len(preds) == 2
+    assert preds[0]["image_id"] is None
+
+
+def test_predict_box_scale():
+    """Mặc định giữ box hệ 300; to_original_size=True thì nhân 640/300 (cho demo)."""
     model = build_ssd300(pretrained=None).eval()
     fake_out = [{"boxes": torch.tensor([[30.0, 60.0, 150.0, 300.0]]),
                  "labels": torch.tensor([1]), "scores": torch.tensor([0.9])}]
     model.model.forward = lambda images, targets=None: fake_out   # bỏ qua mạng thật
     images = torch.rand(1, 3, 300, 300)
+
     pred = model.predict(images, [torch.tensor([7])], score_threshold=0.5)[0]
-    expected = torch.tensor([[64.0, 128.0, 320.0, 640.0]])
-    assert torch.allclose(pred["boxes"], expected)
+    assert torch.allclose(pred["boxes"], torch.tensor([[30.0, 60.0, 150.0, 300.0]]))
     assert pred["labels"].tolist() == [0]   # nhãn SSD 1 -> lớp 0 (Drowning)
+
+    pred = model.predict(images, [torch.tensor([7])], score_threshold=0.5, to_original_size=True)[0]
+    assert torch.allclose(pred["boxes"], torch.tensor([[64.0, 128.0, 320.0, 640.0]]))
 
 
 def test_state_dict_roundtrip():
