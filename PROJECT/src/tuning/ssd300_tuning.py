@@ -114,7 +114,8 @@ def train_and_validate(model, params, args, fold, max_epochs, patience, monitor,
                                             max_train_batches, seed)
     optimizer = make_optimizer(params["optimizer"], model, params["learning_rate"],
                                params["weight_decay"])
-    evaluator = Evaluator(Path(args.data_root) / "processed/annotations_coco.json", device=args.device)
+    # Evaluator bản mới của Tiến: không cần đường dẫn COCO, ground truth lấy từ dataloader
+    evaluator = Evaluator()
     early = EarlyStopping(patience=patience, mode="max")
 
     snapshot = {"model": "ssd300", "params": params, "fold": fold, "seed": seed,
@@ -134,9 +135,10 @@ def train_and_validate(model, params, args, fold, max_epochs, patience, monitor,
             t0 = time.perf_counter()
             tr = train_one_epoch(model, train_loader, optimizer, device=device, max_grad_norm=10.0)
             va = validate_one_epoch(model, val_loader, device=device)
-            m = evaluator.evaluate(model, val_loader, measure_speed=False)
+            m = evaluator.evaluate(model, val_loader, device=args.device)
+            # tên cột trong history giữ như D02 (val_map50...) để log cũ và mới cùng một kiểu
             row = {"train_loss": tr["train_loss"], "val_loss": va["val_loss"],
-                   "val_map50": m["map50"], "val_map50_95": m["map50_95"],
+                   "val_map50": m["map_50"], "val_map50_95": m["map_50_95"],
                    "val_precision": m["precision"], "val_recall": m["recall"],
                    "lr": optimizer.param_groups[0]["lr"],
                    "epoch_time_s": time.perf_counter() - t0}
