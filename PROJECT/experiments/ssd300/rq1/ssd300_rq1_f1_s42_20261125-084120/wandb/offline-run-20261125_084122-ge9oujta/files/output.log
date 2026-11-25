@@ -1,0 +1,31 @@
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 1: loss 5.963/4.373 mAP50 0.166 mAP50-95 0.064
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 2: loss 3.570/3.911 mAP50 0.394 mAP50-95 0.171
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 3: loss 2.988/3.754 mAP50 0.420 mAP50-95 0.192
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 4: loss 2.638/3.904 mAP50 0.500 mAP50-95 0.227
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 5: loss 2.380/3.580 mAP50 0.550 mAP50-95 0.266
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 6: loss 2.158/3.744 mAP50 0.522 mAP50-95 0.246
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 7: loss 1.993/3.836 mAP50 0.571 mAP50-95 0.272
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 8: loss 1.804/3.616 mAP50 0.523 mAP50-95 0.256
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 9: loss 1.668/3.727 mAP50 0.555 mAP50-95 0.261
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 10: loss 1.541/3.794 mAP50 0.589 mAP50-95 0.289
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 11: loss 1.410/3.930 mAP50 0.560 mAP50-95 0.277
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 12: loss 1.303/4.016 mAP50 0.588 mAP50-95 0.299
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 13: loss 1.236/3.790 mAP50 0.599 mAP50-95 0.297
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 14: loss 1.179/3.977 mAP50 0.568 mAP50-95 0.282
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run
+[ssd300_rq1_f1_s42_20261125-084120] epoch 15: loss 1.074/4.111 mAP50 0.551 mAP50-95 0.270
+[34m[1mwandb[0m: [33mWARNING[0m URL not available in offline run

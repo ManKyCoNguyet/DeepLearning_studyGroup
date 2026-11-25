@@ -1,0 +1,20 @@
+2026-11-25 08:54:45,405 INFO    MainThread:2503 [wandb_init.py:setup_run_log_directory():729] Logging user logs to experiments/ssd300/rq1/ssd300_rq1_f2_s42_20261125-085445/wandb/offline-run-20261125_085445-pd5o03qp/logs/debug.log
+2026-11-25 08:54:45,406 INFO    MainThread:2503 [wandb_init.py:setup_run_log_directory():730] Logging internal logs to experiments/ssd300/rq1/ssd300_rq1_f2_s42_20261125-085445/wandb/offline-run-20261125_085445-pd5o03qp/logs/debug-internal.log
+2026-11-25 08:54:45,406 INFO    MainThread:2503 [wandb_init.py:init():772] calling init triggers
+2026-11-25 08:54:45,406 INFO    MainThread:2503 [wandb_init.py:init():777] wandb.init called with sweep_config: {}
+config: {'model': 'ssd300', 'params': {'optimizer': 'SGD', 'learning_rate': 0.000684792009557478, 'weight_decay': 0.001, 'batch_size': 8}, 'fold': 2, 'seed': 42, 'max_epochs': 15, 'patience': 4, 'monitor': 'val_map50_95', 'max_train_batches': None, 'pretrained': 'torchvision 0.29.1+cu130 SSD300_VGG16_Weights.COCO_V1', 'image_size': 300, 'device': 'Tesla T4', 'trial': None, 'experiment_id': 'ssd300_rq1_f2_s42_20261125-085445', 'experiment_type': 'rq1', '_wandb': {}}
+2026-11-25 08:54:45,407 INFO    MainThread:2503 [wandb_init.py:init():820] starting backend
+2026-11-25 08:54:45,407 INFO    MainThread:2503 [wandb_init.py:init():835] sending inform_init request
+2026-11-25 08:54:45,540 INFO    MainThread:2503 [wandb_init.py:init():840] backend started and connected
+2026-11-25 08:54:45,542 INFO    MainThread:2503 [wandb_init.py:init():910] updated telemetry
+2026-11-25 08:54:45,549 INFO    MainThread:2503 [wandb_init.py:init():933] communicating run to backend with 90.0 second timeout
+2026-11-25 08:54:45,553 INFO    MainThread:2503 [wandb_init.py:init():978] starting run threads in backend
+2026-11-25 08:54:46,535 INFO    MainThread:2503 [wandb_run.py:_console_start():2621] atexit reg
+2026-11-25 08:54:46,536 INFO    MainThread:2503 [wandb_run.py:_redirect():2471] redirect: wrap_raw
+2026-11-25 08:54:46,536 INFO    MainThread:2503 [wandb_run.py:_redirect():2540] Wrapping output streams.
+2026-11-25 08:54:46,536 INFO    MainThread:2503 [wandb_run.py:_redirect():2563] Redirects installed.
+2026-11-25 08:54:46,538 INFO    MainThread:2503 [wandb_init.py:init():1016] run started, returning control to user process
+2026-11-25 09:05:56,845 INFO    MainThread:2503 [wandb_run.py:_finish():2383] finishing run drowning-detection/pd5o03qp
+2026-11-25 09:05:56,846 INFO    MainThread:2503 [wandb_run.py:_atexit_cleanup():2588] got exitcode: 0
+2026-11-25 09:05:56,847 INFO    MainThread:2503 [wandb_run.py:_restore():2570] restore
+2026-11-25 09:05:56,847 INFO    MainThread:2503 [wandb_run.py:_restore():2576] restore done
