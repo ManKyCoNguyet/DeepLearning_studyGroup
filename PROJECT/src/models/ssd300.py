@@ -2,9 +2,10 @@
 
     model = build_ssd300(pretrained="coco")   # "coco" | "imagenet" | None
     losses = model(images, targets)
-    preds = model.predict(images, image_ids)
+    preds = model.predict(images)                          # box theo ảnh 300 (dùng cho evaluator)
+    preds = model.predict(images, to_original_size=True)   # box theo ảnh gốc 640 (dùng cho demo)
 
-Lưu ý: nhãn +1 khi train vì SSD dùng 0 làm nền; predict() đổi box từ 300 về ảnh gốc 640.
+Lưu ý: nhãn +1 khi train vì SSD dùng 0 làm nền.
 """
 from __future__ import annotations
 
@@ -96,10 +97,22 @@ class SSD300Adapter(DetectionModelAdapter):
         return losses
 
     @torch.no_grad()
-    def predict(self, images, image_ids, score_threshold: float = DEFAULT_SCORE_THRESHOLD):
-        """Dự đoán theo interface: list dict boxes (xyxy, ảnh gốc), labels, scores, image_id."""
+    def predict(self, images, image_ids=None, score_threshold: float = DEFAULT_SCORE_THRESHOLD,
+                to_original_size: bool = False):
+        """Dự đoán theo interface: list dict boxes (xyxy), labels, scores, image_id.
+
+        - Mặc định box ở hệ toạ độ ảnh đầu vào (300x300), giống box của dataloader,
+          vì evaluator mới của Tiến so dự đoán với target của dataloader.
+        - to_original_size=True: nhân box về ảnh gốc 640x640 (dùng cho demo D04).
+        - image_ids có thể bỏ trống (evaluator mới và measure_latency không truyền).
+        """
+        if isinstance(images, (list, tuple)):     # measure_latency truyền list ảnh [3,H,W]
+            images = torch.stack(list(images))
         validate_images(images)
-        validate_image_ids(image_ids, images.shape[0])
+        if image_ids is None:
+            image_ids = [None] * images.shape[0]
+        else:
+            validate_image_ids(image_ids, images.shape[0])
 
         was_training = self.training
         self.eval()
@@ -107,7 +120,7 @@ class SSD300Adapter(DetectionModelAdapter):
         if was_training:
             self.train()
 
-        # tỉ lệ đổi box từ ảnh đầu vào (vd 300x300) về ảnh gốc (640x640)
+        # tỉ lệ đổi box từ ảnh đầu vào (vd 300x300) về ảnh gốc (640x640), chỉ dùng khi demo
         in_h, in_w = images.shape[-2], images.shape[-1]
         scale = torch.tensor([self.original_size / in_w, self.original_size / in_h,
                               self.original_size / in_w, self.original_size / in_h],
@@ -116,8 +129,11 @@ class SSD300Adapter(DetectionModelAdapter):
         predictions = []
         for out, image_id in zip(outputs, image_ids):
             keep = (out["scores"] >= score_threshold) & (out["labels"] > 0)  # bỏ nhãn nền
+            boxes = out["boxes"][keep]
+            if to_original_size:
+                boxes = boxes * scale
             predictions.append({
-                "boxes": out["boxes"][keep] * scale,
+                "boxes": boxes,
                 "labels": out["labels"][keep] - 1,        # trả về id lớp của nhóm (0/1)
                 "scores": out["scores"][keep],
                 "image_id": image_id,
