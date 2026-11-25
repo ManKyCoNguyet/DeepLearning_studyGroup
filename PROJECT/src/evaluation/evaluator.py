@@ -25,7 +25,6 @@ PR_IOU_THRESHOLD = 0.5
 MAX_DETS = 100
 
 
-# ---------------------------------------------------------------- helpers
 def _image_id(value) -> int:
     """Tensor [1] / int / list -> int."""
     if hasattr(value, "reshape"):
@@ -51,7 +50,6 @@ def filter_by_score(prediction: dict, score_threshold: float) -> dict:
             "labels": prediction["labels"][keep], "scores": prediction["scores"][keep]}
 
 
-# ---------------------------------------------------------------- mAP
 def evaluate_map(predictions, ground_truths, iou_thresholds: Optional[Sequence[float]] = None,
                  max_dets: int = MAX_DETS, class_names: Optional[dict] = None) -> dict:
     """mAP chuẩn COCO cho list prediction/ground truth (mỗi phần tử một ảnh).
@@ -133,7 +131,6 @@ def evaluate_map(predictions, ground_truths, iou_thresholds: Optional[Sequence[f
     return result
 
 
-# ---------------------------------------------------------------- chạy model
 def collect_predictions(model, dataloader, device="cpu", score_threshold=EVAL_SCORE_THRESHOLD):
     """Chạy model.predict() trên toàn bộ dataloader -> (predictions, ground_truths), tensor trên CPU.
 
@@ -190,10 +187,10 @@ def match_predictions(predictions, ground_truth, iou_threshold=0.5):
     """
     import torch
     from torchvision.ops import box_iou
-    gt_by_image = {int(x["image_id"]): x for x in ground_truth}
+    gt_by_image = {_image_id(x["image_id"]): x for x in ground_truth}
     tp = fp = fn = 0
     for pred in predictions:
-        image_id = int(pred["image_id"])
+        image_id = _image_id(pred["image_id"])
         gt = gt_by_image.get(image_id, {"boxes": [], "labels": []})
         pboxes = torch.as_tensor(pred.get("boxes", []), dtype=torch.float32).reshape(-1, 4)
         plabels = torch.as_tensor(pred.get("labels", []), dtype=torch.int64)

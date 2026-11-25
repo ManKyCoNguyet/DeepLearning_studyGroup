@@ -10,6 +10,7 @@ scikit-learn
 PyYAML
 tqdm
 wandb
+transformers
 optuna
 pytest
 gradio

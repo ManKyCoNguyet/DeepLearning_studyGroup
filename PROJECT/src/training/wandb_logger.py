@@ -1,39 +1,53 @@
-"""Adapter ghi nhận thông tin thực nghiệm lên Weights & Biases (W&B).
+"""T03 - Adapter ghi thực nghiệm lên Weights & Biases (W&B). Owner: Tiến.
+
+Quy ước (dùng chung cho 4 model):
+    name   = experiment_id, ví dụ "detr_rq1_fold1_seed42" (= tên thư mục experiments/<model>/<type>/<id>/)
+    group  = "<model>_<experiment_type>", ví dụ "detr_rq1" -> 3 fold nằm cùng một nhóm trên W&B
+    tags   = [model, experiment_type, "fold<k>"]
+    config = toàn bộ cấu hình run (đúng nội dung config.yaml của run)
+Mỗi epoch log đúng các cột số của training_history.csv (history.HISTORY_FIELDS); metric NA thì bỏ qua.
 
 Ví dụ:
-    run = init_run(config, experiment_id="yolov3_optuna_trial_001")
-    run.log({"val_map_50_95": 0.42})
+    run = init_wandb_run(cfg, "detr_rq1_fold1_seed42", group="detr_rq1", tags=["detr", "rq1", "fold1"])
+    log_epoch_metrics(run, row, step=epoch)
+    run.finish()
 
-Không ghi API key trực tiếp vào mã nguồn hoặc commit lên GitHub.
+Không có mạng / không muốn gửi lên server (offline fallback):
+    1. Đặt biến môi trường WANDB_MODE=offline (hoặc truyền mode="offline").
+    2. Log được ghi vào thư mục ./wandb/offline-run-*; training_history.csv vẫn là bản ghi chính.
+    3. Khi có mạng: `wandb sync wandb/offline-run-*` để đẩy lên W&B.
+Không ghi API key vào mã nguồn/notebook; dùng `wandb login` hoặc biến môi trường WANDB_API_KEY.
 """
-def init_run(config: dict, experiment_id: str):
-    """Khởi tạo một W&B run với cấu hình và mã thực nghiệm.
+import numbers
+import warnings
 
-    TODO:
-        Kết nối wandb.init(project=..., config=..., name=experiment_id)
-        sau khi nhóm thống nhất cách truyền project và thông tin fold.
-    """
-    raise NotImplementedError("Cần kết nối adapter W&B với entrypoint huấn luyện.")
 
-def init_wandb_run(config, experiment_id, project="pool-drowning-detection",
-                   mode=None):
-    """Initialize W&B run; supports offline mode when WANDB_MODE=offline."""
+def init_wandb_run(config, experiment_id, project="pool-drowning-detection", mode=None,
+                   group=None, tags=None):
+    """Khởi tạo W&B run; trả None (kèm cảnh báo) nếu chưa cài wandb."""
     try:
         import wandb
     except ImportError:
+        warnings.warn("Chưa cài wandb -> run này KHÔNG được log lên W&B (pip install wandb).")
         return None
-    kwargs = {"project": project, "name": experiment_id, "config": config}
+    kwargs = {"project": project, "name": experiment_id, "config": config,
+              "group": group, "tags": list(tags) if tags else None}
     if mode:
         kwargs["mode"] = mode
     return wandb.init(**kwargs)
 
+
 def log_epoch_metrics(run, metrics, step=None):
-    """Log one epoch metric dictionary when a W&B run is available."""
-    if run is not None:
-        run.log(dict(metrics), step=step)
+    """Log các giá trị số của một epoch; bỏ qua None (NA) và trường chữ."""
+    if run is None:
+        return
+    numeric = {k: float(v) for k, v in metrics.items()
+               if isinstance(v, numbers.Number) and not isinstance(v, bool)}
+    run.log(numeric, step=step)
+
 
 def log_artifact(run, path, name, artifact_type="model"):
-    """Log an artifact if W&B is active; otherwise no-op."""
+    """Log một file (checkpoint, CSV, ...) lên W&B; không làm gì nếu run là None."""
     if run is None:
         return None
     import wandb
