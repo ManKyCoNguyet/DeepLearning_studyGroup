@@ -23,6 +23,8 @@ EXP_DIR = Path("experiments/ssd300")
 LOG_CSV = EXP_DIR / "ssd300_experiment_log.csv"
 TRIALS_CSV = Path("reports/tables/hyperparameter_study/ssd300_optuna_trials.csv")
 BEST_CONFIG = Path("configs/selected/ssd300_best.yaml")
+# Link W&B sau khi chạy `wandb sync` (run offline không tự có URL). Thêm 1 dòng mỗi khi sync run mới.
+WANDB_URLS_CSV = EXP_DIR / "wandb_urls.csv"
 
 TV = "TV2"          # số thứ tự thành viên của Danh trong tên run W&B: TV{n}_{Model}_{Experiment}_{Fold}_{Seed}
 MODEL_NAME = "SSD300"
@@ -33,7 +35,7 @@ COMMANDS = {
     "baseline": "python -m src.tuning.ssd300_tuning baseline --num-workers 2 --wandb offline",
     "optuna": "python -m src.tuning.ssd300_tuning optuna --num-workers 2 --wandb offline",
     "confirm": "python -m src.tuning.ssd300_tuning confirm --num-workers 2 --wandb offline",
-    "rq1": "TODO: điền lệnh chạy RQ1",
+    "rq1": "python -m src.tuning.ssd300_rq1 --num-workers 2 --wandb offline",
 }
 
 # Đúng thứ tự cột "Summary columns" trong sheet 12. DANH MỤC
@@ -182,7 +184,10 @@ def write_run_info(run_dir, stage, info, summary, config, history, notes):
         f"- precision / recall: {info['precision']} / {info['recall']}",
         f"- tổng thời gian train: {info['train_time_sec']} s",
         f"- epoch cuối: train_loss {last.get('train_loss', NA)}, val_loss {last.get('val_loss', NA)}",
-        "- latency/FPS: chưa đo ở giai đoạn này (đo chung ở bước tổng hợp RQ1 trên cùng thiết bị).",
+        ("- latency/FPS: chưa đo ở giai đoạn này (đo chung ở bước tổng hợp RQ1 trên cùng thiết bị)."
+         if info["latency_ms_per_image"] == NA else
+         f"- latency: {info['latency_ms_per_image']} ms/ảnh, FPS: {info['fps']} "
+         "(batch 1, warmup 20, đo 100 lần trên best.pt bằng profile_model của metrics.py, xem eval_best.json)"),
         "",
         "## Lý do dừng",
     ]
@@ -195,12 +200,16 @@ def write_run_info(run_dir, stage, info, summary, config, history, notes):
     lines += [
         "",
         "## GPU",
-        "Tesla T4 15 GB (Colab). Cột `gpu_mem_mb` trong training_history.csv là `torch.cuda.max_memory_allocated()` "
-        "không reset giữa các trial (các trial Optuna chạy chung 1 process) nên là đỉnh cộng dồn, "
-        "không phải bộ nhớ riêng của run này. Không có trial nào bị OOM/FAIL.",
+        ("Tesla T4 15 GB (Colab). Cột `gpu_mem_mb` trong training_history.csv là `torch.cuda.max_memory_allocated()` "
+         "không reset giữa các trial (các trial Optuna chạy chung 1 process) nên là đỉnh cộng dồn, "
+         "không phải bộ nhớ riêng của run này. Không có trial nào bị OOM/FAIL."
+         if stage != "rq1" else
+         f"{summary.get('device', NA)}. Cột `gpu_mem_mb` là `torch.cuda.max_memory_allocated()`, 3 fold chạy chung "
+         "1 process nên là đỉnh cộng dồn từ fold đầu đến fold này."),
         "",
         "## W&B",
-        f"- URL: {info['wandb_run_url']} (chạy chế độ offline, chưa sync)",
+        (f"- URL: {info['wandb_run_url']} (chạy chế độ offline, chưa sync)" if info["wandb_run_url"] == NA
+         else f"- URL: {info['wandb_run_url']} (chạy offline trên Colab, đã sync bằng lệnh bên dưới)"),
         f"- Thư mục offline: {', '.join(wandb_dirs) if wandb_dirs else NA}",
         "- Sync: `wandb sync " + (f"{run_dir.as_posix()}/wandb/{wandb_dirs[0]}" if wandb_dirs else "<thư mục>")
         + " --project pool-drowning-detection`",
@@ -214,8 +223,19 @@ def write_run_info(run_dir, stage, info, summary, config, history, notes):
     (run_dir / "run_info.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def load_wandb_urls():
+    """Đọc experiments/ssd300/wandb_urls.csv -> {experiment_id: url}. Không có file thì trả dict rỗng."""
+    urls = {}
+    if WANDB_URLS_CSV.exists():
+        with open(WANDB_URLS_CSV, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                urls[row["experiment_id"].strip()] = row["wandb_url"].strip()
+    return urls
+
+
 def main():
     trials = load_trials()
+    wandb_urls = load_wandb_urls()
     best_trial = NA
     if BEST_CONFIG.exists():
         best_trial = read_yaml(BEST_CONFIG).get("evidence", {}).get("best_trial", NA)
@@ -253,7 +273,7 @@ def main():
             "num_parameters": num_params,
             "train_time_sec": summary.get("train_time_s", NA),
             "checkpoint_path": (run_dir / "best.pt").as_posix() if (run_dir / "best.pt").exists() else NA,
-            "wandb_run_url": summary.get("wandb_url", NA),
+            "wandb_run_url": wandb_urls.get(summary["experiment_id"], summary.get("wandb_url", NA)),
             "status": summary["status"],
             "notes": notes,
             "optimizer": params.get("optimizer", NA),
@@ -269,6 +289,19 @@ def main():
             "torch": summary.get("torch", NA),
             "pretrained": summary.get("pretrained", NA),
         }
+
+        # Run RQ1 có eval_best.json (best.pt được đánh giá lại + đo latency) -> lấy số từ file này
+        eval_file = run_dir / "eval_best.json"
+        if eval_file.exists():
+            ev = json.loads(eval_file.read_text(encoding="utf-8"))
+            # key theo evaluator.py / metrics.py bản mới của Tiến
+            info["best_val_map_50"] = ev.get("map_50", NA)
+            info["best_val_map_50_95"] = ev.get("map_50_95", NA)
+            info["precision"] = ev.get("precision", NA)
+            info["recall"] = ev.get("recall", NA)
+            info["latency_ms_per_image"] = ev.get("latency_ms_per_image", NA)
+            info["fps"] = ev.get("fps", NA)
+            info["num_parameters"] = ev.get("num_params", num_params)
 
         metrics_summary = {k: info[k] for k in SUMMARY_COLUMNS}
         (run_dir / "metrics_summary.json").write_text(
