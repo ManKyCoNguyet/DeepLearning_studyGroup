@@ -1,4 +1,3 @@
-%%writefile src/evaluation/evaluator.py
 """T01 - Evaluator dùng chung cho cả 4 model (owner: Tiến).
 
 Quy ước (API_CONTRACTS mục 4):
