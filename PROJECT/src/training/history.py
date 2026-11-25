@@ -1,4 +1,3 @@
-
 """T03 - Schema CSV lịch sử huấn luyện dùng chung (một dòng mỗi epoch). Owner: Tiến.
 
 Ví dụ:
