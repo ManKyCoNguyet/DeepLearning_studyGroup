@@ -1,0 +1,6 @@
+run_id,model,seed,train_split,val_split,best_epoch,best_val_loss,best_val_accuracy,best_val_macro_f1,parameter_count,runtime_minutes,learning_rate,batch_size,optimizer,weight_decay,augmentation,checkpoint_path,wandb_url,status,notes
+EXP01,small,42,Training,PublicTest,,,,,,,,,,,,,,PLANNED,Baseline – fill only after actual run
+EXP02,medium,42,Training,PublicTest,,,,,,,,,,,,,,PLANNED,Architecture comparison
+EXP03,medium01,42,Training,PublicTest,,,,,,,,,,,,,,PLANNED,Architecture comparison
+EXP04,large,42,Training,PublicTest,,,,,,,,,,,,,,PLANNED,Architecture comparison
+EXP05,selected_by_publictest,42,Training,PublicTest,,,,,,,,,,,,,,PLANNED,LR=0.0005; record selected architecture and paired LR=0.001 run
