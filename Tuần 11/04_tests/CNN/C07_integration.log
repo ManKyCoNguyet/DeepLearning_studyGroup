@@ -1,0 +1,26 @@
+# C07 Training Utilities (TV3) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT MỘT PHẦN | 0.5s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/CNN/
+  [NOTE] vị trí code: không có file tiện ích riêng; tiện ích nằm trong gender_cnn.ipynb và emotion_regression.ipynb
+  [NOTE] dữ liệu: dữ liệu giả lập: không có 4 file .npy gốc (Google Drive của giảng viên, notebook tải bằng Colab auth); tạo 128/64 ảnh ngẫu nhiên (N,64,64) + nhãn one-hot (N,2) đúng định dạng gốc
+Thiết bị huấn luyện: cuda | Số lớp: 2
+Epoch [01/03] | lr=7.50e-04 | Train Loss: 0.6889, Acc: 55.47% | Val Loss: 0.7694, Acc: 40.62%, F1: 28.89%
+Epoch [02/03] | lr=2.51e-04 | Train Loss: 0.6911, Acc: 55.47% | Val Loss: 0.7120, Acc: 40.62%, F1: 28.89%
+Epoch [03/03] | lr=1.00e-06 | Train Loss: 0.6880, Acc: 55.47% | Val Loss: 0.7113, Acc: 40.62%, F1: 28.89%
+
+=== KẾT QUẢ ĐÁNH GIÁ MÔ HÌNH TỐT NHẤT ===
+Val Loss      : 0.7694
+Val Accuracy  : 40.62%
+Macro F1-Score: 28.89%
+Confusion Matrix:
+ [[26  0]
+ [38  0]]
+Đã lưu model tại: D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\04_tests\_work\c07\best.pt
+
+  [PASS] ModelCheckpoint: lưu checkpoint tốt nhất và nạp lại cho cùng kết quả: lưu theo val accuracy (gốc: val_loss), best epoch 1, nạp lại cho cùng val acc 0.406; lr qua các epoch [0.00075, 0.000251, 1e-06]
+  [PASS] Scheduler giảm learning rate: Gender: CosineAnnealingLR, lr 7.50e-04 -> 1.00e-06 (đã chạy); Emotion: có ReduceLROnPlateau(mode=max, factor=0.5, patience=3) theo val F1 (gốc: ReduceLROnPlateau theo val_loss, factor 0.1, patience 5)
+  [MISSING] EarlyStopping: không có trong code PyTorch (gốc: EarlyStopping(monitor='val_loss', patience=5) ở cả 2 notebook Training Utilities)
+  [MISSING] TensorBoard: không có SummaryWriter/TensorBoard (gốc: TensorBoard(log_dir='./logs'))
+  [NOTE] Data augmentation: Emotion dùng transforms RandomHorizontalFlip/Rotation/Affine (tương ứng ImageDataGenerator của notebook gốc)

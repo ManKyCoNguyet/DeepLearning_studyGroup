@@ -1,0 +1,30 @@
+{
+  "args": {
+    "epochs": 30,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 0,
+    "cpu": false,
+    "smoke": true
+  },
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "params": 669706,
+  "train_minutes": 0.003938631216684977,
+  "test_loss": 2.1815639343261717,
+  "test_accuracy": 0.355,
+  "history": {
+    "loss": [
+      2.2791293978691103
+    ],
+    "accuracy": [
+      0.157421875
+    ],
+    "val_loss": [
+      2.201959526538849
+    ],
+    "val_accuracy": [
+      0.32578125
+    ]
+  }
+}
