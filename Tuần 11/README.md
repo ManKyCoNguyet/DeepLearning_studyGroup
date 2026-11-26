@@ -45,11 +45,6 @@ KERAS_TO_PYTORCH/
 │   ├── logs/
 │   └── ...
 │
-├── 05_report/
-│   ├── README.md
-│   ├── figures/
-│   ├── tables/
-│   └── ...
 │
 ├── requirements.txt
 ├── Bang_phan_cong.xlsx
@@ -64,7 +59,6 @@ KERAS_TO_PYTORCH/
 | `02_pytorch/` | Chứa các module được chuyển đổi sang PyTorch. |
 | `03_data/` | Lưu dữ liệu cần thiết hoặc tài liệu hướng dẫn tải và chuẩn bị dữ liệu. |
 | `04_tests/` | Lưu mã kiểm thử, log, kết quả chạy và minh chứng hoạt động. |
-| `05_report/` | Chứa báo cáo, hình ảnh, bảng biểu và các tài liệu liên quan đến thực nghiệm. |
 | `requirements.txt` | Khai báo các thư viện cần thiết cho môi trường Python chung. |
 | `Bang_phan_cong.xlsx` | Theo dõi phân công công việc, tiến độ và trạng thái thực hiện của các thành viên. |
 
@@ -188,83 +182,3 @@ Kiểm tra PyTorch:
 python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
 ```
 
-**Lưu ý:** `requirements.txt` là danh sách thư viện dùng chung. Cần rà soát và cập nhật theo các import thực tế của toàn bộ module trước khi chốt môi trường. Đối với PyTorch có hỗ trợ CUDA, cần lựa chọn phiên bản tương thích với môi trường phần cứng và driver.
-
-## 8. Hướng dẫn sử dụng
-
-Do repository gồm nhiều bài toán và module độc lập, cách chạy cụ thể được quy định trong README của từng module thuộc `02_pytorch/`.
-
-Trước khi thực thi, người dùng cần:
-
-1. Cài đặt môi trường theo hướng dẫn ở mục 7.
-2. Chuẩn bị dataset theo hướng dẫn của module tương ứng.
-3. Kiểm tra các đường dẫn dữ liệu và cấu hình.
-4. Thực hiện chạy chương trình theo hướng dẫn trong README module.
-5. Kiểm tra thư mục đầu ra để xác nhận log, checkpoint hoặc kết quả đánh giá đã được lưu.
-
-Không nên giả định tất cả module đều sử dụng chung một lệnh chạy hoặc cùng một cấu trúc dữ liệu.
-
-## 9. Báo cáo và kết quả thực nghiệm
-
-Thư mục `05_report/` lưu trữ tài liệu mô tả quá trình chuyển đổi và kết quả thực nghiệm.
-
-Nội dung báo cáo nên bao gồm:
-
-- Giới thiệu bài toán và mục tiêu chuyển đổi.
-- Mô tả mã nguồn Keras ban đầu.
-- Phân tích kiến trúc và phương pháp triển khai.
-- Mô tả quá trình chuyển đổi sang PyTorch.
-- Thiết lập môi trường và cấu hình thực nghiệm.
-- Kết quả kiểm thử và đánh giá.
-- So sánh giữa Keras và PyTorch khi có dữ liệu đối chiếu.
-- Phân tích các khác biệt, hạn chế và nguyên nhân.
-- Kết luận và hướng phát triển.
-
-Các hình ảnh, bảng biểu và kết quả thực nghiệm cần được lưu trữ có tổ chức trong thư mục `05_report/`, đồng thời sử dụng tên file rõ ràng để thuận tiện khi đưa vào báo cáo.
-
-## 10. Quản lý công việc và phối hợp nhóm
-
-`Bang_phan_cong.xlsx` là tài liệu theo dõi công việc chung của nhóm.
-
-Các thành viên cần cập nhật:
-
-- Công việc được giao.
-- Người chịu trách nhiệm chính.
-- Trạng thái thực hiện.
-- Tiến độ và thời hạn.
-- Tệp đầu vào và đầu ra.
-- Các công việc phụ thuộc.
-- Vấn đề phát sinh và ghi chú bàn giao.
-
-Mỗi công việc cần có người chịu trách nhiệm chính để tránh trùng lặp hoặc bỏ sót. Khi hoàn thành một module, thành viên phụ trách cần bàn giao đầy đủ mã nguồn, README, cấu hình và minh chứng kiểm thử liên quan.
-
-## 11. Tiêu chí hoàn thành và bàn giao
-
-Một module được xem là sẵn sàng bàn giao khi đáp ứng các tiêu chí phù hợp sau:
-
-- [ ] Có mã nguồn Keras gốc để đối chiếu.
-- [ ] Có phiên bản triển khai bằng PyTorch.
-- [ ] Có README mô tả cấu trúc và hướng dẫn chạy.
-- [ ] Có thông tin về dataset và cách chuẩn bị dữ liệu.
-- [ ] Có cấu hình huấn luyện và đánh giá.
-- [ ] Kiểm tra được khả năng khởi tạo và thực thi mô hình.
-- [ ] Có log hoặc minh chứng kiểm thử thực tế.
-- [ ] Có checkpoint hoặc kết quả đầu ra nếu bài toán yêu cầu.
-- [ ] Có nội dung báo cáo tương ứng.
-- [ ] Không chứa dữ liệu, file tạm hoặc thông tin xác thực không cần thiết.
-
-Các tiêu chí không áp dụng cho một module cụ thể cần được ghi chú thay vì đánh dấu hoàn thành khi chưa thực hiện.
-
-## 12. Lưu ý chung
-
-- Ưu tiên tính nhất quán giữa mã nguồn gốc, phiên bản chuyển đổi và báo cáo.
-- Không thay đổi dữ liệu hoặc thiết lập thực nghiệm mà không ghi nhận.
-- Không commit checkpoint, dataset lớn hoặc file sinh ra trong quá trình chạy nếu không cần thiết.
-- Không lưu API key, mật khẩu hoặc token trong repository.
-- Kiểm tra đường dẫn tương đối để hạn chế phụ thuộc vào máy cá nhân.
-- Cập nhật README khi có thay đổi về cấu trúc, cách cài đặt hoặc cách chạy.
-- Đảm bảo repository sau khi tích hợp có thể được người khác tiếp nhận và sử dụng theo tài liệu bàn giao.
-
----
-
-**Mục tiêu cuối cùng:** Xây dựng một repository có cấu trúc rõ ràng, mã nguồn có thể kiểm thử, kết quả thực nghiệm có minh chứng và tài liệu đầy đủ, phục vụ việc chuyển đổi, đối chiếu và bàn giao các ví dụ Keras sang PyTorch.
