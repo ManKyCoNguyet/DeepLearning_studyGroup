@@ -1,0 +1,12 @@
+# C08 SegNet (TV4) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT | 3.6s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/Segmentation/
+  [PASS] đường dẫn dữ liệu depth_hand: 03_data/depth_hand/data/segnet (notebook gốc trỏ /kaggle/input/..., bộ test thay ROOT)
+  [PASS] nạp class/hàm từ notebook SegNet
+  [PASS] ghép cặp ảnh depth - mask: train 2450 cặp, test 1050 cặp
+  [PASS] đọc batch, mã hóa mask: x(8, 1, 96, 96) [0, 255], mask(8, 96, 96) giá trị [0, 1, 2, 3, 4, 5, 6], pixel bỏ qua 0.00%
+  [PASS] forward và spatial shape output = mask: (8, 1, 96, 96) -> (8, 7, 96, 96), params 29,442,325
+  [PASS] loss + backward + step, train/evaluate ngắn (64 + 64 ảnh) qua run_epoch của notebook: 1 bước: loss 2.3152, 83/104 tensor cập nhật; train loss 1.7462 pixel acc 0.378 | test loss 1.8595 pixel acc 0.052
+  [PASS] atomic_save_checkpoint + nạp lại: 112 MB, output trước/sau khi nạp lại trùng khớp

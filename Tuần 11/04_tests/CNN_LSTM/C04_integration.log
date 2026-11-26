@@ -1,0 +1,11 @@
+# C04 CNN-LSTM MNIST (TV2) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT | 6.2s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/CNN_LSTM/
+  [PASS] import mnist_cnn_lstm_data / _model / _train / _predict
+  [PASS] tạo dataset chuỗi (create_datasets): train 60000 / test 10000, mẫu 0: 8 ảnh, x(8, 1, 28, 28), target 37 = tổng nhãn; độ dài chuỗi 1..8; đệm 0
+  [PASS] forward CNN -> LSTM và shape output: (4, 8, 1, 28, 28) -> (4, 1); nhận cả (B,T,H,W,C); params 1,748,097
+  [PASS] loss (MAE) + backward + optimizer.step: L1Loss=21.1483, 16/16 tensor tham số được cập nhật
+  [PASS] train/evaluate ngắn (1024 chuỗi train, 512 chuỗi test): train MAE 20.183 | test MAE 20.366
+  [PASS] predict + lưu checkpoint + load_model: predict (6,); output trước/sau khi nạp lại trùng khớp

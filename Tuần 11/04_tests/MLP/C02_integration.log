@@ -1,0 +1,23 @@
+# C02 MLP Function Approximation (TV1) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT | 8.9s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/MLP/
+torch 2.14.0+cu130 | device: cpu
+x_train (1024, 2) y_train (1024, 1) | x_test (100, 2) y_test (100, 1)
+forward check: input (5, 2) -> output (5, 1)
+
+=== Experiment A: vary A over [100, 200], fixed {'B': 16, 'C': 2}
+  A=100  train MSE=1.862707e-01  test MSE=1.893990e-01
+  A=200  train MSE=6.440729e-01  test MSE=6.494372e-01
+
+=== Experiment B: vary B over [8, 16], fixed {'A': 800, 'C': 2}
+  B=8    train MSE=2.970751e-01  test MSE=3.018277e-01
+  B=16   train MSE=2.236213e-01  test MSE=2.268967e-01
+
+=== Experiment C: vary C over [1, 2], fixed {'A': 800, 'B': 128}
+  C=1    train MSE=1.770711e-01  test MSE=1.799279e-01
+  C=2    train MSE=1.017476e-01  test MSE=1.038754e-01
+saved outputs to D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\02_pytorch\MLP\outputs\function_approximation\smoke
+
+  [PASS] chạy `python function_approximation.py --smoke`: forward check: input (5, 2) -> output (5, 1); A=100  train MSE=1.862707e-01  test MSE=1.893990e-01; A=200  train MSE=6.440729e-01  test MSE=6.494372e-01

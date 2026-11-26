@@ -1,0 +1,32 @@
+# C06 Emotion Recognition CNN (TV3) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT | 16.2s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/CNN/
+  [PASS] nạp class/hàm từ emotion_regression.ipynb
+  [NOTE] dữ liệu: dữ liệu thật: 512 mẫu train + 256 mẫu validation đầu tiên của HuggingFace abhilash88/fer2013-enhanced (nguồn notebook đang dùng), tải dạng streaming
+  [PASS] đọc dữ liệu (FER2013Dataset + transform): batch x(64, 1, 48, 48) y(64,), pixel [-1.00, 1.00] (Normalize 0.5/0.5), nhãn 0..6
+  [PASS] forward và shape output: (4,1,48,48) -> (4, 7), params 19,028,287
+  [PASS] loss + backward + optimizer.step: CrossEntropy=1.9516, 16/16 tensor tham số được cập nhật
+Huấn luyện EmoCNN (48x48) trên thiết bị: cuda | Số lớp: 7
+Epoch [01/02] | lr=1.00e-03 | Train Loss: 2.3041, Acc: 17.97%, F1: 10.63% | Val Loss: 1.9308, Acc: 17.97%, F1: 4.35%
+Epoch [02/02] | lr=1.00e-03 | Train Loss: 1.8826, Acc: 23.05%, F1: 10.84% | Val Loss: 1.8533, Acc: 23.83%, F1: 5.50%
+
+=== ĐÁNH GIÁ CUỐI CÙNG (BEST CHECKPOINT) ===
+Val Loss      : 1.8533
+Val Accuracy  : 23.83%
+Macro F1-Score: 5.50%
+F1 từng lớp   : [0.0, 0.0, 0.0, 38.49, 0.0, 0.0, 0.0]
+Confusion Matrix:
+ [[ 0  0  0 47  0  0  0]
+ [ 0  0  0  5  0  0  0]
+ [ 0  0  0 34  0  0  0]
+ [ 0  0  0 61  0  0  0]
+ [ 0  0  0 37  0  0  0]
+ [ 0  0  0 26  0  0  0]
+ [ 0  0  0 46  0  0  0]]
+Đã lưu checkpoint tại: D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\04_tests\_work\checkpoints\best_emo_cnn_48x48.pt
+  [PASS] fit_emo_cnn 2 epoch + checkpoint tốt nhất: val acc 0.238, macro F1 0.055; checkpoint được ghi
+Emotion: happy
+Confidence: 25.59%
+  [PASS] predict_emotion trên 1 ảnh validation: dự đoán 'happy', xác suất (1, 7) tổng = 1

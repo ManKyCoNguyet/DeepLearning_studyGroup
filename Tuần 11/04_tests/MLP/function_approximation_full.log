@@ -1,0 +1,46 @@
+torch 2.14.0+cu130 | device: cpu
+x_train (1024, 2) y_train (1024, 1) | x_test (100, 2) y_test (100, 1)
+forward check: input (5, 2) -> output (5, 1)
+
+=== Experiment A: vary A over [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], fixed {'B': 16, 'C': 100}
+  A=100  train MSE=6.989358e-02  test MSE=7.191122e-02
+  A=200  train MSE=3.482041e-02  test MSE=3.620286e-02
+  A=300  train MSE=2.164226e-02  test MSE=2.273117e-02
+  A=400  train MSE=1.757051e-02  test MSE=1.860779e-02
+  A=500  train MSE=1.991141e-02  test MSE=2.086298e-02
+  A=600  train MSE=1.445881e-02  test MSE=1.523530e-02
+  A=700  train MSE=1.141124e-02  test MSE=1.208912e-02
+  A=800  train MSE=8.283222e-03  test MSE=8.806294e-03
+  A=900  train MSE=8.238121e-03  test MSE=8.749627e-03
+  A=1000 train MSE=6.752799e-03  test MSE=7.247812e-03
+
+=== Experiment B: vary B over [8, 16, 32, 64, 128, 256, 512], fixed {'A': 800, 'C': 100}
+  B=8    train MSE=1.893532e-02  test MSE=2.020212e-02
+  B=16   train MSE=8.283615e-03  test MSE=8.786598e-03
+  B=32   train MSE=4.656386e-03  test MSE=4.959490e-03
+  B=64   train MSE=2.672226e-03  test MSE=2.822283e-03
+  B=128  train MSE=1.848143e-03  test MSE=1.894134e-03
+  B=256  train MSE=1.550985e-03  test MSE=1.527484e-03
+  B=512  train MSE=1.418008e-03  test MSE=1.344668e-03
+
+=== Experiment C: vary C over [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190], fixed {'A': 800, 'B': 128}
+  C=10   train MSE=1.369228e-02  test MSE=1.440903e-02
+  C=20   train MSE=6.590859e-03  test MSE=6.996456e-03
+  C=30   train MSE=4.065682e-03  test MSE=4.329860e-03
+  C=40   train MSE=3.173776e-03  test MSE=3.373006e-03
+  C=50   train MSE=2.765668e-03  test MSE=2.923557e-03
+  C=60   train MSE=2.392960e-03  test MSE=2.514793e-03
+  C=70   train MSE=2.206553e-03  test MSE=2.303733e-03
+  C=80   train MSE=2.036099e-03  test MSE=2.111930e-03
+  C=90   train MSE=1.927933e-03  test MSE=1.987003e-03
+  C=100  train MSE=1.828388e-03  test MSE=1.871015e-03
+  C=110  train MSE=1.761819e-03  test MSE=1.792540e-03
+  C=120  train MSE=1.702903e-03  test MSE=1.721740e-03
+  C=130  train MSE=1.693463e-03  test MSE=1.708670e-03
+  C=140  train MSE=1.653102e-03  test MSE=1.661436e-03
+  C=150  train MSE=1.623177e-03  test MSE=1.621834e-03
+  C=160  train MSE=1.629889e-03  test MSE=1.623669e-03
+  C=170  train MSE=1.547521e-03  test MSE=1.529950e-03
+  C=180  train MSE=1.548403e-03  test MSE=1.525141e-03
+  C=190  train MSE=1.531665e-03  test MSE=1.504408e-03
+saved outputs to D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\02_pytorch\MLP\outputs\function_approximation\full

@@ -1,0 +1,24 @@
+# C05 Human Gender CNN (TV3) | 2026-11-22 11:44
+# Windows 11, Python 3.13.3, torch 2.14.0+cu130, torchvision 0.29.0+cu130, numpy 2.3.4, thiết bị cuda (NVIDIA GeForce GTX 1650 with Max-Q Design)
+# trạng thái: ĐẠT (dữ liệu giả lập) | 1.2s
+
+  [PASS] không import Keras/TensorFlow: quét 02_pytorch/CNN/
+  [PASS] nạp class/hàm từ gender_cnn.ipynb: bỏ qua import chỉ có trên Colab: from torchsummary import summary, import gdown, from google.colab import auth, from googleapiclient.discovery import build, from googleapiclient.http import MediaIoBaseDownload
+  [NOTE] dữ liệu: dữ liệu giả lập: không có 4 file .npy gốc (Google Drive của giảng viên, notebook tải bằng Colab auth); tạo 256/128 ảnh ngẫu nhiên (N,64,64) + nhãn one-hot (N,2) đúng định dạng gốc
+  [PASS] đọc dữ liệu (build_dataloaders, rot90, one-hot -> class index): batch x(32, 1, 64, 64) y(32,) torch.int64, num_classes=2, rot90(k=3) khớp np.rot90 gốc
+  [PASS] forward và shape output: (4,1,64,64) -> (4, 2), params 4,063,570
+  [PASS] loss + backward + optimizer.step: CrossEntropy=0.6938, 31/34 tensor tham số được cập nhật
+Thiết bị huấn luyện: cuda | Số lớp: 2
+Epoch [01/02] | lr=5.01e-04 | Train Loss: 0.6973, Acc: 52.34% | Val Loss: 0.6932, Acc: 51.56%, F1: 34.02%
+Epoch [02/02] | lr=1.00e-06 | Train Loss: 0.6919, Acc: 53.52% | Val Loss: 0.6928, Acc: 51.56%, F1: 34.02%
+
+=== KẾT QUẢ ĐÁNH GIÁ MÔ HÌNH TỐT NHẤT ===
+Val Loss      : 0.6932
+Val Accuracy  : 51.56%
+Macro F1-Score: 34.02%
+Confusion Matrix:
+ [[ 0 62]
+ [ 0 66]]
+Đã lưu model tại: D:\Tài liệu môn học\Học sâu\Project_Midterm\DeepLearning_studyGroup-T11\Tuần 11\04_tests\_work\checkpoints\best_portrait_cnn.pt
+  [PASS] train_and_evaluate 2 epoch + checkpoint tốt nhất: val acc 0.516, F1 0.340; checkpoint best_portrait_cnn.pt được ghi
+  [PASS] nạp checkpoint + predict_random_test_image: {'index': 44, 'true_label': 1, 'pred_label': 1, 'confidence': 0.5318551659584045}
