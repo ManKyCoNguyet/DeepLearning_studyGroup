@@ -1,0 +1,25 @@
+{
+  "study_name": "yolov3_optuna_search",
+  "best_trial_number": 3,
+  "best_value": 0.16592597092467437,
+  "best_params": {
+    "learning_rate": 0.0006647135865318024,
+    "weight_decay": 0.001,
+    "batch_size": 8,
+    "optimizer": "SGD"
+  },
+  "user_attrs": {
+    "best_checkpoint": "/kaggle/working/project/experiments/yolov3/optuna/trial_003/checkpoints/best.pt",
+    "best_epoch": 13,
+    "best_train_loss": 0.8540194471651105,
+    "best_val_loss": 17.93134731905801,
+    "best_val_map_50": 0.3686582515071025,
+    "best_val_map_50_95": 0.16592597092467437,
+    "best_val_precision": 0.5311475409836065,
+    "best_val_recall": 0.40399002493765584,
+    "experiment_id": "yolov3_optuna_trial_003_fold1_seed42",
+    "history_path": "/kaggle/working/project/experiments/yolov3/optuna/trial_003/training_history.csv",
+    "last_checkpoint": "/kaggle/working/project/experiments/yolov3/optuna/trial_003/checkpoints/last.pt",
+    "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/47rcu5vc"
+  }
+}
