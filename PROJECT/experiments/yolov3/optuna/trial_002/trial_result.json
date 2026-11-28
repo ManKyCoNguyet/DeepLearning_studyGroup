@@ -1,0 +1,21 @@
+{
+  "trial_number": 2,
+  "experiment_id": "yolov3_optuna_trial_002_fold1_seed42",
+  "fold": 1,
+  "seed": 42,
+  "learning_rate": 0.000684792009557478,
+  "weight_decay": 0.001,
+  "batch_size": 8,
+  "optimizer": "SGD",
+  "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/dbz6m45z",
+  "error": "",
+  "state": "COMPLETE",
+  "best_epoch": 12,
+  "val_map_50_95": 0.146221,
+  "val_map_50": 0.354865,
+  "val_precision": 0.5432525951557093,
+  "val_recall": 0.3915211970074813,
+  "train_loss": 0.945578,
+  "val_loss": 17.143331,
+  "duration_sec": 1382.43
+}
