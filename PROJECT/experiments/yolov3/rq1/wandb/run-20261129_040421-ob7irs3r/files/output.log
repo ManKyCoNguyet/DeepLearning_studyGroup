@@ -1,0 +1,77 @@
+[YOLOv3 Warmup] Saved state at epoch 1: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 1/40 | train_loss=8.5315 | val_loss=7.0496 | mAP@50=0.0007 | mAP@50:95=0.0001 | time=86.3s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 2: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 2/40 | train_loss=6.3620 | val_loss=8.2301 | mAP@50=0.0038 | mAP@50:95=0.0007 | time=84.8s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 3: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 3/40 | train_loss=4.8321 | val_loss=12.4400 | mAP@50=0.0279 | mAP@50:95=0.0065 | time=83.4s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 4: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 4/40 | train_loss=3.8855 | val_loss=11.7546 | mAP@50=0.0338 | mAP@50:95=0.0069 | time=82.7s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 5: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 5/40 | train_loss=3.3437 | val_loss=15.1423 | mAP@50=0.1374 | mAP@50:95=0.0312 | time=82.6s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 6: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 6/40 | train_loss=3.4107 | val_loss=14.2149 | mAP@50=0.1437 | mAP@50:95=0.0372 | time=82.6s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 7: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 7/40 | train_loss=1.9555 | val_loss=14.7495 | mAP@50=0.1955 | mAP@50:95=0.0497 | time=82.0s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 8: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 8/40 | train_loss=2.2928 | val_loss=13.4543 | mAP@50=0.2211 | mAP@50:95=0.0625 | time=82.3s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 9: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 9/40 | train_loss=1.5875 | val_loss=17.0363 | mAP@50=0.2842 | mAP@50:95=0.0772 | time=82.2s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 10: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 10/40 | train_loss=1.5602 | val_loss=14.4624 | mAP@50=0.2384 | mAP@50:95=0.0643 | time=82.2s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 11: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 11/40 | train_loss=0.7259 | val_loss=15.4239 | mAP@50=0.3766 | mAP@50:95=0.1285 | time=81.7s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 12: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 12/40 | train_loss=0.8530 | val_loss=17.7945 | mAP@50=0.3330 | mAP@50:95=0.1114 | time=82.0s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 13: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 13/40 | train_loss=0.8692 | val_loss=15.9595 | mAP@50=0.3453 | mAP@50:95=0.1249 | time=81.9s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 14: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 14/40 | train_loss=0.9381 | val_loss=16.1253 | mAP@50=0.4171 | mAP@50:95=0.1567 | time=81.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 15: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 15/40 | train_loss=0.4745 | val_loss=18.7241 | mAP@50=0.3696 | mAP@50:95=0.1367 | time=81.8s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 16: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 16/40 | train_loss=0.6429 | val_loss=13.8781 | mAP@50=0.3818 | mAP@50:95=0.1464 | time=81.7s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 17: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 17/40 | train_loss=0.5496 | val_loss=16.4707 | mAP@50=0.4181 | mAP@50:95=0.1616 | time=81.4s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 18: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 18/40 | train_loss=0.3493 | val_loss=14.9334 | mAP@50=0.4059 | mAP@50:95=0.1608 | time=81.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 19: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 19/40 | train_loss=0.3318 | val_loss=15.8062 | mAP@50=0.4772 | mAP@50:95=0.1921 | time=81.2s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 20: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 20/40 | train_loss=0.3011 | val_loss=16.7271 | mAP@50=0.4417 | mAP@50:95=0.1773 | time=81.3s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 21: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 21/40 | train_loss=0.2507 | val_loss=16.3920 | mAP@50=0.4613 | mAP@50:95=0.1913 | time=81.0s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 22: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 22/40 | train_loss=0.2390 | val_loss=14.8635 | mAP@50=0.4600 | mAP@50:95=0.1886 | time=80.9s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 23: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 23/40 | train_loss=0.2344 | val_loss=14.7925 | mAP@50=0.4584 | mAP@50:95=0.1924 | time=81.1s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 24: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 24/40 | train_loss=0.3184 | val_loss=15.3817 | mAP@50=0.4441 | mAP@50:95=0.1826 | time=80.6s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 25: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 25/40 | train_loss=0.2180 | val_loss=15.6195 | mAP@50=0.4364 | mAP@50:95=0.1852 | time=81.0s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 26: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 26/40 | train_loss=0.2106 | val_loss=16.4174 | mAP@50=0.4460 | mAP@50:95=0.1946 | time=80.7s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 27: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 27/40 | train_loss=0.2044 | val_loss=16.5086 | mAP@50=0.4409 | mAP@50:95=0.1870 | time=80.9s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 28: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 28/40 | train_loss=0.1911 | val_loss=16.3892 | mAP@50=0.4353 | mAP@50:95=0.1848 | time=80.6s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 29: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 29/40 | train_loss=0.1925 | val_loss=16.4980 | mAP@50=0.4573 | mAP@50:95=0.1869 | time=80.9s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 30: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 30/40 | train_loss=0.1967 | val_loss=14.7905 | mAP@50=0.4615 | mAP@50:95=0.2110 | time=80.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 31: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 31/40 | train_loss=0.1755 | val_loss=17.3506 | mAP@50=0.4255 | mAP@50:95=0.1854 | time=80.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 32: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 32/40 | train_loss=0.1850 | val_loss=17.2336 | mAP@50=0.4542 | mAP@50:95=0.2025 | time=80.7s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 33: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 33/40 | train_loss=0.1690 | val_loss=16.2398 | mAP@50=0.4631 | mAP@50:95=0.2054 | time=80.8s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 34: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 34/40 | train_loss=0.1638 | val_loss=16.2055 | mAP@50=0.4409 | mAP@50:95=0.1887 | time=80.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 35: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 35/40 | train_loss=0.1658 | val_loss=17.7084 | mAP@50=0.4382 | mAP@50:95=0.1954 | time=80.4s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 36: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 36/40 | train_loss=0.1561 | val_loss=18.1719 | mAP@50=0.4384 | mAP@50:95=0.1898 | time=80.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 37: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 37/40 | train_loss=0.1577 | val_loss=17.6509 | mAP@50=0.4414 | mAP@50:95=0.1934 | time=80.5s | peak_vram=4.76GB
+[YOLOv3 Warmup] Saved state at epoch 38: /kaggle/working/project/experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/warmup_state.pt
+[yolov3_final_fold2_seed42] Epoch 38/40 | train_loss=0.1587 | val_loss=16.9311 | mAP@50=0.4470 | mAP@50:95=0.2007 | time=80.4s | peak_vram=4.76GB
+[yolov3_final_fold2_seed42] Early stopping triggered at epoch 38.
