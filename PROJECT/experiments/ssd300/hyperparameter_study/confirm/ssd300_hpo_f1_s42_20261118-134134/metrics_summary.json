@@ -14,7 +14,7 @@
   "num_parameters": 23879570,
   "train_time_sec": 785.9523676990002,
   "checkpoint_path": "experiments/ssd300/hyperparameter_study/confirm/ssd300_hpo_f1_s42_20261118-134134/best.pt",
-  "wandb_run_url": "NA",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/de6sryjc",
   "status": "completed",
   "notes": "Xác nhận 3-fold Development cho trial #2 (cấu hình trong configs/selected/ssd300_best.yaml). Fold 1 cũng là fold dùng để chọn trial nên mean CV hơi lạc quan."
 }
