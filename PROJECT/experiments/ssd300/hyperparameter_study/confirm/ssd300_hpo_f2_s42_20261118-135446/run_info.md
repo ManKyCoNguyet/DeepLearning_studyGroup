@@ -48,9 +48,9 @@ Early stopping: val_map50_95 không tăng sau 4 epoch.
 Tesla T4 15 GB (Colab). Cột `gpu_mem_mb` trong training_history.csv là `torch.cuda.max_memory_allocated()` không reset giữa các trial (các trial Optuna chạy chung 1 process) nên là đỉnh cộng dồn, không phải bộ nhớ riêng của run này. Không có trial nào bị OOM/FAIL.
 
 ## W&B
-- URL: NA (chạy chế độ offline, chưa sync)
+- URL: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ls3kzi71 (chạy offline trên Colab, đã sync bằng lệnh bên dưới)
 - Thư mục offline: offline-run-20261118_135446-ls3kzi71
-- Sync: `wandb sync experiments/ssd300/hyperparameter_study/confirm/ssd300_hpo_f2_s42_20261118-135446/wandb/offline-run-20261118_135446-ls3kzi71 --project pool-drowning-detection`
+- Sync: `wandb sync --include-synced --entity tiennguyen0712-saigon-univercity --project pool-drowning-detection experiments/ssd300/hyperparameter_study/confirm/ssd300_hpo_f2_s42_20261118-135446/wandb/offline-run-20261118_135446-ls3kzi71`
 
 ## File trong thư mục
 - best.pt, config.yaml, metrics_summary.json, run_info.md, summary.json, training_history.csv, wandb
