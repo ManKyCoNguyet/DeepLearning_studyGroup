@@ -48,9 +48,9 @@ Chạy hết số epoch tối đa.
 Tesla T4. Cột `gpu_mem_mb` là `torch.cuda.max_memory_allocated()`, 3 fold chạy chung 1 process nên là đỉnh cộng dồn từ fold đầu đến fold này.
 
 ## W&B
-- URL: https://wandb.ai/ledanh740-rmit-university/pool-drowning-detection/runs/ge9oujta (chạy offline trên Colab, đã sync bằng lệnh bên dưới)
+- URL: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ge9oujta (chạy offline trên Colab, đã sync bằng lệnh bên dưới)
 - Thư mục offline: offline-run-20261125_084122-ge9oujta
-- Sync: `wandb sync experiments/ssd300/rq1/ssd300_rq1_f1_s42_20261125-084120/wandb/offline-run-20261125_084122-ge9oujta --project pool-drowning-detection`
+- Sync: `wandb sync --include-synced --entity tiennguyen0712-saigon-univercity --project pool-drowning-detection experiments/ssd300/rq1/ssd300_rq1_f1_s42_20261125-084120/wandb/offline-run-20261125_084122-ge9oujta`
 
 ## File trong thư mục
 - best.pt, config.yaml, eval_best.json, metrics_summary.json, predictions, run_info.md, summary.json, training_history.csv, wandb
