@@ -14,7 +14,7 @@
   "num_parameters": 23879570,
   "train_time_sec": 670.2857156499999,
   "checkpoint_path": "experiments/ssd300/rq1/ssd300_rq1_f2_s42_20261125-085445/best.pt",
-  "wandb_run_url": "https://wandb.ai/ledanh740-rmit-university/pool-drowning-detection/runs/pd5o03qp",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/pd5o03qp",
   "status": "early_stopped",
   "notes": "RQ1 3-fold Development."
 }
