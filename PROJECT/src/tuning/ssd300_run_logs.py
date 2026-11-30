@@ -211,8 +211,8 @@ def write_run_info(run_dir, stage, info, summary, config, history, notes):
         (f"- URL: {info['wandb_run_url']} (chạy chế độ offline, chưa sync)" if info["wandb_run_url"] == NA
          else f"- URL: {info['wandb_run_url']} (chạy offline trên Colab, đã sync bằng lệnh bên dưới)"),
         f"- Thư mục offline: {', '.join(wandb_dirs) if wandb_dirs else NA}",
-        "- Sync: `wandb sync " + (f"{run_dir.as_posix()}/wandb/{wandb_dirs[0]}" if wandb_dirs else "<thư mục>")
-        + " --project pool-drowning-detection`",
+        "- Sync: `wandb sync --include-synced --entity tiennguyen0712-saigon-univercity --project pool-drowning-detection "
+        + (f"{run_dir.as_posix()}/wandb/{wandb_dirs[0]}" if wandb_dirs else "<thư mục>") + "`",
         "",
         "## File trong thư mục",
         "- " + ", ".join(files),
