@@ -14,7 +14,7 @@
   "num_parameters": 23879570,
   "train_time_sec": 121.48551215300006,
   "checkpoint_path": "experiments/ssd300/baseline/ssd300_baseline_f1_s42_20261118-120600/best.pt",
-  "wandb_run_url": "NA",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/j3i6gpcq",
   "status": "completed",
   "notes": "Fast smoke baseline (pretrained COCO, tối đa 3 epochs x 30 batches) để kiểm tra pipeline; không dùng để xếp hạng mô hình."
 }
