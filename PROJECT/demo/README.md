@@ -1,2 +1,36 @@
-# demo
-Gradio là phần khuyến khích. Danh tích hợp inference bằng checkpoint được nhóm phê duyệt. Không tự chọn checkpoint bằng Test. README phải có lệnh chạy, ví dụ input, output, giới hạn và cảnh báo demo không thay thế hệ thống cứu hộ thực tế.
+# Demo Gradio SSD300 (D04)
+
+Người làm: Danh.
+
+App web nhỏ: upload ảnh hồ bơi, mô hình SSD300 vẽ khung **Drowning** (đỏ) và **Swimming** (xanh) kèm điểm tin cậy. Có thanh trượt để đổi ngưỡng score.
+
+Lưu ý: đây chỉ là demo của đồ án môn học (mAP@0.5:0.95 khoảng 0.30), còn nhầm lớp và bỏ sót người. Không dùng thay cho cứu hộ thật.
+
+## Checkpoint
+
+Dùng `best.pt` của RQ1 fold 2 (fold tốt nhất trên tập val):
+`experiments/ssd300/rq1/ssd300_rq1_f2_s42_20261125-085445/best.pt`
+
+File này nặng 182 MB nên không có trên GitHub. Lấy từ Google Drive của Danh (`drowning/ssd300_rq1/`) rồi chép vào đường dẫn trên.
+
+## Cách chạy
+
+Chạy từ thư mục `PROJECT`:
+
+```
+pip install -r requirements.txt
+python demo/app.py
+```
+
+Mở trình duyệt tại http://127.0.0.1:7860. Tắt app bằng Ctrl+C.
+
+Tùy chọn hay dùng:
+- `--device cpu`: chạy bằng CPU.
+- `--share`: tạo link công khai (khi chạy trên Colab/Kaggle).
+- `--wandb online`: ghi log lên W&B.
+
+## Log
+
+Mỗi lần mở app sẽ tạo thư mục `demo/runs/ssd300_demo_<ngày-giờ>/`, lưu ảnh đầu vào, ảnh kết quả và file `predictions_log.csv` (số khung, score, thời gian xử lý của từng lần dự đoán). Thư mục này không up lên GitHub.
+
+Lần chạy đã log lên W&B: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/t7qlb4v3
