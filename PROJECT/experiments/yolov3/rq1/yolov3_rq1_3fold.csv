@@ -1,0 +1,6 @@
+fold,experiment_id,status,best_epoch,map_50,map_50_95,map_75,precision,recall,f1,latency_ms_per_image,fps,num_params,train_time_s,wandb_url,checkpoint_path
+1,yolov3_final_fold1_seed42,early_stopped,13.0,0.368658,0.165926,,0.531148,0.40399,0.458924,73.72,13.56,61529119.0,1075.26,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/l30evnrd,experiments/yolov3/final/yolov3_final_fold1_seed42/checkpoints/best.pt
+2,yolov3_final_fold2_seed42,early_stopped,30.0,0.461543,0.210959,,0.677305,0.46472,0.551226,73.72,13.56,61529119.0,2455.39,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ob7irs3r,experiments/yolov3/final/yolov3_final_fold2_seed42/checkpoints/best.pt
+3,yolov3_final_fold3_seed42,early_stopped,31.0,0.412205,0.212791,,0.509434,0.471322,0.489637,73.72,13.56,61529119.0,2536.12,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/j3drn6ok,experiments/yolov3/final/yolov3_final_fold3_seed42/checkpoints/best.pt
+mean,,,,0.414135,0.196559,,0.572629,0.446677,0.499929,73.72,13.56,61529119.0,2022.26,,
+std,,,,0.046473,0.026544,,0.091300,0.037115,0.047004,0.0,0.0,0.0,821.12,,
