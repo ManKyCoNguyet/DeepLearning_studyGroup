@@ -48,9 +48,9 @@ Chạy hết số epoch tối đa.
 Tesla T4 15 GB (Colab). Cột `gpu_mem_mb` trong training_history.csv là `torch.cuda.max_memory_allocated()` không reset giữa các trial (các trial Optuna chạy chung 1 process) nên là đỉnh cộng dồn, không phải bộ nhớ riêng của run này. Không có trial nào bị OOM/FAIL.
 
 ## W&B
-- URL: NA (chạy chế độ offline, chưa sync)
+- URL: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/xexzcz39 (chạy offline trên Colab, đã sync bằng lệnh bên dưới)
 - Thư mục offline: offline-run-20261118_123219-xexzcz39
-- Sync: `wandb sync experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-123219/wandb/offline-run-20261118_123219-xexzcz39 --project pool-drowning-detection`
+- Sync: `wandb sync --include-synced --entity tiennguyen0712-saigon-univercity --project pool-drowning-detection experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-123219/wandb/offline-run-20261118_123219-xexzcz39`
 
 ## File trong thư mục
 - best.pt, config.yaml, metrics_summary.json, run_info.md, summary.json, training_history.csv, wandb

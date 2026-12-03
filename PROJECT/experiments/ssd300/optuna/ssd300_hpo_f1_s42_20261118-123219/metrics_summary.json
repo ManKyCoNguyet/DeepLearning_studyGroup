@@ -14,7 +14,7 @@
   "num_parameters": 23879570,
   "train_time_sec": 783.6225689560001,
   "checkpoint_path": "experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-123219/best.pt",
-  "wandb_run_url": "NA",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/xexzcz39",
   "status": "completed",
   "notes": "Optuna trial #3 (TPE + MedianPruner, chỉ fold 1)."
 }

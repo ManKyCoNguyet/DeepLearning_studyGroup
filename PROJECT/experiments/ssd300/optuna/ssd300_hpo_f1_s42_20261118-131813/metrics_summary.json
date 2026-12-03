@@ -14,7 +14,7 @@
   "num_parameters": 23879570,
   "train_time_sec": 135.83360453899968,
   "checkpoint_path": "experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-131813/best.pt",
-  "wandb_run_url": "NA",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/4qdx23uq",
   "status": "pruned",
   "notes": "Optuna trial #12 (TPE + MedianPruner, chỉ fold 1). Bị MedianPruner dừng sau epoch 3; giá trị lúc prune = 0.1303."
 }
