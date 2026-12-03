@@ -1,6 +1,7 @@
 """D04 - Demo Gradio phát hiện đuối nước bằng SSD300 (người viết: Danh).
 
 Upload 1 ảnh hồ bơi -> mô hình vẽ khung Drowning (đỏ) / Swimming (xanh) kèm điểm tin cậy.
+Tab Video: upload 1 video -> chạy mô hình trên từng khung hình, trả về video đã vẽ khung (cần thư viện av).
 Checkpoint mặc định là best.pt của fold 2 trong RQ1 (val mAP@0.5:0.95 cao nhất trên Development,
 không dùng tập Test để chọn). Xem demo/README.md.
 
@@ -44,6 +45,9 @@ RUNS_DIR = PROJECT_DIR / "demo/runs"                 # mỗi lần mở app tạ
 WANDB_PROJECT = "pool-drowning-detection"            # cùng project W&B với các run RQ1
 CSV_COLUMNS = ["no", "time", "input_name", "width", "height", "threshold", "num_boxes", "num_drowning",
                "num_swimming", "max_score", "latency_ms", "input_file", "result_file"]
+VIDEO_CSV_COLUMNS = ["no", "time", "input_name", "width", "height", "fps", "threshold", "frame_step",
+                     "num_frames", "frames_with_drowning", "mean_latency_ms", "result_file"]
+FRAME_CSV_COLUMNS = ["frame", "time_s", "num_drowning", "num_swimming", "max_score", "latency_ms"]
 
 # 3 ảnh ví dụ lấy từ tập val của fold 2 (Development), không lấy ảnh Test
 EXAMPLE_FILES = [
@@ -115,14 +119,21 @@ class DemoLogger:
     predictions_log.csv  : mỗi lần bấm Phát hiện là 1 dòng (ngưỡng, số khung, latency...)
     images/              : ảnh đầu vào và ảnh kết quả của từng lần
     detections/          : danh sách khung của từng lần (json)
+    videos_log.csv       : mỗi video là 1 dòng (số khung hình, số khung hình có Drowning...)
+    videos/              : video kết quả và bảng từng khung hình của mỗi video
     """
 
     def __init__(self, run_dir, info, wandb_mode="disabled"):
         self.run_dir = Path(run_dir)
         (self.run_dir / "images").mkdir(parents=True, exist_ok=True)
         (self.run_dir / "detections").mkdir(parents=True, exist_ok=True)
+        (self.run_dir / "videos").mkdir(parents=True, exist_ok=True)
         self.info = info
         self.count = 0
+        self.video_count = 0
+        self.video_csv_path = self.run_dir / "videos_log.csv"
+        with open(self.video_csv_path, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(VIDEO_CSV_COLUMNS)
         self.latencies = []
         self.n_drown_total = 0
         self.n_swim_total = 0
@@ -187,9 +198,41 @@ class DemoLogger:
                                 "latency_ms": latency_ms,
                                 "result_image": wandb.Image(result_image, caption=f"#{no} {input_name}")})
 
+    def next_video_path(self):
+        """Đường dẫn để ghi video kết quả tiếp theo."""
+        self.video_count += 1
+        return self.run_dir / "videos" / f"{self.video_count:04d}_result.mp4"
+
+    def save_video(self, input_name, width, height, fps, threshold, frame_step, frame_rows, result_path):
+        no = f"{self.video_count:04d}"
+        with open(self.run_dir / "videos" / f"{no}_frames.csv", "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(FRAME_CSV_COLUMNS)
+            writer.writerows(frame_rows)
+
+        n_frames = len(frame_rows)
+        n_drown_frames = sum(1 for r in frame_rows if r[2] > 0)
+        latencies = [r[5] for r in frame_rows]
+        mean_latency = round(sum(latencies) / len(latencies), 1) if latencies else 0.0
+        result_file = f"videos/{no}_result.mp4"
+        row = [no, f"{datetime.now():%Y-%m-%d %H:%M:%S}", input_name, width, height, round(fps, 2), threshold,
+               frame_step, n_frames, n_drown_frames, mean_latency, result_file]
+        with open(self.video_csv_path, "a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(row)
+        self.log(f"Video #{no} {input_name} | ngưỡng {threshold:.2f} | {n_frames} khung hình, "
+                 f"{n_drown_frames} khung hình có Drowning | {mean_latency:.1f} ms/khung hình")
+
+        if self.wandb_run is not None:
+            import wandb
+            self.wandb_run.log({"video_no": self.video_count, "video_num_frames": n_frames,
+                                "video_frames_with_drowning": n_drown_frames,
+                                "video_mean_latency_ms": mean_latency,
+                                "result_video": wandb.Video(str(result_path), caption=f"#{no} {input_name}")})
+
     def finish(self):
         self.info["finished"] = datetime.now().isoformat(timespec="seconds")
         self.info["num_predictions"] = self.count
+        self.info["num_videos"] = self.video_count
         self.info["total_drowning_boxes"] = self.n_drown_total
         self.info["total_swimming_boxes"] = self.n_swim_total
         if self.latencies:
@@ -206,26 +249,32 @@ class DemoLogger:
             self.wandb_run.finish()
 
 
+def detect(model, device, image, score_threshold):
+    """Chạy mô hình trên 1 ảnh PIL. Trả về boxes (theo kích thước ảnh gốc), labels, scores, latency (ms)."""
+    w, h = image.size
+    x = image_to_tensor(image).to(device)
+
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        pred = model.predict([x], score_threshold=score_threshold)[0]
+    if device == "cuda":
+        torch.cuda.synchronize()
+    latency_ms = (time.perf_counter() - t0) * 1000
+
+    # box trả về theo ảnh 300x300 -> nhân về kích thước ảnh upload (ảnh nào cũng được, không chỉ 640)
+    scale = torch.tensor([w / IMAGE_SIZE, h / IMAGE_SIZE, w / IMAGE_SIZE, h / IMAGE_SIZE])
+    boxes = (pred["boxes"].cpu() * scale).tolist()
+    labels = pred["labels"].cpu().tolist()
+    scores = pred["scores"].cpu().tolist()
+    return boxes, labels, scores, latency_ms
+
+
 def make_predict_fn(model, device, logger=None):
     def predict(image_path, score_threshold):
         if image_path is None:
             return None, [], "Chưa có ảnh. Hãy upload 1 ảnh hồ bơi."
         image = Image.open(image_path).convert("RGB")
-        w, h = image.size
-        x = image_to_tensor(image).to(device)
-
-        t0 = time.perf_counter()
-        with torch.no_grad():
-            pred = model.predict([x], score_threshold=score_threshold)[0]
-        if device == "cuda":
-            torch.cuda.synchronize()
-        latency_ms = (time.perf_counter() - t0) * 1000
-
-        # box trả về theo ảnh 300x300 -> nhân về kích thước ảnh upload (ảnh nào cũng được, không chỉ 640)
-        scale = torch.tensor([w / IMAGE_SIZE, h / IMAGE_SIZE, w / IMAGE_SIZE, h / IMAGE_SIZE])
-        boxes = (pred["boxes"].cpu() * scale).tolist()
-        labels = pred["labels"].cpu().tolist()
-        scores = pred["scores"].cpu().tolist()
+        boxes, labels, scores, latency_ms = detect(model, device, image, score_threshold)
 
         result_image = draw_boxes(image, boxes, labels, scores)
         rows = []
@@ -248,6 +297,87 @@ def make_predict_fn(model, device, logger=None):
     return predict
 
 
+def make_video_fn(model, device, logger):
+    """Chạy mô hình trên từng khung hình của video, ghi ra video mới đã vẽ khung (mp4, H.264)."""
+    import gradio as gr
+
+    def predict_video(video_path, score_threshold, frame_step, progress=gr.Progress()):
+        if video_path is None:
+            return None, [], "Chưa có video. Hãy upload 1 video hồ bơi."
+        try:
+            import av
+        except ImportError:
+            return None, [], "Chưa cài thư viện av. Chạy: pip install av"
+
+        frame_step = int(frame_step)
+        input_container = av.open(video_path)
+        in_stream = input_container.streams.video[0]
+        fps = float(in_stream.average_rate or 25)
+        total = in_stream.frames or 0          # có video không ghi số khung hình thì = 0
+        # chỉ xử lý 1 trong mỗi frame_step khung hình -> video ra có fps nhỏ hơn tương ứng
+        out_fps = max(1, round(fps / frame_step))
+
+        result_path = logger.next_video_path()
+        output_container = av.open(str(result_path), mode="w")
+        out_stream = None
+
+        frame_rows = []        # mỗi khung hình đã xử lý: frame, giây, số Drowning, số Swimming, score cao nhất, ms
+        drown_seconds = []     # các giây có Drowning (để ghi vào tóm tắt)
+        for i, frame in enumerate(input_container.decode(video=0)):
+            if i % frame_step != 0:
+                continue
+            image = frame.to_image().convert("RGB")
+            if out_stream is None:
+                # H.264 + yuv420p thì trình duyệt mới phát được, cần chiều rộng/cao là số chẵn
+                out_w, out_h = image.width // 2 * 2, image.height // 2 * 2
+                out_stream = output_container.add_stream("libx264", rate=out_fps)
+                out_stream.width, out_stream.height = out_w, out_h
+                out_stream.pix_fmt = "yuv420p"
+
+            boxes, labels, scores, latency_ms = detect(model, device, image, score_threshold)
+            result_image = draw_boxes(image, boxes, labels, scores)
+            if result_image.size != (out_w, out_h):
+                result_image = result_image.crop((0, 0, out_w, out_h))
+            for packet in out_stream.encode(av.VideoFrame.from_image(result_image)):
+                output_container.mux(packet)
+
+            second = round(i / fps, 2)
+            n_drown = labels.count(0)
+            frame_rows.append([i, second, n_drown, labels.count(1), round(max(scores, default=0.0), 3),
+                               round(latency_ms, 1)])
+            if n_drown > 0 and int(second) not in drown_seconds:
+                drown_seconds.append(int(second))
+            if total:
+                progress(min(1.0, (i + 1) / total), desc="Đang xử lý video")
+
+        if out_stream is not None:
+            for packet in out_stream.encode():     # ghi nốt các khung hình còn trong bộ đệm
+                output_container.mux(packet)
+        output_container.close()
+        input_container.close()
+
+        if not frame_rows:
+            return None, [], "Không đọc được khung hình nào trong video."
+
+        try:
+            logger.save_video(Path(video_path).name, image.width, image.height, fps, score_threshold, frame_step,
+                              frame_rows, result_path)
+        except Exception as e:          # lỗi khi lưu log không được làm hỏng kết quả hiển thị
+            print("Lỗi khi lưu log video:", e)
+
+        n_drown_frames = sum(1 for r in frame_rows if r[2] > 0)
+        summary = (f"Đã xử lý {len(frame_rows)} khung hình (lấy 1/{frame_step} khung hình, ngưỡng {score_threshold:.2f}). "
+                   f"{n_drown_frames} khung hình có Drowning.")
+        if drown_seconds:
+            summary = ("CẢNH BÁO: có người nghi đuối nước ở giây " + ", ".join(str(s) for s in drown_seconds[:20])
+                       + (" ..." if len(drown_seconds) > 20 else "") + ". " + summary)
+        # bảng chỉ hiện các khung hình có Drowning cho gọn
+        table = [[r[1], r[2], r[3], r[4]] for r in frame_rows if r[2] > 0]
+        return str(result_path), table, summary
+
+    return predict_video
+
+
 def main():
     p = argparse.ArgumentParser(description="D04 - Demo Gradio SSD300")
     p.add_argument("--checkpoint", default=str(DEFAULT_CHECKPOINT))
@@ -261,6 +391,10 @@ def main():
 
     import gradio as gr
 
+    # Trên GTX 1650 (torch 2.14 + CUDA 13), cuDNN báo lỗi CUDNN_STATUS_EXECUTION_FAILED sau khoảng 250 lần
+    # dự đoán liên tiếp (hay gặp khi chạy video) làm app bị sập. Tắt cuDNN thì hết lỗi, tốc độ gần như không đổi.
+    torch.backends.cudnn.enabled = False
+
     model, ckpt = load_model(args.checkpoint, args.device)
     run_dir = Path(args.runs_dir) / f"ssd300_demo_{datetime.now():%Y%m%d-%H%M%S}"
     info = {"run_name": run_dir.name, "started": datetime.now().isoformat(timespec="seconds"),
@@ -272,31 +406,49 @@ def main():
             "image_size": IMAGE_SIZE, "default_threshold": 0.25, "wandb_mode": args.wandb}
     logger = DemoLogger(run_dir, info, wandb_mode=args.wandb)
     predict = make_predict_fn(model, args.device, logger)
+    predict_video = make_video_fn(model, args.device, logger)
 
     image_dir = PROJECT_DIR / "data/raw/images"
     examples = [[str(image_dir / f), 0.25] for f in EXAMPLE_FILES if (image_dir / f).exists()]
 
     with gr.Blocks(title="SSD300 Drowning Detection") as demo:
         gr.Markdown("# Demo phát hiện đuối nước - SSD300\n"
-                    "Upload ảnh hồ bơi. Khung **đỏ** = Drowning, khung **xanh** = Swimming.\n\n"
+                    "Upload ảnh hoặc video hồ bơi. Khung **đỏ** = Drowning, khung **xanh** = Swimming.\n\n"
                     f"> {WARNING_TEXT}")
-        with gr.Row():
-            with gr.Column():
-                inp = gr.Image(type="filepath", label="Ảnh đầu vào")   # filepath để ghi được tên ảnh vào log
-                thr = gr.Slider(0.05, 0.95, value=0.25, step=0.05, label="Ngưỡng điểm tin cậy (score threshold)")
-                btn = gr.Button("Phát hiện", variant="primary")
-            with gr.Column():
-                out_img = gr.Image(type="pil", label="Kết quả")
-                out_text = gr.Textbox(label="Tóm tắt")
-        out_table = gr.Dataframe(headers=["Lớp", "Score", "x1", "y1", "x2", "y2"], label="Danh sách khung")
+        with gr.Tab("Ảnh"):
+            with gr.Row():
+                with gr.Column():
+                    inp = gr.Image(type="filepath", label="Ảnh đầu vào")   # filepath để ghi được tên ảnh vào log
+                    thr = gr.Slider(0.05, 0.95, value=0.25, step=0.05, label="Ngưỡng điểm tin cậy (score threshold)")
+                    btn = gr.Button("Phát hiện", variant="primary")
+                with gr.Column():
+                    out_img = gr.Image(type="pil", label="Kết quả")
+                    out_text = gr.Textbox(label="Tóm tắt")
+            out_table = gr.Dataframe(headers=["Lớp", "Score", "x1", "y1", "x2", "y2"], label="Danh sách khung")
 
-        btn.click(predict, inputs=[inp, thr], outputs=[out_img, out_table, out_text])
-        thr.release(predict, inputs=[inp, thr], outputs=[out_img, out_table, out_text])
-        if examples:
-            gr.Examples(examples=examples, inputs=[inp, thr], label="Ảnh ví dụ (tập val fold 2)")
+            btn.click(predict, inputs=[inp, thr], outputs=[out_img, out_table, out_text])
+            thr.release(predict, inputs=[inp, thr], outputs=[out_img, out_table, out_text])
+            if examples:
+                gr.Examples(examples=examples, inputs=[inp, thr], label="Ảnh ví dụ (tập val fold 2)")
+
+        with gr.Tab("Video"):
+            with gr.Row():
+                with gr.Column():
+                    v_inp = gr.Video(label="Video đầu vào")
+                    v_thr = gr.Slider(0.05, 0.95, value=0.25, step=0.05, label="Ngưỡng điểm tin cậy (score threshold)")
+                    v_step = gr.Slider(1, 10, value=1, step=1,
+                                       label="Lấy 1 trong mỗi N khung hình (N lớn thì chạy nhanh hơn)")
+                    v_btn = gr.Button("Phát hiện trên video", variant="primary")
+                with gr.Column():
+                    v_out = gr.Video(label="Kết quả")
+                    v_text = gr.Textbox(label="Tóm tắt")
+            v_table = gr.Dataframe(headers=["Giây", "Số Drowning", "Số Swimming", "Score cao nhất"],
+                                   label="Các khung hình có Drowning")
+            v_btn.click(predict_video, inputs=[v_inp, v_thr, v_step], outputs=[v_out, v_table, v_text])
 
     try:
-        demo.launch(server_port=args.port, share=args.share)
+        # allowed_paths: cho phép Gradio trả về video kết quả nằm trong thư mục log
+        demo.launch(server_port=args.port, share=args.share, allowed_paths=[str(run_dir)])
     finally:                        # bấm Ctrl+C để tắt -> vẫn ghi tổng kết và đóng run W&B
         logger.finish()
 

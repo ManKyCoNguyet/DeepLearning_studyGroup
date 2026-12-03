@@ -2,7 +2,9 @@
 
 Người làm: Danh.
 
-App web nhỏ: upload ảnh hồ bơi, mô hình SSD300 vẽ khung **Drowning** (đỏ) và **Swimming** (xanh) kèm điểm tin cậy. Có thanh trượt để đổi ngưỡng score.
+App web nhỏ có 2 tab:
+- **Ảnh**: upload ảnh hồ bơi, mô hình SSD300 vẽ khung **Drowning** (đỏ) và **Swimming** (xanh) kèm điểm tin cậy. Có thanh trượt để đổi ngưỡng score.
+- **Video**: upload video (mp4), mô hình chạy trên từng khung hình và trả về video đã vẽ khung, kèm các giây có Drowning. Có thể chọn chỉ lấy 1 trong mỗi N khung hình để chạy nhanh hơn.
 
 Lưu ý: đây chỉ là demo của đồ án môn học (mAP@0.5:0.95 khoảng 0.30), còn nhầm lớp và bỏ sót người. Không dùng thay cho cứu hộ thật.
 
@@ -19,8 +21,11 @@ Chạy từ thư mục `PROJECT`:
 
 ```
 pip install -r requirements.txt
+pip install av
 python demo/app.py
 ```
+
+Thư viện `av` chỉ cần cho tab Video (đọc và ghi video).
 
 Mở trình duyệt tại http://127.0.0.1:7860. Tắt app bằng Ctrl+C.
 
@@ -31,6 +36,8 @@ Tùy chọn hay dùng:
 
 ## Log
 
-Mỗi lần mở app sẽ tạo thư mục `demo/runs/ssd300_demo_<ngày-giờ>/`, lưu ảnh đầu vào, ảnh kết quả và file `predictions_log.csv` (số khung, score, thời gian xử lý của từng lần dự đoán). Thư mục này không up lên GitHub.
+Mỗi lần mở app sẽ tạo thư mục `demo/runs/ssd300_demo_<ngày-giờ>/`, lưu ảnh đầu vào, ảnh kết quả và file `predictions_log.csv` (số khung, score, thời gian xử lý của từng lần dự đoán). Với video thì lưu video kết quả và bảng từng khung hình trong `videos/`, kèm file `videos_log.csv`. Thư mục này không up lên GitHub.
+
+Video chỉ được xử lý từng khung hình riêng lẻ, không theo dõi người qua thời gian, nên nhãn có thể đổi qua lại giữa Drowning và Swimming giữa các khung hình.
 
 Lần chạy đã log lên W&B: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/t7qlb4v3
