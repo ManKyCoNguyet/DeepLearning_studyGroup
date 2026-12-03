@@ -15,6 +15,7 @@ Tốc độ: khoảng 20 ms/ảnh trên GPU Tesla T4.
 
 File:
 - `ssd300_rq1_3fold.csv`: bảng kết quả 3 fold.
+- `error_analysis/`: bảng phân tích lỗi theo fold và theo video cho mục 4.5.1, sinh bởi `python -m src.tuning.ssd300_error_analysis`.
 - Mỗi thư mục run có thêm `eval_best.json` (đánh giá lại `best.pt`) và `predictions/predictions.json` (dự đoán trên tập val).
 
 `best.pt` (182 MB mỗi file) không có trên GitHub, lưu trên Google Drive của Danh: `drowning/ssd300_rq1/`. File của fold 2 được dùng cho demo.
