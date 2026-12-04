@@ -5,17 +5,18 @@ experiment:
   variant: scratch
   seed: 42
   folds: [1, 2, 3]
-  description: "Ablation 2: Train from Scratch (pretrained=false) + Full Data Augmentation"
+  description: "Scratch: Random weight initialization (pretrained=null) + Full Data Augmentation"
 model:
   name: ssd300
-  pretrained: false
-  pretrained_backbone: false
+  pretrained: null
   num_classes: 2
   image_size: 300
   original_size: 640
   score_thresh: 0.001
   nms_thresh: 0.45
   detections_per_img: 100
+data:
+  use_augmentation: true
 training:
   optimizer: SGD
   learning_rate: 0.000684792009557478
