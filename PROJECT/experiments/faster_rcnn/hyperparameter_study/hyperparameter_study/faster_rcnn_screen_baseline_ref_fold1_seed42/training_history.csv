@@ -1,4 +1,0 @@
-experiment_id,model,experiment_type,fold,seed,epoch,train_loss,val_loss,val_map50,val_map50_95,val_precision,val_recall,lr,epoch_time_s,cumulative_time_s,gpu_mem_mb,timestamp,wandb_url
-faster_rcnn_screen_baseline_ref_fold1_seed42,faster_rcnn,OPTUNA,1,42,1,0.225113,0.184177,0.391461,0.17752,0.259508,0.86783,0.005,192.053,193.009,2199.91,2026-12-03T13:47:36,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/lu5ovqyv
-faster_rcnn_screen_baseline_ref_fold1_seed42,faster_rcnn,OPTUNA,1,42,2,0.148856,0.173243,0.422036,0.20088,0.282923,0.830424,0.005,190.493,383.504,2199.91,2026-12-03T13:47:36,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/lu5ovqyv
-faster_rcnn_screen_baseline_ref_fold1_seed42,faster_rcnn,OPTUNA,1,42,3,0.125916,0.168393,0.499446,0.252388,0.424855,0.733167,0.005,189.922,573.428,2199.91,2026-12-03T13:47:36,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/lu5ovqyv
