@@ -1,4 +1,4 @@
-# yolov3/baseline
+# faster-rcnn/baseline
 
 Owner: Nghi.
 
