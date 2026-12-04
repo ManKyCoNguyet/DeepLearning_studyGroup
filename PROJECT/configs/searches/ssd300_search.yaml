@@ -3,7 +3,7 @@ experiment:
   model: ssd300
   owner: Danh
   method: optuna_tpe_with_pruning
-  objective: val_map_50_95
+  objective: val_map50_95
   direction: maximize
   max_trials: 20
   timeout_minutes: 120
@@ -65,7 +65,7 @@ search_space:
 fixed_during_search:
   pretrained: true
   data_split: video_group_manifest.csv
-  objective: val_map_50_95
+  objective: val_map50_95
   seed: 42
   augmentation: giữ cố định trong lượt tuning này
 model_specific_note: Các lựa chọn batch size phải được kiểm tra bộ nhớ GPU; nếu OOM

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "ssd300_baseline_f1_s42_20261118-120600",
+  "status": "completed",
+  "fold": 1,
+  "params": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 16
+  },
+  "monitor": "val_map50",
+  "best_score": 0.40962756185637955,
+  "best_epoch": 3,
+  "best_row": {
+    "train_loss": 3.2611833413441977,
+    "val_loss": 4.057745458553364,
+    "val_map50": 0.40962756185637955,
+    "val_map50_95": 0.198507880015874,
+    "val_precision": 0.6206896551724138,
+    "val_recall": 0.26932668329177056,
+    "lr": 0.0001,
+    "epoch_time_s": 40.419638207999924,
+    "epoch": 3
+  },
+  "train_time_s": 121.48551215300006,
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "pretrained": "torchvision 0.29.1+cu130 SSD300_VGG16_Weights.COCO_V1",
+  "wandb_url": "NA"
+}
