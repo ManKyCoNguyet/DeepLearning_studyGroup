@@ -1,0 +1,29 @@
+_base_: ../baselines/ssd300.yaml
+status: FROZEN_RQ2_ABLATION
+experiment:
+  phase: rq2_ablation
+  variant: scratch
+  seed: 42
+  folds: [1, 2, 3]
+  description: "Ablation 2: Train from Scratch (pretrained=false) + Full Data Augmentation"
+model:
+  name: ssd300
+  pretrained: false
+  pretrained_backbone: false
+  num_classes: 2
+  image_size: 300
+  original_size: 640
+  score_thresh: 0.001
+  nms_thresh: 0.45
+  detections_per_img: 100
+training:
+  optimizer: SGD
+  learning_rate: 0.000684792009557478
+  weight_decay: 0.001
+  batch_size: 8
+  epochs: 15
+  max_train_batches: null
+  early_stopping:
+    monitor: val_map50_95
+    mode: max
+    patience: 4
