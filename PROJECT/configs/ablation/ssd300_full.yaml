@@ -1,5 +1,11 @@
 _base_: ../baselines/ssd300.yaml
-status: SELECTED_DEVELOPMENT_ONLY
+status: FROZEN_RQ2_ABLATION
+experiment:
+  phase: rq2_ablation
+  variant: full
+  seed: 42
+  folds: [1, 2, 3]
+  description: "Full: Pretrained COCO weights + Full Data Augmentation"
 model:
   name: ssd300
   pretrained: coco
@@ -9,6 +15,8 @@ model:
   score_thresh: 0.001
   nms_thresh: 0.45
   detections_per_img: 100
+data:
+  use_augmentation: true
 training:
   optimizer: SGD
   learning_rate: 0.000684792009557478
@@ -20,27 +28,3 @@ training:
     monitor: val_map50_95
     mode: max
     patience: 4
-evidence:
-  study_name: ssd300_optuna_v1
-  best_trial: 2
-  experiment_id: ssd300_hpo_f1_s42_20261118-121910
-  wandb_run_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/j7v4dqae
-  trial_val_map50_95_fold1: 0.30171420810608557
-  development_cv_mean: 0.29626345937521503
-  development_cv_std: 0.028340666728107235
-  confirm_runs:
-  - fold: 1
-    experiment_id: ssd300_hpo_f1_s42_20261118-134134
-    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/de6sryjc
-    val_map50_95: 0.3009480796245923
-  - fold: 2
-    experiment_id: ssd300_hpo_f2_s42_20261118-135446
-    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ls3kzi71
-    val_map50_95: 0.32196993069345164
-  - fold: 3
-    experiment_id: ssd300_hpo_f3_s42_20261118-140611
-    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/t0p5skpq
-    val_map50_95: 0.26587236780760115
-  selection_rationale: 'Trial #2 có val_map50_95 cao nhất trên fold 1 trong 20 trial
-    Optuna (TPE + MedianPruner); xác nhận 3 fold Development đạt 0.2963 ± 0.0283.
-    Không dùng Test.'
