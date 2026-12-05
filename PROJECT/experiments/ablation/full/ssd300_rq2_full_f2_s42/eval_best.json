@@ -1,0 +1,22 @@
+{
+  "variant": "full",
+  "fold": 2,
+  "experiment_id": "ssd300_rq2_full_f2_s42",
+  "status": "early_stopped",
+  "pretrained": "coco",
+  "use_augmentation": true,
+  "best_epoch": 9,
+  "map_50": 0.652972883753203,
+  "map_50_95": 0.3245239998435274,
+  "map_75": 0.30517471262019386,
+  "precision": 0.5528756957328386,
+  "recall": 0.7250608272506083,
+  "f1": 0.6273684210526317,
+  "latency_ms_per_image": 32.302455730000474,
+  "fps": 30.957398668339117,
+  "num_params": 23879570,
+  "train_time_s": 681.1388930200001,
+  "num_saved_predictions": 38100,
+  "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/dhmhamqa",
+  "checkpoint_path": "experiments/ablation/full/ssd300_rq2_full_f2_s42/best.pt"
+}
