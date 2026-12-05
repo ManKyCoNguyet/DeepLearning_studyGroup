@@ -1,0 +1,26 @@
+{
+  "experiment_id": "ssd300_rq2_no_augmentation_f1_s42",
+  "variant": "no_augmentation",
+  "status": "early_stopped",
+  "fold": 1,
+  "seed": 42,
+  "pretrained": "torchvision 0.26.0+cu130 SSD300_VGG16_Weights.COCO_V1",
+  "use_augmentation": false,
+  "monitor": "val_map50_95",
+  "best_score": 0.29328188195052296,
+  "best_epoch": 10,
+  "best_row": {
+    "train_loss": 0.9308860056678402,
+    "val_loss": 4.129363996332342,
+    "val_map50": 0.5861485161506077,
+    "val_map50_95": 0.29328188195052296,
+    "val_precision": 0.5894988066825776,
+    "val_recall": 0.6159600997506235,
+    "lr": 0.000684792009557478,
+    "epoch_time_s": 51.68164595500002,
+    "epoch": 10
+  },
+  "train_time_s": 725.9541361020001,
+  "device": "Tesla T4",
+  "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/at5sbldq"
+}
