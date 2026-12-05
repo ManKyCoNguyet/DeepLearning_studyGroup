@@ -1,2 +1,0 @@
-# experiments
-Mỗi run có `experiment_id` duy nhất. Không ghi đè run cũ. Quy ước thư mục: `<model>/<experiment_type>/<experiment_id>/` gồm `config.yaml`, `training_history.csv`, `metrics_summary.json`, `checkpoint/`, `figures/`, `predictions/`, `run_info.md`. Lưu cả run thất bại và lý do.
