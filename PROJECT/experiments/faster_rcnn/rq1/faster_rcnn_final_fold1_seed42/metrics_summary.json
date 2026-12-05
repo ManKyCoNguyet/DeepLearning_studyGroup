@@ -1,0 +1,23 @@
+{
+  "experiment_id": "faster_rcnn_final_fold1_seed42",
+  "model": "faster_rcnn",
+  "experiment_type": "RQ1",
+  "fold": 1,
+  "seed": 42,
+  "status": "COMPLETE",
+  "best_val_loss_epoch": 5,
+  "best_val_loss": 0.183588,
+  "best_map_epoch": 8,
+  "val_map_50": 0.654402,
+  "val_map_50_95": 0.321121,
+  "precision": 0.491749,
+  "recall": 0.743142,
+  "latency_ms_per_image": 88.111,
+  "fps": 11.35,
+  "num_parameters": 41304286,
+  "train_time_sec": 3489.11,
+  "peak_vram_mb": 1460.66,
+  "gpu_name": "Tesla T4",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/wm5fl6sv",
+  "notes": ""
+}
