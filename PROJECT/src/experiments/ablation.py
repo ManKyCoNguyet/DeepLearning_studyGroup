@@ -1,14 +1,11 @@
-"""P06 - Thực thi RQ2 Ablation Study trên SSD300 (owner: Phương).
-
-Chạy đủ 3 biến thể độc lập (full, no_augmentation, scratch) trên 3 folds Development CV:
-    python -m src.experiments.ablation --data-root /kaggle/input/<dataset> --wandb online
-Chạy thử nhanh 1 epoch trên máy yếu (chỉ debug):
-    python -m src.experiments.ablation --variants full --folds 1 --max-epochs 1 --limit-images 16 --wandb disabled
-"""
+"""P06 - Thực thi RQ2 Ablation Study trên SSD300 (owner: Phương)."""
 from __future__ import annotations
 
 import argparse
+import gc
 import json
+import os
+import platform
 import statistics
 import time
 from pathlib import Path
@@ -28,8 +25,8 @@ from src.models.ssd300 import build_ssd300
 from src.training.checkpoint import load_checkpoint, save_best_checkpoint
 from src.training.early_stopping import EarlyStopping
 from src.training.engine import train_one_epoch, validate_one_epoch
-from src.training.wandb_logger import finish_run, init_wandb_run, log_epoch_metrics
-from src.tuning.ssd300_tuning import device_info, load_config, make_optimizer
+from src.training.wandb_logger import log_epoch_metrics
+from src.utils.config import load_yaml
 from src.utils.seed import set_seed
 
 VARIANTS = ["full", "no_augmentation", "scratch"]
@@ -38,6 +35,75 @@ DEFAULT_SEED = 42
 CONFIG_DIR = Path("configs/ablation")
 OUTPUT_ROOT = Path("experiments/ablation")
 SUMMARY_CSV = Path("reports/tables/rq2_ablation.csv")
+
+
+def load_config(path: str | Path) -> dict[str, Any]:
+    cfg = load_yaml(path)
+    base = cfg.pop("_base_", None)
+    if base is None:
+        return cfg
+    merged = load_config(Path(path).parent / base)
+    for key, value in cfg.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = {**merged[key], **value}
+        else:
+            merged[key] = value
+    return merged
+
+
+def make_optimizer(name: str, model: torch.nn.Module, lr: float, weight_decay: float):
+    params = [p for p in model.parameters() if p.requires_grad]
+    if name == "SGD":
+        return torch.optim.SGD(params, lr=lr, momentum=0.9, weight_decay=weight_decay)
+    if name == "AdamW":
+        return torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
+    raise ValueError(f"optimizer không hỗ trợ: {name}")
+
+
+def device_info(device: torch.device) -> str:
+    if device.type == "cuda":
+        return torch.cuda.get_device_name(device)
+    return platform.processor() or "cpu"
+
+
+def init_wandb_safe(config: dict, exp_id: str, group: str, tags: list[str], mode: str):
+    if mode == "disabled":
+        return None, ""
+    try:
+        import wandb
+    except ImportError:
+        return None, ""
+
+    entity = os.environ.get("WANDB_ENTITY", "tiennguyen0712-saigon-univercity") or None
+    common_kwargs: dict[str, Any] = {
+        "project": "pool-drowning-detection",
+        "name": exp_id,
+        "config": config,
+        "group": group,
+        "tags": tags,
+        "reinit": "finish_previous",
+    }
+    if entity:
+        common_kwargs["entity"] = entity
+
+    if mode == "offline":
+        offline_kwargs = {k: v for k, v in common_kwargs.items() if k != "entity"}
+        offline_kwargs["mode"] = "offline"
+        run = wandb.init(**offline_kwargs)
+        return run, ""
+
+    try:
+        run = wandb.init(**common_kwargs)
+        return run, (getattr(run, "url", "") or "")
+    except Exception as e:
+        print(f"W&B online fallback -> offline ({e})", flush=True)
+        try:
+            offline_kwargs = {k: v for k, v in common_kwargs.items() if k != "entity"}
+            offline_kwargs["mode"] = "offline"
+            run = wandb.init(**offline_kwargs)
+            return run, ""
+        except Exception:
+            return None, ""
 
 
 def make_ablation_loaders(
@@ -50,25 +116,34 @@ def make_ablation_loaders(
     limit_images: int | None = None,
     seed: int = DEFAULT_SEED,
 ) -> tuple[DataLoader, DataLoader]:
-    """Tạo train/val DataLoader cho RQ2, bật/tắt augmentation đúng theo biến thể."""
     root = Path(data_root)
-    common = dict(
-        coco_json=root / "processed/annotations_coco.json",
-        image_root=root / "raw/images",
-        manifest_csv=root / "splits/video_group_manifest.csv",
-        mapping_csv=root / "metadata/video_mapping.csv",
-    )
+    coco_json = root / "processed/annotations_coco.json"
+    manifest_csv = root / "splits/video_group_manifest.csv"
+    mapping_csv = root / "metadata/video_mapping.csv"
+
+    train_img_root = root / "splits" / "folds" / f"fold_{fold}" / "train" / "images"
+    val_img_root = root / "splits" / "folds" / f"fold_{fold}" / "valid" / "images"
+    if not train_img_root.exists():
+        train_img_root = root / "raw/images"
+        val_img_root = root / "raw/images"
+
     train_ds = DrowningDetectionDataset(
+        coco_json=coco_json,
+        image_root=train_img_root,
+        manifest_csv=manifest_csv,
+        mapping_csv=mapping_csv,
         split="train",
         fold=fold,
         transforms=build_transforms(train=True, augment=use_augmentation, image_size=image_size),
-        **common,
     )
     val_ds = DrowningDetectionDataset(
+        coco_json=coco_json,
+        image_root=val_img_root,
+        manifest_csv=manifest_csv,
+        mapping_csv=mapping_csv,
         split="val",
         fold=fold,
         transforms=build_transforms(train=False, augment=False, image_size=image_size),
-        **common,
     )
 
     if limit_images:
@@ -117,7 +192,6 @@ def _train_and_eval_one_fold(
     max_epochs_override: int | None = None,
     limit_images: int | None = None,
 ) -> dict[str, Any]:
-    """Train 1 biến thể ablation trên 1 fold Development và đánh giá checkpoint tốt nhất."""
     seed = int(cfg.get("experiment", {}).get("seed", DEFAULT_SEED))
     set_seed(seed)
 
@@ -152,6 +226,9 @@ def _train_and_eval_one_fold(
     evaluator = Evaluator()
     early = EarlyStopping(patience=patience, mode="max")
     exp_type = f"rq2_{variant}"
+    exp_id = f"ssd300_{exp_type}_f{fold}_s{seed}"
+    run_dir = variant_dir / exp_id
+    run_dir.mkdir(parents=True, exist_ok=True)
 
     snapshot = {
         "model": "ssd300",
@@ -168,7 +245,13 @@ def _train_and_eval_one_fold(
         "image_size": image_size,
         "device": device_info(device),
     }
-    run = init_wandb_run(snapshot, "ssd300", exp_type, fold, seed, variant_dir, mode=wandb_mode)
+    run, wandb_url = init_wandb_safe(
+        config=snapshot,
+        exp_id=exp_id,
+        group=f"ssd300_{exp_type}",
+        tags=["ssd300", exp_type, "p06", f"fold{fold}", "phuong"],
+        mode=wandb_mode,
+    )
 
     best_score, best_row, status = None, None, "completed"
     t_start = time.perf_counter()
@@ -189,11 +272,13 @@ def _train_and_eval_one_fold(
                 "lr": optimizer.param_groups[0]["lr"],
                 "epoch_time_s": time.perf_counter() - t0,
             }
-            log_epoch_metrics(run, epoch, row)
+            if run is not None:
+                log_epoch_metrics(run, row, step=epoch)
             print(
-                f"[{run.name}] epoch {epoch}/{max_epochs}: "
+                f"[{exp_id}] epoch {epoch}/{max_epochs}: "
                 f"loss {row['train_loss']:.3f}/{row['val_loss']:.3f} "
-                f"mAP50 {row['val_map50']:.4f} mAP50-95 {row['val_map50_95']:.4f}"
+                f"mAP50 {row['val_map50']:.4f} mAP50-95 {row['val_map50_95']:.4f}",
+                flush=True,
             )
 
             score = row[monitor]
@@ -201,7 +286,7 @@ def _train_and_eval_one_fold(
                 best_score = score
                 best_row = {**row, "epoch": epoch}
                 save_best_checkpoint(
-                    run.out_dir / "best.pt",
+                    run_dir / "best.pt",
                     model,
                     optimizer,
                     epoch=epoch,
@@ -210,7 +295,7 @@ def _train_and_eval_one_fold(
                     seed=seed,
                     early_stopping_state=early.state_dict(),
                     pretrained_info=model.pretrained_info,
-                    experiment_id=run.name,
+                    experiment_id=exp_id,
                 )
 
             if early.step(score):
@@ -222,7 +307,7 @@ def _train_and_eval_one_fold(
     finally:
         train_time_s = time.perf_counter() - t_start
         summary = {
-            "experiment_id": run.name,
+            "experiment_id": exp_id,
             "variant": variant,
             "status": status,
             "fold": fold,
@@ -235,16 +320,18 @@ def _train_and_eval_one_fold(
             "best_row": best_row,
             "train_time_s": train_time_s,
             "device": device_info(device),
-            "wandb_url": run.url,
+            "wandb_url": wandb_url,
         }
-        (run.out_dir / "summary.json").write_text(
+        (run_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
         )
-        finish_run(run, {"best_" + monitor: best_score, "status": status})
+        if run is not None:
+            run.summary["best_" + monitor] = best_score
+            run.summary["status"] = status
+            run.finish()
 
-    # Đánh giá lại best.pt bằng Evaluator chung + đo latency/FPS
     eval_model = build_ssd300(cfg["model"])
-    ckpt = load_checkpoint(run.out_dir / "best.pt", model=eval_model, map_location=device_str)
+    ckpt = load_checkpoint(run_dir / "best.pt", model=eval_model, map_location=device_str)
     eval_model.to(device_str)
 
     eval_res = Evaluator().evaluate(eval_model, val_loader, device=device_str, return_predictions=True)
@@ -252,20 +339,23 @@ def _train_and_eval_one_fold(
     eval_res.pop("ground_truths")
 
     p, r = eval_res["precision"], eval_res["recall"]
-    f1 = (2 * p * r / (p + r)) if (p is not None and r is not None and (p + r) > 0) else None
+    if p is not None and r is not None:
+        f1 = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0
+    else:
+        f1 = None
 
     sample_image = val_loader.dataset[0][0]
     speed = profile_model(eval_model, sample_image, device=device_str)
 
     box_scale = eval_model.original_size / image_size
     n_preds = _save_val_predictions(
-        predictions, run.out_dir / "predictions" / "predictions.json", box_scale
+        predictions, run_dir / "predictions" / "predictions.json", box_scale
     )
 
     metrics = {
         "variant": variant,
         "fold": fold,
-        "experiment_id": run.name,
+        "experiment_id": exp_id,
         "status": status,
         "pretrained": str(cfg["model"].get("pretrained")),
         "use_augmentation": use_augmentation,
@@ -281,14 +371,15 @@ def _train_and_eval_one_fold(
         "num_params": speed["num_params"],
         "train_time_s": train_time_s,
         "num_saved_predictions": n_preds,
-        "wandb_url": run.url,
-        "checkpoint_path": (run.out_dir / "best.pt").as_posix(),
+        "wandb_url": wandb_url,
+        "checkpoint_path": (run_dir / "best.pt").as_posix(),
     }
-    (run.out_dir / "eval_best.json").write_text(
+    (run_dir / "eval_best.json").write_text(
         json.dumps(metrics, indent=2, ensure_ascii=False, default=str), encoding="utf-8"
     )
 
-    del model, eval_model
+    del model, eval_model, optimizer, train_loader, val_loader
+    gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     return metrics
@@ -302,11 +393,10 @@ def run_ablation_variant(
     data_root: str | Path = "data",
     device: str | None = None,
     num_workers: int = 2,
-    wandb_mode: str = "offline",
+    wandb_mode: str = "online",
     max_epochs: int | None = None,
     limit_images: int | None = None,
 ) -> pd.DataFrame:
-    """Chạy huấn luyện và đánh giá 3-fold Dev CV cho một biến thể ablation (full / no_augmentation / scratch)."""
     if variant not in VARIANTS:
         raise ValueError(f"Biến thể không hợp lệ: {variant!r}. Phải thuộc {VARIANTS}")
 
@@ -319,7 +409,7 @@ def run_ablation_variant(
     variant_dir.mkdir(parents=True, exist_ok=True)
 
     for fold in target_folds:
-        print(f"\n===== RQ2 Ablation [{variant.upper()}] - Fold {fold} =====")
+        print(f"\n===== RQ2 Ablation [{variant.upper()}] - Fold {fold} =====", flush=True)
         m = _train_and_eval_one_fold(
             cfg=cfg,
             variant=variant,
@@ -334,10 +424,10 @@ def run_ablation_variant(
         )
         print(
             f"[{variant} | fold {fold}] mAP50={m['map_50']:.4f}  mAP50-95={m['map_50_95']:.4f}  "
-            f"P={m['precision']:.4f}  R={m['recall']:.4f}  F1={m['f1']:.4f}"
+            f"P={m['precision'] or 0:.4f}  R={m['recall'] or 0:.4f}  F1={m['f1'] or 0:.4f}",
+            flush=True,
         )
 
-    # Gom lại từ tất cả eval_best.json trong variant_dir (an toàn khi chạy bù từng fold trên Kaggle)
     latest: dict[int, dict[str, Any]] = {}
     for eval_file in sorted(variant_dir.glob("*/eval_best.json")):
         rec = json.loads(eval_file.read_text(encoding="utf-8"))
@@ -353,7 +443,6 @@ def aggregate_ablation(
     output_root: str | Path = OUTPUT_ROOT,
     summary_csv_path: str | Path = SUMMARY_CSV,
 ) -> pd.DataFrame:
-    """Tổng hợp kết quả 3 biến thể (Mean ± Std trên Dev CV) vào reports/tables/rq2_ablation.csv."""
     root = Path(output_root)
     all_dfs: list[pd.DataFrame] = []
 
@@ -423,18 +512,18 @@ def aggregate_ablation(
     out_path = Path(summary_csv_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     df_summary.to_csv(out_path, index=False)
-
-    # Lưu kèm bảng chi tiết từng fold để phục vụ vẽ biểu đồ và viết báo cáo
     df_all.to_csv(out_path.with_name("rq2_ablation_folds.csv"), index=False)
-    print("\n===== BẢNG TỔNG HỢP RQ2 ABLATION =====")
+
+    print("\n===== BẢNG TỔNG HỢP RQ2 ABLATION =====", flush=True)
     print(
         df_summary[
             ["variant", "pretrained", "use_augmentation", "num_folds",
              "map_50_95_mean", "map_50_95_std", "delta_map_50_95_vs_full",
              "map_50_mean", "f1_mean"]
-        ].to_string(index=False)
+        ].to_string(index=False),
+        flush=True,
     )
-    print(f"\nĐã xuất: {out_path} và {out_path.with_name('rq2_ablation_folds.csv')}")
+    print(f"\nĐã xuất: {out_path} và {out_path.with_name('rq2_ablation_folds.csv')}", flush=True)
     return df_summary
 
 
@@ -445,17 +534,13 @@ def main() -> None:
     p.add_argument("--data-root", default="data")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--num-workers", type=int, default=2)
-    p.add_argument("--wandb", default="offline", choices=["online", "offline", "disabled"])
+    p.add_argument("--wandb", default="online", choices=["online", "offline", "disabled"])
     p.add_argument("--config-dir", default=str(CONFIG_DIR))
     p.add_argument("--out-dir", default=str(OUTPUT_ROOT))
     p.add_argument("--summary-csv", default=str(SUMMARY_CSV))
     p.add_argument("--max-epochs", type=int, default=None, help="Chỉ dùng khi debug")
     p.add_argument("--limit-images", type=int, default=None, help="Chỉ dùng khi debug")
-    p.add_argument(
-        "--aggregate-only",
-        action="store_true",
-        help="Chỉ tổng hợp lại reports/tables/rq2_ablation.csv từ các run đã có",
-    )
+    p.add_argument("--aggregate-only", action="store_true")
     args = p.parse_args()
 
     if not args.aggregate_only:
