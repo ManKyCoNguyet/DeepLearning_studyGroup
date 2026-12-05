@@ -1,0 +1,3 @@
+experiment_id,model,experiment_type,fold,seed,epoch,train_loss,val_loss,val_map50,val_map50_95,val_precision,val_recall,lr,epoch_time_s,cumulative_time_s,gpu_mem_mb,timestamp,wandb_url
+faster_rcnn_optuna_trial_008_fold1_seed42,faster_rcnn,OPTUNA,1,42,1,0.215909,0.179092,0.366918,0.148548,0.250346,0.902743,7.584001479563486e-05,200.973,201.729,1463.87,2026-12-03T18:32:21,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/mk5y2761
+faster_rcnn_optuna_trial_008_fold1_seed42,faster_rcnn,OPTUNA,1,42,2,0.158984,0.180028,0.491652,0.203999,0.338266,0.798005,7.584001479563486e-05,200.849,403.753,1463.87,2026-12-03T18:32:21,https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/mk5y2761
