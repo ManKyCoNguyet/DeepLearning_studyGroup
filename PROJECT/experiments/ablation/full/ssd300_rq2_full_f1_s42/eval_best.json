@@ -1,0 +1,22 @@
+{
+  "variant": "full",
+  "fold": 1,
+  "experiment_id": "ssd300_rq2_full_f1_s42",
+  "status": "completed",
+  "pretrained": "coco",
+  "use_augmentation": true,
+  "best_epoch": 13,
+  "map_50": 0.5915471405683828,
+  "map_50_95": 0.3068412190436802,
+  "map_75": 0.2833699321337067,
+  "precision": 0.5589519650655022,
+  "recall": 0.6384039900249376,
+  "f1": 0.5960419091967404,
+  "latency_ms_per_image": 32.215802560000384,
+  "fps": 31.040667018539988,
+  "num_params": 23879570,
+  "train_time_s": 789.418065641,
+  "num_saved_predictions": 38500,
+  "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/6sfbhqz9",
+  "checkpoint_path": "experiments/ablation/full/ssd300_rq2_full_f1_s42/best.pt"
+}
