@@ -6,7 +6,7 @@ training:
   epochs: 3
   batch_size: 2
   optimizer: AdamW
-  learning_rate: 0.01
+  learning_rate: 1e-4
   weight_decay: 0.0001
   max_train_batches: 30
   early_stopping:
