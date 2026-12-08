@@ -139,7 +139,13 @@ def test_precision_recall_counts():
     preds = [{**t, "scores": torch.ones(len(t["labels"]))} for t in targets]
     assert match_predictions(preds, targets) == {"tp": 3, "fp": 0, "fn": 0}
     r = compute_precision_recall(preds, targets)
-    assert r["precision"] == 1.0 and r["recall"] == 1.0
+    assert r["precision"] == 1.0 and r["recall"] == 1.0 and r["f1"] == 1.0
+
+
+def test_f1_with_missed_box():
+    images, targets = _batch()
+    r = _evaluate(OracleModel(targets, drop_last_box=True), images, targets)
+    assert r["f1"] == pytest.approx(0.8)               # P = 1, R = 2/3 -> F1 = 2PR/(P+R) = 0.8
 
 
 def test_precision_is_na_without_predictions():
@@ -147,6 +153,7 @@ def test_precision_is_na_without_predictions():
     r = compute_precision_recall(_empty_predictions(targets), targets)
     assert r["precision"] is None                      # không có dự đoán -> không xác định
     assert r["recall"] == 0.0
+    assert r["f1"] is None
 
 
 # ---------------------------------------------------------------- latency / params

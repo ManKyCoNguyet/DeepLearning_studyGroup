@@ -1,0 +1,5 @@
+,recall,recall,n,n
+size,medium,large,medium,large
+gt_class,,,,
+Drowning,0.6153846153846154,0.7314814814814815,52,540
+Swimming,0.52,0.6270161290322581,125,496
