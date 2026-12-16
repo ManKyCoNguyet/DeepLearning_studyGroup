@@ -1,0 +1,11 @@
+﻿Nhóm chỉ số,Chỉ tiêu,Toàn bộ (1.351 ảnh),Drowning,Swimming
+"Chồng lấp (Cặp BBox, N=178)",Tỷ lệ cặp IoU > 0,20/178 (11.24%),-,-
+Chồng lấp (Cặp BBox),Tỷ lệ cặp IoU >= 0.20,3/178 (1.69%),-,-
+Chồng lấp (Cặp BBox),Tỷ lệ cặp IoU >= 0.30,0/178 (0.00%),-,-
+Chồng lấp (Cấp BBox),BBox có chồng lấp IoU > 0,40/1457 (2.75%),0.28%,5.09%
+Chồng lấp (Cấp BBox),BBox có chồng lấp IoU >= 0.20,6/1457 (0.41%),0.14%,0.67%
+Chồng lấp (Cấp BBox),BBox có chồng lấp IoU >= 0.30,0/1457 (0.00%),0.00%,0.00%
+Tỷ lệ khung hình (w/h),Trung vị (IQR),0.83 (0.60–1.34),0.80,0.88
+Tỷ lệ khung hình (w/h),Trung bình ± Độ lệch chuẩn,1.16 ± 1.08,0.97 ± 0.57,1.35 ± 1.38
+Tương phản dưới nước,Michelson Contrast (Mean ± Std),0.060 ± 0.047,0.063 ± 0.051,0.056 ± 0.043
+Tương phản dưới nước,Tỷ lệ tương phản thấp (C < 0.15),96.98%,96.91%,97.05%
