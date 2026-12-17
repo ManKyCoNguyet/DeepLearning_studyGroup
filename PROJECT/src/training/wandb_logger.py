@@ -23,8 +23,11 @@ import warnings
 
 
 def init_wandb_run(config, experiment_id, project="pool-drowning-detection", mode=None,
-                   group=None, tags=None):
-    """Khởi tạo W&B run; trả None (kèm cảnh báo) nếu chưa cài wandb."""
+                   group=None, tags=None, run_id=None):
+    """Khởi tạo W&B run; trả None (kèm cảnh báo) nếu chưa cài wandb.
+
+    run_id: id của run cũ (lưu trong last.pt) -> nối tiếp đúng run đó khi train tiếp sau khi bị ngắt.
+    """
     try:
         import wandb
     except ImportError:
@@ -34,6 +37,8 @@ def init_wandb_run(config, experiment_id, project="pool-drowning-detection", mod
               "group": group, "tags": list(tags) if tags else None}
     if mode:
         kwargs["mode"] = mode
+    if run_id:
+        kwargs.update(id=run_id, resume="allow")
     return wandb.init(**kwargs)
 
 

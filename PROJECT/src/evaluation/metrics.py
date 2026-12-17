@@ -13,6 +13,7 @@ class DetectionMetrics(TypedDict, total=False):
     map_50_95: float
     precision: float
     recall: float
+    f1: float
     latency_ms_per_image: float
     fps: float
 
@@ -25,13 +26,17 @@ def latency_to_fps(latency_ms_per_image: float) -> float:
 
 
 def compute_precision_recall(predictions, ground_truth, iou_threshold=0.5):
-    """Precision/Recall tại một ngưỡng IoU (greedy, theo class). None = không xác định (NA)."""
+    """Precision/Recall/F1 tại một ngưỡng IoU (greedy, theo class). None = không xác định (NA)."""
     from src.evaluation.evaluator import match_predictions
     m = match_predictions(predictions, ground_truth, iou_threshold)
     tp, fp, fn = m["tp"], m["fp"], m["fn"]
-    return {"precision": tp / (tp + fp) if tp + fp else None,
-            "recall": tp / (tp + fn) if tp + fn else None,
-            "tp": tp, "fp": fp, "fn": fn}
+    precision = tp / (tp + fp) if tp + fp else None
+    recall = tp / (tp + fn) if tp + fn else None
+    if precision is None or recall is None:
+        f1 = None
+    else:
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"precision": precision, "recall": recall, "f1": f1, "tp": tp, "fp": fp, "fn": fn}
 
 
 def measure_latency(model, images, device="cpu", warmup=20, repeats=100):
