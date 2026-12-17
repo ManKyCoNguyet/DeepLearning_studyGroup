@@ -1,0 +1,49 @@
+model:
+  name: faster_rcnn
+  architecture: fasterrcnn_resnet50_fpn
+  num_classes: 2
+  pretrained: coco
+  trainable_backbone_layers: 3
+  min_size: 640
+  max_size: 640
+  internal_normalize: true
+  box_score_thresh: 0.001
+  box_nms_thresh: 0.5
+  box_detections_per_img: 100
+dataset:
+  label_offset: 0
+train:
+  batch_size: 2
+  max_epochs: 3
+  early_stopping:
+    metric: val_map50
+    patience: 10
+  optimizer: SGD
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+optuna:
+  n_trials: 5
+  epochs: 10
+  pruner: median
+  search_space:
+    lr:
+      type: loguniform
+      low: 0.0001
+      high: 0.01
+    optimizer:
+      type: categorical
+      choices:
+      - sgd
+      - adamw
+inference:
+  demo_score_threshold: 0.25
+  eval_score_threshold: 0.001
+reference:
+  torchvision_weights: FasterRCNN_ResNet50_FPN_Weights.COCO_V1
+  imagenet_backbone_weights: ResNet50_Weights.IMAGENET1K_V1
+  notes:
+  - Weights COCO_V1 da hoc lop 'person' tren COCO -> loi the chuyen giao, can nho
+    khi dien giai RQ2.
+  - Khi pretrained=none, torchvision dung BatchNorm thuong (khong dong bang) -> batch
+    nho co the bat on.

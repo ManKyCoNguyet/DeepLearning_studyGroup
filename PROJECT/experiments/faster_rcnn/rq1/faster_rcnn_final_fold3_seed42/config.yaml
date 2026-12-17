@@ -1,0 +1,152 @@
+project_name: pool-drowning-detection
+seed: 42
+data:
+  annotation_file: data/processed/annotations_coco.json
+  manifest_file: data/splits/video_group_manifest.csv
+  image_root: data/raw/images
+  num_classes: 2
+  class_names:
+  - Drowning
+  - Swimming
+transforms:
+  normalize: false
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  hflip_p: 0.5
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+  min_box_size: 1.0
+evaluation:
+  iou_thresholds:
+  - 0.5
+  - 0.55
+  - 0.6
+  - 0.65
+  - 0.7
+  - 0.75
+  - 0.8
+  - 0.85
+  - 0.9
+  - 0.95
+  latency_batch_size: 1
+  warmup_iterations: 20
+  timed_iterations: 100
+wandb:
+  project: pool-drowning-detection
+  entity: tiennguyen0712-saigon-univercity
+notes:
+- Các trường data/evaluation/transforms là quy ước chung, không phải không gian tối
+  ưu siêu tham số.
+- normalize = false để ảnh đầu ra của Dataset nằm trong [0,1]
+- seed là seed tái lập; có thể dùng thêm seed xác nhận độ ổn định nhưng không chọn
+  seed theo kết quả cao nhất.
+- Không dùng Test để tuning, chọn checkpoint, threshold hoặc cấu hình.
+model:
+  name: faster_rcnn
+  architecture: fasterrcnn_resnet50_fpn
+  num_classes: 2
+  pretrained: coco
+  trainable_backbone_layers: 3
+  min_size: 640
+  max_size: 640
+  internal_normalize: true
+  box_score_thresh: 0.001
+  box_nms_thresh: 0.5
+  box_detections_per_img: 100
+dataset:
+  label_offset: 0
+train:
+  batch_size: 2
+  max_epochs: 50
+  early_stopping:
+    metric: val_map50
+    patience: 10
+  optimizer: AdamW
+  lr: 1.1952270129143866e-05
+  momentum: 0.9
+  weight_decay: 0.0001
+  learning_rate: 1.1952270129143866e-05
+optuna:
+  n_trials: 5
+  epochs: 10
+  pruner: median
+  search_space:
+    lr:
+      type: loguniform
+      low: 0.0001
+      high: 0.01
+    optimizer:
+      type: categorical
+      choices:
+      - sgd
+      - adamw
+inference:
+  demo_score_threshold: 0.25
+  eval_score_threshold: 0.001
+reference:
+  torchvision_weights: FasterRCNN_ResNet50_FPN_Weights.COCO_V1
+  imagenet_backbone_weights: ResNet50_Weights.IMAGENET1K_V1
+  notes:
+  - Weights COCO_V1 da hoc lop 'person' tren COCO -> loi the chuyen giao, can nho
+    khi dien giai RQ2.
+  - Khi pretrained=none, torchvision dung BatchNorm thuong (khong dong bang) -> batch
+    nho co the bat on.
+_base_: ../baselines/faster_rcnn.yaml
+status: SELECTED_AFTER_N08
+selected_config:
+  learning_rate: 1.1952270129143866e-05
+  weight_decay: 0.0001
+  batch_size: 2
+  optimizer: AdamW
+evidence:
+  experiment_id: faster_rcnn_optuna_trial_006_fold1_seed42
+  best_trial_number: 6
+  wandb_run_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/z08qhfri
+  confirmation_wandb_urls:
+    fold_1: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/2yi6722q
+    fold_2: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/6k92bn3w
+    fold_3: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/bz0sokw0
+  development_cv_mean: 0.282
+  development_cv_std: 0.0454
+  development_map50_mean: 0.5831
+  development_map50_std: 0.0635
+  fold_results:
+  - fold: 1
+    experiment_id: faster_rcnn_confirm_trial_006_fold1_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/2yi6722q
+    best_epoch: 10
+    val_map_50_95: 0.330186
+    val_map_50: 0.6304
+    val_loss: 0.18485
+  - fold: 2
+    experiment_id: faster_rcnn_confirm_trial_006_fold2_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/6k92bn3w
+    best_epoch: 5
+    val_map_50_95: 0.275592
+    val_map_50: 0.608125
+    val_loss: 0.210882
+  - fold: 3
+    experiment_id: faster_rcnn_confirm_trial_006_fold3_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/bz0sokw0
+    best_epoch: 8
+    val_map_50_95: 0.240109
+    val_map_50: 0.510901
+    val_loss: 0.197032
+  selection_rationale: 'Best trial #6 from Optuna TPE (val_map_50_95=0.3219 on Fold
+    1) confirmed across 3-fold group-aware Development CV: mAP@50:95 = 0.2820 ± 0.0454,
+    mAP@50 = 0.5831 ± 0.0635.'
+runtime:
+  experiment_id: faster_rcnn_final_fold3_seed42
+  fold: 3
+  seed: 42
+  epochs: 50
+  patience: 10
+  device: cuda

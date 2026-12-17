@@ -1,0 +1,62 @@
+{
+  "os":  "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python":  "CPython 3.13.16",
+  "startedAt":  "2026-11-29T03:35:10.648070Z",
+  "args":  [
+    "--max-epochs",
+    "40",
+    "--patience",
+    "8",
+    "--micro-batch-size",
+    "8",
+    "--num-workers",
+    "2",
+    "--data-dir",
+    "/kaggle/input/datasets/monika125/deep-learning-based-drowning-detection/data",
+    "--yolo-repo",
+    "/kaggle/input/datasets/phngphngggggg/yolov3-offline-v960/yolov3_offline/yolov3-9.6.0",
+    "--weights-path",
+    "/kaggle/input/datasets/phngphngggggg/yolov3-offline-v960/yolov3_offline/weights/yolov3.pt",
+    "--use-wandb",
+    "--wandb-entity",
+    "tiennguyen0712-saigon-univercity"
+  ],
+  "program":  "/kaggle/working/project/src/training/yolov3/run_p04.py",
+  "codePath":  "src/training/yolov3/run_p04.py",
+  "codePathLocal":  "src/training/yolov3/run_p04.py",
+  "email":  "myang7897@gmail.com",
+  "root":  "/kaggle/working/project",
+  "host":  "b15f1d84a389",
+  "executable":  "/usr/bin/python3",
+  "cpu_count":  2,
+  "cpu_count_logical":  4,
+  "gpu":  "Tesla T4",
+  "gpu_count":  2,
+  "disk":  {
+    "/":  {
+      "total":  "8758385086464",
+      "used":  "6060011573248"
+    }
+  },
+  "memory":  {
+    "total":  "33658159104"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "Tesla T4",
+      "memoryTotal":  "16106127360",
+      "cudaCores":  2560,
+      "architecture":  "Turing",
+      "uuid":  "GPU-99cbf09e-de22-f6c4-9e8b-4da98777f784"
+    },
+    {
+      "name":  "Tesla T4",
+      "memoryTotal":  "16106127360",
+      "cudaCores":  2560,
+      "architecture":  "Turing",
+      "uuid":  "GPU-b0da27b0-bcb2-b5d1-38f5-8349a61b14fb"
+    }
+  ],
+  "cudaVersion":  "13.0",
+  "writerId":  "3mb54p4cl0g6ahz7udb6qgat00l8fs0q"
+}

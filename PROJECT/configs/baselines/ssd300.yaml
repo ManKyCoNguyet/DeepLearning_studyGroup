@@ -1,0 +1,36 @@
+_base_: ../common/default.yaml
+model:
+  name: ssd300
+  # coco = SSD300_VGG16_Weights.COCO_V1 (torchvision), thay head cho 2 lớp
+  # imagenet = chỉ backbone VGG16 ImageNet; null = scratch (RQ2)
+  pretrained: coco
+  num_classes: 2          # Drowning, Swimming (không tính nền)
+  image_size: 300         # truyền cho build_transforms(image_size=...)
+  original_size: 640      # ảnh gốc 640x640, predict() đổi box về kích thước này
+  score_thresh: 0.001     # để thấp cho mAP
+  nms_thresh: 0.45
+  detections_per_img: 100
+training:
+  epochs: 3
+  batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.0001   # 0.01 với AdamW làm loss nổ (~1e17) khi thử ngày 18/11
+  weight_decay: 0.0001
+  max_train_batches: 30
+  early_stopping:
+    monitor: val_map50
+    mode: max
+    patience: 2
+baseline_run:
+  purpose: FAST_PIPELINE_SMOKE_TEST_NOT_FINAL_BASELINE
+  fold: 1
+  seed: 42
+  owner: Danh
+  experiment_id: TODO_UNIQUE_ID
+  use_pretrained_weights: true
+  evaluate_full_validation: true
+  compare_as_final_model: false
+  note: Chạy nhanh để kiểm tra pipeline và lấy mốc tham chiếu sơ bộ. Giới hạn 3 epochs
+    và 30 training batches; không dùng kết quả này để kết luận mô hình tốt/xấu hoặc
+    so sánh công bằng cuối cùng.
+status: FAST_SMOKE_BASELINE_NOT_FOR_FINAL_COMPARISON

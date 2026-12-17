@@ -1,0 +1,4 @@
+fold,num_images,num_gt,map_50_95,map_50,tp,fp,fn,tp_iou_mean,tp_iou_ge_075,tp_score_median,fp_score_median,fp_score_ge_07,fp_nham_lop,fp_trung_box,fp_dinh_vi_lech,fp_sai_lop_lech,fp_nen,fp_nham_lop_score_ge_07,fn_nham_lop,fn_dinh_vi_lech,fn_diem_thap,fn_bo_sot,fn_Drowning,gt_Drowning,fn_Swimming,gt_Swimming,gt_nho,recall_nho,gt_vua,recall_vua,gt_lon,recall_lon
+1,385,401,0.299,0.5877,241,198,160,0.773,0.618,0.834,0.586,79,145,0,22,20,11,58,60,17,67,16,47,196,113,205,0,,93,0.301,308,0.692
+2,381,411,0.3228,0.6474,293,254,118,0.773,0.621,0.798,0.481,50,164,1,55,26,8,31,24,38,45,11,48,199,70,212,0,,55,0.364,356,0.767
+3,382,401,0.2765,0.5314,266,293,135,0.77,0.598,0.752,0.515,87,179,4,52,39,19,57,63,23,26,23,45,197,90,204,0,,29,0.483,372,0.677

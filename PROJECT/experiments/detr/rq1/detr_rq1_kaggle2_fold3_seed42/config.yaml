@@ -1,0 +1,17 @@
+model: detr
+checkpoint: facebook/detr-resnet-50
+image_size: 640
+learning_rate: 6.358358856676247e-05
+weight_decay: 0.001
+batch_size: 4
+params_source: optuna (detr_best.yaml)
+backbone_lr_ratio: 0.1
+max_grad_norm: 0.1
+epochs: 50
+patience: 10
+select_metric: val_map_50_95
+seed: 42
+debug: false
+experiment_id: detr_rq1_kaggle2_fold3_seed42
+experiment_type: rq1
+fold: 3

@@ -1,0 +1,52 @@
+_base_: ../baselines/detr.yaml
+status: CONFIRMED_3FOLD
+selected_config:
+  learning_rate: 6.358358856676247e-05
+  weight_decay: 0.001
+  batch_size: 4
+  optimizer: AdamW
+  backbone_lr_ratio: 0.1
+  epochs: 50
+  patience: 10
+  select_metric: val_map_50_95
+evidence:
+  experiment_id: detr_optuna_kaggle2_fold1_seed42_trial002
+  wandb_run_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/j8ku4xtu
+  study_name: detr_optuna_kaggle2_fold1_seed42
+  best_trial: 2
+  screening_fold1_val_map_50_95: 0.11570349754664694
+  n_trials_complete: 5
+  budget_vs_protocol:
+    trials:
+    - 8
+    - 20
+    epochs_per_trial:
+    - 8
+    - 15
+    patience:
+    - 3
+    - 4
+    pruner_startup_warmup:
+    - - 3
+      - 2
+    - - 5
+      - 3
+    batch_size_choices:
+    - - 4
+    - - 1
+      - 2
+      - 4
+    rq1_epochs_patience:
+    - - 50
+      - 10
+    - - 50
+      - 10
+    reason: Chạy trọn Optuna + RQ1 trong 1 phiên Kaggle (giới hạn 12 giờ)
+  development_cv_mean: 0.2992156066775366
+  development_cv_std: 0.06469860526828845
+  selection_rationale: Trial có val mAP@0.5:0.95 cao nhất trên fold sàng lọc (fold 1);
+    đã xác nhận bằng 3-fold CV (mean 0.299 ± 0.065).
+  rq1_experiment_ids:
+  - detr_rq1_kaggle2_fold1_seed42
+  - detr_rq1_kaggle2_fold2_seed42
+  - detr_rq1_kaggle2_fold3_seed42

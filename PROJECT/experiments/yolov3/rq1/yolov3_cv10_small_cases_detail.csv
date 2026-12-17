@@ -1,0 +1,83 @@
+case_type,image_id,file_name,gt_cls,pred_cls,gt_area,gt_bbox,pred_bbox,score,iou
+FN_bo_sot,168,15_mp4-0000_jpg.rf.14e8c4726fb87c2f9b92c77b61862220.jpg,Swimming,None,8642.2,"[138.75, 267.75, 103.5, 83.5]","[132.0, 249.0, 329.0, 92.0]",0.504,0.242
+TP_dung,169,15_mp4-0001_jpg.rf.20d54e14445e0d021f9e58e1a86aabe7.jpg,Swimming,Swimming,5320.0,"[188.5, 295.0, 140.0, 38.0]","[180.0, 282.0, 149.0, 65.0]",0.6792,0.5493
+TP_dung,169,15_mp4-0001_jpg.rf.20d54e14445e0d021f9e58e1a86aabe7.jpg,Swimming,Swimming,13648.8,"[285.75, 242.75, 152.5, 89.5]","[281.0, 241.0, 251.0, 83.0]",0.7367,0.5609
+TP_dung,170,15_mp4-0002_jpg.rf.5976fd68e73312cc5ed1cfe72327f7a7.jpg,Swimming,Swimming,13782.5,"[279.0, 240.75, 149.0, 92.5]","[248.0, 246.0, 184.0, 89.0]",0.887,0.7577
+FN_bo_sot,170,15_mp4-0002_jpg.rf.5976fd68e73312cc5ed1cfe72327f7a7.jpg,Swimming,None,5904.0,"[249.5, 274.25, 96.0, 61.5]","[248.0, 246.0, 184.0, 89.0]",0.887,0.3546
+FN_bo_sot,171,15_mp4-0003_jpg.rf.c0f7ce5c8284f5c6ebb3d33e50ccd92f.jpg,Swimming,None,4488.0,"[286.75, 307.0, 93.5, 48.0]",,0.0,0.0
+FN_bo_sot,171,15_mp4-0003_jpg.rf.c0f7ce5c8284f5c6ebb3d33e50ccd92f.jpg,Swimming,None,5871.0,"[420.0, 301.5, 103.0, 57.0]","[480.0, 301.0, 64.0, 112.0]",0.5478,0.2315
+FN_bo_sot,172,15_mp4-0004_jpg.rf.d40f90a77aa62a00b4dce4284adfcb1f.jpg,Swimming,None,2866.5,"[89.0, 278.75, 91.0, 31.5]","[73.0, 269.0, 120.0, 51.0]",0.4113,0.4684
+FN_bo_sot,173,15_mp4-0005_jpg.rf.e6c4ca54522afc35d1d67a2fbf23877f.jpg,Swimming,None,3604.5,"[174.5, 284.25, 81.0, 44.5]","[70.0, 239.0, 166.0, 203.0]",0.7806,0.0792
+TP_dung,175,15_mp4-0008_jpg.rf.f3291abb5f5f47d930b5f241d59e5a67.jpg,Swimming,Swimming,12502.0,"[254.25, 402.0, 164.5, 76.0]","[256.0, 403.0, 172.0, 81.0]",0.8727,0.8579
+TP_dung,177,15_mp4-0010_jpg.rf.0f4d442dbfff07233d20a5b4c97feb8d.jpg,Swimming,Swimming,10918.0,"[506.25, 247.0, 51.5, 212.0]","[498.0, 264.0, 64.0, 195.0]",0.8506,0.7519
+TP_dung,180,15_mp4-0013_jpg.rf.5d4d6de9b13dd4fc5b8ef3c44e2eccfb.jpg,Swimming,Swimming,13905.0,"[185.0, 235.5, 135.0, 103.0]","[153.0, 237.0, 181.0, 105.0]",0.8631,0.7134
+TP_dung,180,15_mp4-0013_jpg.rf.5d4d6de9b13dd4fc5b8ef3c44e2eccfb.jpg,Swimming,Swimming,13017.5,"[295.5, 244.25, 127.0, 102.5]","[296.0, 238.0, 130.0, 123.0]",0.7615,0.8083
+TP_dung,181,15_mp4-0014_jpg.rf.475a4e983b70253e49a82e1ffa369c47.jpg,Swimming,Swimming,12581.2,"[272.75, 241.75, 91.5, 137.5]","[269.0, 233.0, 99.0, 160.0]",0.8025,0.7943
+TP_dung,186,15_mp4-0026_jpg.rf.6b9d10acd29a4c1986ba1d4545e270a6.jpg,Swimming,Swimming,12371.0,"[142.5, 244.25, 178.0, 69.5]","[152.0, 239.0, 172.0, 73.0]",0.8647,0.8449
+TP_dung,186,15_mp4-0026_jpg.rf.6b9d10acd29a4c1986ba1d4545e270a6.jpg,Swimming,Swimming,4741.5,"[22.0, 299.75, 109.0, 43.5]","[23.0, 296.0, 116.0, 48.0]",0.6945,0.8372
+TP_dung,187,15_mp4-0027_jpg.rf.642fe42123945f763f282593730bffb4.jpg,Swimming,Swimming,13077.8,"[219.25, 243.75, 164.5, 79.5]","[203.0, 243.0, 180.0, 99.0]",0.8055,0.7281
+TP_dung,188,15_mp4-0028_jpg.rf.a1d48c9ef632c5a288dd42115ac72ab4.jpg,Swimming,Swimming,10836.0,"[267.75, 241.5, 193.5, 56.0]","[259.0, 244.0, 232.0, 71.0]",0.8752,0.6105
+TP_dung,188,15_mp4-0028_jpg.rf.a1d48c9ef632c5a288dd42115ac72ab4.jpg,Swimming,Swimming,8729.2,"[0.25, 270.75, 154.5, 56.5]","[0.0, 273.0, 156.0, 52.0]",0.7432,0.9122
+FN_bo_sot,188,15_mp4-0028_jpg.rf.a1d48c9ef632c5a288dd42115ac72ab4.jpg,Swimming,None,10866.5,"[578.25, 250.5, 51.5, 211.0]",,0.0,0.0
+NHAM_LOP,343,20_mp4-0005_jpg.rf.d54fcb3f84cc5334ca40e1215e209073.jpg,Drowning,Swimming,6218.8,"[190.75, 313.25, 99.5, 62.5]","[180.0, 309.0, 103.0, 75.0]",0.8879,0.705
+FN_bo_sot,422,5996259067872_mp4-0005_jpg.rf.734c08f4d85cb7c6465ac6650916b6df.jpg,Swimming,None,2726.5,"[507.5, 161.75, 41.0, 66.5]","[501.0, 167.0, 58.0, 96.0]",0.3582,0.4342
+TP_dung,621,How-to-swim-freestyle-easy-and-smooth_mp4-16_jpg.rf.f1b80f77d20f783f7df3c13812b04692.jpg,Swimming,Swimming,11346.0,"[252.5, 288.0, 122.0, 93.0]","[270.0, 304.0, 90.0, 77.0]",0.6927,0.6108
+FN_bo_sot,623,How-to-swim-freestyle-easy-and-smooth_mp4-1_jpg.rf.e1616be43b7f2258df73c94f5877c3b8.jpg,Swimming,None,6412.0,"[282.75, 292.0, 114.5, 56.0]",,0.0,0.0
+NHAM_LOP,625,How-to-swim-freestyle-easy-and-smooth_mp4-3_jpg.rf.b8e152d7ebab24daf0f291c6998a7834.jpg,Swimming,Drowning,11136.2,"[260.75, 298.25, 147.5, 75.5]","[269.0, 294.0, 120.0, 83.0]",0.3077,0.7527
+FN_bo_sot,626,How-to-swim-freestyle-easy-and-smooth_mp4-5_jpg.rf.26179c9a902443de04fdc781afdeba39.jpg,Swimming,None,6531.2,"[261.75, 310.25, 104.5, 62.5]",,0.0,0.0
+FN_bo_sot,627,How-to-swim-freestyle-easy-and-smooth_mp4-5_jpg.rf.bc3c18a4e0448fa545a121770ea4ed97.jpg,Swimming,None,10318.2,"[248.25, 298.75, 138.5, 74.5]",,0.0,0.0
+TP_dung,628,How-to-swim-freestyle-easy-and-smooth_mp4-6_jpg.rf.9e54ac9ca80aa43c25107ebdc727039a.jpg,Swimming,Swimming,10281.2,"[261.75, 298.75, 117.5, 87.5]","[257.0, 298.0, 132.0, 91.0]",0.9049,0.8559
+TP_dung,1108,NPLQ-video-torpedo-buoy_mp4-8_jpg.rf.d45a5f156bbd62eca0e8dc92fca12c05.jpg,Drowning,Drowning,6854.0,"[417.0, 327.25, 92.0, 74.5]","[417.0, 316.0, 96.0, 94.0]",0.3327,0.7595
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,1470.0,"[208.0, 108.0, 30.0, 49.0]",,0.0,0.0
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,1720.5,"[141.0, 111.25, 37.0, 46.5]",,0.0,0.0
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,2247.2,"[122.25, 163.25, 44.5, 50.5]",,0.0,0.0
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,3595.5,"[351.0, 157.25, 47.0, 76.5]",,0.0,0.0
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,1912.5,"[356.25, 110.5, 42.5, 45.0]",,0.0,0.0
+FN_bo_sot,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,None,1568.0,"[313.0, 39.0, 32.0, 49.0]",,0.0,0.0
+TP_dung,1161,Untitled-video-Made-with-Clipchamp-1-_mp4-15_jpg.rf.47c9c486754af964dd92bec6d681868c.jpg,Swimming,Swimming,8842.8,"[94.25, 316.25, 108.5, 81.5]","[90.0, 324.0, 104.0, 74.0]",0.5896,0.8012
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,3373.2,"[351.25, 188.25, 51.5, 65.5]",,0.0,0.0
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,7014.8,"[150.25, 321.25, 70.5, 99.5]","[136.0, 313.0, 81.0, 192.0]",0.2787,0.4171
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,13717.5,"[106.25, 432.0, 88.5, 155.0]","[136.0, 313.0, 81.0, 192.0]",0.2787,0.1717
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,4862.0,"[297.25, 572.0, 71.5, 68.0]",,0.0,0.0
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,2788.8,"[399.25, 212.25, 57.5, 48.5]",,0.0,0.0
+FN_bo_sot,1162,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,Swimming,None,3301.5,"[460.75, 260.0, 46.5, 71.0]",,0.0,0.0
+TP_dung,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,Swimming,6351.0,"[405.0, 553.0, 73.0, 87.0]","[375.0, 558.0, 93.0, 77.0]",0.7067,0.5601
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,3192.8,"[230.25, 218.25, 49.5, 64.5]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,3118.5,"[334.25, 205.0, 49.5, 63.0]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,2891.0,"[245.0, 145.0, 49.0, 59.0]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,1657.5,"[362.25, 128.5, 42.5, 39.0]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,2113.8,"[196.25, 109.25, 47.5, 44.5]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,2093.8,"[91.75, 232.75, 33.5, 62.5]",,0.0,0.0
+FN_bo_sot,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Swimming,None,1348.5,"[227.25, 68.5, 43.5, 31.0]",,0.0,0.0
+FN_bo_sot,1277,WhatsApp-Video-2024-06-10-at-7_12_31-PM_mp4-0026_jpg.rf.ae3f36800e4d07d1a0eb426c3cb003c9.jpg,Swimming,None,13545.0,"[88.25, 209.5, 193.5, 70.0]","[137.0, 210.0, 94.0, 66.0]",0.6633,0.458
+TP_dung,1315,WhatsApp-Video-2024-12-25-at-22_55_07-3-_mp4-0001_jpg.rf.cb55b95ec9674845fd48dd86141b71b7.jpg,Drowning,Drowning,13702.5,"[239.0, 402.75, 87.0, 157.5]","[248.0, 396.0, 75.0, 136.0]",0.6045,0.6822
+FN_bo_sot,1322,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0001_jpg.rf.832ff47585a1531b8160c5fa5740ca4c.jpg,Swimming,None,3905.5,"[251.25, 309.5, 53.5, 73.0]","[244.0, 291.0, 71.0, 132.0]",0.7864,0.4167
+FN_bo_sot,1323,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0015_jpg.rf.c89283a9c44c2a08dac8bf6bd504ffeb.jpg,Drowning,None,6160.0,"[240.0, 345.0, 77.0, 80.0]",,0.0,0.0
+TP_dung,1324,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0017_jpg.rf.67e5861188bc255c7ce8f72c36321aa3.jpg,Drowning,Drowning,5530.0,"[256.0, 360.0, 70.0, 79.0]","[253.0, 354.0, 68.0, 96.0]",0.7856,0.7417
+FN_bo_sot,1325,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0018_jpg.rf.dee4184d1cdcb6acd8193fad32e9ec11.jpg,Drowning,None,3321.0,"[259.25, 363.0, 61.5, 54.0]","[248.0, 333.0, 76.0, 119.0]",0.7985,0.3672
+FN_bo_sot,1326,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0020_jpg.rf.b7ac199c80e2299ac1708561bcbf6ff6.jpg,Drowning,None,4526.0,"[261.0, 358.0, 62.0, 73.0]",,0.0,0.0
+FN_bo_sot,1327,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0028_jpg.rf.3357c88d0db716b41eda8136faad70b4.jpg,Drowning,None,2223.0,"[262.0, 356.5, 39.0, 57.0]","[252.0, 343.0, 64.0, 87.0]",0.6605,0.3992
+FP_bao_nham,182,15_mp4-0016_jpg.rf.ca7b4d6c688532c8fa6610d46fd11d2e.jpg,Background,Swimming,6664.0,,"[133.0, 202.0, 98.0, 68.0]",0.2624,0.3892
+FP_bao_nham,622,How-to-swim-freestyle-easy-and-smooth_mp4-17_jpg.rf.04cb649030bd83c4ec28e613e9aeda40.jpg,Background,Swimming,9108.0,,"[293.0, 286.0, 99.0, 92.0]",0.3224,0.3411
+FP_bao_nham,181,15_mp4-0014_jpg.rf.475a4e983b70253e49a82e1ffa369c47.jpg,Background,Swimming,8316.0,,"[483.0, 278.0, 66.0, 126.0]",0.7974,0.0
+FP_bao_nham,181,15_mp4-0014_jpg.rf.475a4e983b70253e49a82e1ffa369c47.jpg,Background,Swimming,10395.0,,"[138.0, 253.0, 99.0, 105.0]",0.2537,0.4994
+FP_bao_nham,176,15_mp4-0009_jpg.rf.276b69891e6a51023a3575125c8a6b0c.jpg,Background,Swimming,8613.0,,"[356.0, 363.0, 99.0, 87.0]",0.3188,0.4797
+FP_bao_nham,170,15_mp4-0002_jpg.rf.5976fd68e73312cc5ed1cfe72327f7a7.jpg,Background,Swimming,10944.0,,"[482.0, 271.0, 76.0, 144.0]",0.7075,0.0
+FP_bao_nham,170,15_mp4-0002_jpg.rf.5976fd68e73312cc5ed1cfe72327f7a7.jpg,Background,Swimming,6460.0,,"[291.0, 258.0, 95.0, 68.0]",0.2974,0.4687
+FP_bao_nham,175,15_mp4-0008_jpg.rf.f3291abb5f5f47d930b5f241d59e5a67.jpg,Background,Swimming,5900.0,,"[291.0, 416.0, 100.0, 59.0]",0.3115,0.4719
+FP_bao_nham,174,15_mp4-0007_jpg.rf.0b8022c4b505fbea25730beca0358026.jpg,Background,Swimming,6762.0,,"[214.0, 421.0, 98.0, 69.0]",0.2797,0.4522
+FP_bao_nham,180,15_mp4-0013_jpg.rf.5d4d6de9b13dd4fc5b8ef3c44e2eccfb.jpg,Background,Swimming,8437.0,,"[485.0, 261.0, 59.0, 143.0]",0.7404,0.0
+FP_bao_nham,187,15_mp4-0027_jpg.rf.642fe42123945f763f282593730bffb4.jpg,Background,Swimming,4692.0,,"[0.0, 282.0, 92.0, 51.0]",0.5399,0.0
+FP_bao_nham,187,15_mp4-0027_jpg.rf.642fe42123945f763f282593730bffb4.jpg,Background,Swimming,7326.0,,"[243.0, 259.0, 99.0, 74.0]",0.2566,0.4529
+FP_bao_nham,1325,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0018_jpg.rf.dee4184d1cdcb6acd8193fad32e9ec11.jpg,Background,Drowning,9044.0,,"[248.0, 333.0, 76.0, 119.0]",0.7985,0.3672
+FP_bao_nham,1322,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0001_jpg.rf.832ff47585a1531b8160c5fa5740ca4c.jpg,Background,Swimming,9372.0,,"[244.0, 291.0, 71.0, 132.0]",0.7864,0.4167
+FP_bao_nham,173,15_mp4-0005_jpg.rf.e6c4ca54522afc35d1d67a2fbf23877f.jpg,Background,Swimming,9387.0,,"[464.0, 266.0, 63.0, 149.0]",0.3178,0.0
+FP_bao_nham,169,15_mp4-0001_jpg.rf.20d54e14445e0d021f9e58e1a86aabe7.jpg,Background,Swimming,10725.0,,"[485.0, 261.0, 65.0, 165.0]",0.7371,0.0
+FP_bao_nham,169,15_mp4-0001_jpg.rf.20d54e14445e0d021f9e58e1a86aabe7.jpg,Background,Swimming,6440.0,,"[600.0, 275.0, 40.0, 161.0]",0.3533,0.0
+FP_bao_nham,168,15_mp4-0000_jpg.rf.14e8c4726fb87c2f9b92c77b61862220.jpg,Background,Swimming,11993.0,,"[485.0, 253.0, 67.0, 179.0]",0.7065,0.0
+FP_bao_nham,1277,WhatsApp-Video-2024-06-10-at-7_12_31-PM_mp4-0026_jpg.rf.ae3f36800e4d07d1a0eb426c3cb003c9.jpg,Background,Swimming,6204.0,,"[137.0, 210.0, 94.0, 66.0]",0.6633,0.458
+FP_bao_nham,1327,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0028_jpg.rf.3357c88d0db716b41eda8136faad70b4.jpg,Background,Drowning,5568.0,,"[252.0, 343.0, 64.0, 87.0]",0.6605,0.3992
+FP_bao_nham,172,15_mp4-0004_jpg.rf.d40f90a77aa62a00b4dce4284adfcb1f.jpg,Background,Swimming,6120.0,,"[73.0, 269.0, 120.0, 51.0]",0.4113,0.4684
+FP_bao_nham,185,15_mp4-0025_jpg.rf.4cc41d40dd7ecaac82928101bb10833d.jpg,Background,Swimming,5782.0,,"[63.0, 277.0, 118.0, 49.0]",0.6174,0.0309
+FP_bao_nham,171,15_mp4-0003_jpg.rf.c0f7ce5c8284f5c6ebb3d33e50ccd92f.jpg,Background,Swimming,7168.0,,"[480.0, 301.0, 64.0, 112.0]",0.5478,0.2315
+FP_bao_nham,422,5996259067872_mp4-0005_jpg.rf.734c08f4d85cb7c6465ac6650916b6df.jpg,Background,Drowning,5568.0,,"[501.0, 167.0, 58.0, 96.0]",0.3582,0.4342

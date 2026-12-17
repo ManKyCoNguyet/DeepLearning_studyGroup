@@ -1,0 +1,17 @@
+model: detr
+experiment_id: detr_optuna_kaggle2_fold1_seed42_trial005
+experiment_type: optuna
+study: detr_optuna_kaggle2_fold1_seed42
+trial: 5
+fold: 1
+learning_rate: 6.847920095574779e-05
+weight_decay: 0.001
+batch_size: 4
+optimizer: AdamW
+backbone_lr_ratio: 0.1
+epochs: 8
+patience: 3
+select_metric: val_map_50_95
+image_size: 640
+max_grad_norm: 0.1
+seed: 42

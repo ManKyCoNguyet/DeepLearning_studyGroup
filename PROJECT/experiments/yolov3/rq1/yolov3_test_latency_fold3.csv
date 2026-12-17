@@ -1,0 +1,2 @@
+model,fold,split,num_images,gpu,input_size,bs1_test_latency_mean_ms,bs1_test_latency_p95_ms,bs1_test_fps
+yolov3,3,test,203,Tesla T4,640x640,67.88,69.41,14.73

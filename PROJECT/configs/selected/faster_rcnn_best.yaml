@@ -1,0 +1,44 @@
+_base_: ../baselines/faster_rcnn.yaml
+status: SELECTED_AFTER_N08
+selected_config:
+  learning_rate: 1.1952270129143866e-05
+  weight_decay: 0.0001
+  batch_size: 2
+  optimizer: AdamW
+evidence:
+  experiment_id: faster_rcnn_optuna_trial_006_fold1_seed42
+  best_trial_number: 6
+  wandb_run_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/z08qhfri
+  confirmation_wandb_urls:
+    fold_1: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/2yi6722q
+    fold_2: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/6k92bn3w
+    fold_3: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/bz0sokw0
+  development_cv_mean: 0.2820
+  development_cv_std: 0.0454
+  development_map50_mean: 0.5831
+  development_map50_std: 0.0635
+  fold_results:
+  - fold: 1
+    experiment_id: faster_rcnn_confirm_trial_006_fold1_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/2yi6722q
+    best_epoch: 10
+    val_map_50_95: 0.330186
+    val_map_50: 0.6304
+    val_loss: 0.18485
+  - fold: 2
+    experiment_id: faster_rcnn_confirm_trial_006_fold2_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/6k92bn3w
+    best_epoch: 5
+    val_map_50_95: 0.275592
+    val_map_50: 0.608125
+    val_loss: 0.210882
+  - fold: 3
+    experiment_id: faster_rcnn_confirm_trial_006_fold3_seed42
+    wandb_url: https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/bz0sokw0
+    best_epoch: 8
+    val_map_50_95: 0.240109
+    val_map_50: 0.510901
+    val_loss: 0.197032
+  selection_rationale: 'Best trial #6 from Optuna TPE (val_map_50_95=0.3219 on Fold
+    1) confirmed across 3-fold group-aware Development CV: mAP@50:95 = 0.2820 ± 0.0454,
+    mAP@50 = 0.5831 ± 0.0635.'

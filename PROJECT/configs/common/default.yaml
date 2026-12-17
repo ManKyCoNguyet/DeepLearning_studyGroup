@@ -1,0 +1,33 @@
+project_name: pool-drowning-detection
+seed: 42
+data:
+  annotation_file: data/processed/annotations_coco.json
+  manifest_file: data/splits/video_group_manifest.csv
+  image_root: data/raw/images
+  num_classes: 2
+  class_names:
+  - Drowning
+  - Swimming
+evaluation:
+  iou_thresholds:
+  - 0.5
+  - 0.55
+  - 0.6
+  - 0.65
+  - 0.7
+  - 0.75
+  - 0.8
+  - 0.85
+  - 0.9
+  - 0.95
+  latency_batch_size: 1
+  warmup_iterations: 20
+  timed_iterations: 100
+wandb:
+  project: pool-drowning-detection
+notes:
+- Các trường data/evaluation là quy ước chung, không phải không gian tối ưu siêu tham
+  số.
+- seed là seed tái lập; có thể dùng thêm seed xác nhận độ ổn định nhưng không chọn
+  seed theo kết quả cao nhất.
+- Không dùng Test để tuning, chọn checkpoint, threshold hoặc cấu hình.

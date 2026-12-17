@@ -1,0 +1,2 @@
+model,hardware,input_size,total_params,params_millions,trainable_params,weights_only_mb,full_checkpoint_mb,bs1_latency_mean_ms,bs1_latency_p95_ms,bs1_fps,bs1_peak_vram_mb,bs8_batch_latency_mean_ms,bs8_throughput_fps,bs8_peak_vram_mb
+yolov3,Tesla T4,640x640,61529119,61.53,61529119,235.07,469.82,73.72,75.07,13.56,339.8,365.83,21.87,2122.9

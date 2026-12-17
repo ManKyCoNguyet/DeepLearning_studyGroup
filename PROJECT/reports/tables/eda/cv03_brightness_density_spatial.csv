@@ -1,0 +1,6 @@
+﻿Nhóm phân tích,Chỉ tiêu,Giá trị
+Độ sáng ảnh (HSV-V),Độ sáng trung bình (Mean ± Std),188.17 ± 36.69
+Chói lóa mặt nước,Tỷ lệ pixel chói lóa trung bình / ảnh,7.98% (Median: 0.58%)
+Chói lóa mặt nước,Phân nhóm mức chói lóa (<2% / 2–10% / >10%),850 (62.9%) / 90 (6.7%) / 411 (30.4%)
+Mật độ người / ảnh,1 người / 2 người / ≥3 người,1275 (94.4%) / 61 (4.5%) / 15 (1.1%)
+Mật độ người / ảnh,Trung bình ± Độ lệch chuẩn (Max),1.08 ± 0.42 (Max: 9)

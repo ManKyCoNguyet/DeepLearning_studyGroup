@@ -1,0 +1,20 @@
+{
+  "experiment_id": "ssd300_rq1_f1_s42_20261125-084120",
+  "model": "SSD300",
+  "experiment_type": "rq1",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 12,
+  "best_val_map_50": 0.587679234392863,
+  "best_val_map_50_95": 0.29898097952063063,
+  "precision": 0.5489749430523918,
+  "recall": 0.600997506234414,
+  "latency_ms_per_image": 20.2404727000021,
+  "fps": 49.405960760980456,
+  "num_parameters": 23879570,
+  "train_time_sec": 778.048932203,
+  "checkpoint_path": "experiments/ssd300/rq1/ssd300_rq1_f1_s42_20261125-084120/best.pt",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ge9oujta",
+  "status": "completed",
+  "notes": "RQ1 3-fold Development."
+}

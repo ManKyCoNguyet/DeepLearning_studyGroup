@@ -1,0 +1,53 @@
+# N07 - Faster R-CNN (owner: Nghi) - configs/baselines/faster_rcnn.yaml
+# Cac khoa trong muc `model` duoc build_faster_rcnn() doc truc tiep.
+# Cac muc `train`, `optuna`, `inference`, `dataset` la THAM SO DE XUAT cho training engine/Optuna:
+# can doi chieu ten khoa voi engine chung (P01) va default.yaml truoc khi dung.
+
+model:
+  name: faster_rcnn
+  architecture: fasterrcnn_resnet50_fpn   # torchvision
+  num_classes: 2                          # contract chung: 0=Drowning, 1=Swimming (adapter tu them background)
+  pretrained: coco                        # coco | imagenet | none  (RQ2 "Bo Pretrained" -> none)
+  trainable_backbone_layers: 3            # 0..5, chi co tac dung khi pretrained != none
+  min_size: 640                           # anh goc 640x640 -> khong upscale len 800 nhu mac dinh torchvision
+  max_size: 640
+  internal_normalize: true                # true: dataset tra anh [0,1], model tu normalize ImageNet
+                                          # false: neu transforms chung da Normalize
+  box_score_thresh: 0.001                 # nguong noi bo torchvision; PHAI <= inference.eval_score_threshold
+  box_nms_thresh: 0.5
+  box_detections_per_img: 100             # = maxDets cua COCOeval (metrics.py)
+
+dataset:
+  label_offset: 0                         # BAT BUOC 0: adapter tu cong 1 noi bo
+
+train:
+  batch_size: 4
+  max_epochs: 50
+  early_stopping:
+    metric: val_map50
+    patience: 10
+  optimizer: sgd                          # sgd | adamw (Optuna tim)
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+
+optuna:
+  n_trials: 5
+  epochs: 10
+  pruner: median
+  search_space:
+    lr: {type: loguniform, low: 1.0e-4, high: 1.0e-2}
+    optimizer: {type: categorical, choices: [sgd, adamw]}
+
+inference:
+  demo_score_threshold: 0.25              # Gradio / hien thi
+  eval_score_threshold: 0.001             # khi tinh mAP: dung nguong thap, tranh cat duong PR
+                                          # (build_faster_rcnn bao loi neu model.box_score_thresh > gia tri nay)
+
+reference:
+  torchvision_weights: FasterRCNN_ResNet50_FPN_Weights.COCO_V1   # nguon pretrained khi pretrained=coco
+  imagenet_backbone_weights: ResNet50_Weights.IMAGENET1K_V1      # khi pretrained=imagenet
+  # Phien ban torch/torchvision thuc te duoc ghi tu dong vao adapter.meta khi build.
+  notes:
+    - "Weights COCO_V1 da hoc lop 'person' tren COCO -> loi the chuyen giao, can nho khi dien giai RQ2."
+    - "Khi pretrained=none, torchvision dung BatchNorm thuong (khong dong bang) -> batch nho co the bat on."

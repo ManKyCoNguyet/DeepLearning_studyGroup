@@ -1,0 +1,154 @@
+_wandb:
+    value:
+        cli_version: 0.28.1
+        e:
+            3mb54p4cl0g6ahz7udb6qgat00l8fs0q:
+                args:
+                    - --max-epochs
+                    - "40"
+                    - --patience
+                    - "8"
+                    - --micro-batch-size
+                    - "8"
+                    - --num-workers
+                    - "2"
+                    - --data-dir
+                    - /kaggle/input/datasets/monika125/deep-learning-based-drowning-detection/data
+                    - --yolo-repo
+                    - /kaggle/input/datasets/phngphngggggg/yolov3-offline-v960/yolov3_offline/yolov3-9.6.0
+                    - --weights-path
+                    - /kaggle/input/datasets/phngphngggggg/yolov3-offline-v960/yolov3_offline/weights/yolov3.pt
+                    - --use-wandb
+                    - --wandb-entity
+                    - tiennguyen0712-saigon-univercity
+                codePath: src/training/yolov3/run_p04.py
+                codePathLocal: src/training/yolov3/run_p04.py
+                cpu_count: 2
+                cpu_count_logical: 4
+                cudaVersion: "13.0"
+                disk:
+                    /:
+                        total: "8758385086464"
+                        used: "6060011573248"
+                email: myang7897@gmail.com
+                executable: /usr/bin/python3
+                gpu: Tesla T4
+                gpu_count: 2
+                gpu_nvidia:
+                    - architecture: Turing
+                      cudaCores: 2560
+                      memoryTotal: "16106127360"
+                      name: Tesla T4
+                      uuid: GPU-99cbf09e-de22-f6c4-9e8b-4da98777f784
+                    - architecture: Turing
+                      cudaCores: 2560
+                      memoryTotal: "16106127360"
+                      name: Tesla T4
+                      uuid: GPU-b0da27b0-bcb2-b5d1-38f5-8349a61b14fb
+                host: b15f1d84a389
+                memory:
+                    total: "33658159104"
+                os: Linux-6.18.55+-x86_64-with-glibc2.39
+                program: /kaggle/working/project/src/training/yolov3/run_p04.py
+                python: CPython 3.13.16
+                root: /kaggle/working/project
+                startedAt: "2026-11-29T03:35:10.648070Z"
+                writerId: 3mb54p4cl0g6ahz7udb6qgat00l8fs0q
+        m: []
+        python_version: 3.13.16
+        t:
+            "1":
+                - 1
+                - 41
+            "2":
+                - 1
+                - 41
+            "3":
+                - 2
+                - 13
+                - 15
+                - 16
+                - 61
+            "4": 3.13.16
+            "5": 0.28.1
+            "8":
+                - 2
+            "12": 0.28.1
+            "13": linux-x86_64
+baseline_run:
+    value:
+        compare_as_final_model: false
+        evaluate_full_validation: true
+        experiment_id: TODO_UNIQUE_ID
+        fold: 1
+        note: |
+            Baseline ban đầu sử dụng YOLOv3 pretrained trên COCO. Mục đích là thiết lập mốc thực nghiệm ban đầu và kiểm tra khả năng tích hợp với pipeline chung. Không sử dụng kết quả này để kết luận chất lượng cuối cùng hoặc so sánh công bằng giữa các mô hình.
+        owner: Phương
+        purpose: FAST_PIPELINE_BASELINE_NOT_FINAL_COMPARISON
+        seed: 42
+        use_pretrained_weights: true
+dataset:
+    value:
+        label_offset: 0
+inference:
+    value:
+        demo_score_threshold: 0.25
+        eval_score_threshold: 0.001
+        max_detections: 100
+        nms_iou_threshold: 0.45
+model:
+    value:
+        architecture: yolov3
+        hyp_path: data/hyps/hyp.scratch-low.yaml
+        image_size: 640
+        internal_normalize: false
+        model_config: models/yolov3.yaml
+        name: yolov3
+        num_classes: 2
+        pretrained: coco
+        weights_path: yolov3.pt
+optuna:
+    value:
+        epochs: 10
+        n_trials: 5
+        pruner: median
+        search_space:
+            lr:
+                high: 0.01
+                low: 0.0001
+                type: loguniform
+            optimizer:
+                choices:
+                    - sgd
+                    - adamw
+                type: categorical
+            weight_decay:
+                high: 0.001
+                low: 1e-05
+                type: loguniform
+reference:
+    value:
+        architecture: YOLOv3
+        backend: ultralytics/yolov3
+        license: AGPL-3.0
+        notes:
+            - Sử dụng YOLOv3 classic, không sử dụng YOLOv3u.
+            - Checkpoint COCO có 80 lớp, Detection Head được điều chỉnh về 2 lớp.
+            - Các weights không tương thích về kích thước sẽ không được nạp.
+            - Class ID giữ nguyên 0=Drowning và 1=Swimming.
+            - YOLOv3 sử dụng ComputeLoss và NMS từ repository upstream.
+            - Không sử dụng Test set để tuning hoặc chọn checkpoint.
+        pretrained_checkpoint: yolov3.pt
+status:
+    value: BASELINE_CONFIGURATION_READY_NOT_FINAL_MODEL
+train:
+    value:
+        batch_size: 8
+        early_stopping:
+            metric: val_loss
+            patience: 8
+        lr: 0.0006647135865318024
+        max_epochs: 40
+        momentum: 0.937
+        optimizer: SGD
+        weight_decay: 0.001
