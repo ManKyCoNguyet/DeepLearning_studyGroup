@@ -6,8 +6,8 @@
 [![Experiment Tracking](https://img.shields.io/badge/Tracking-W%26B-FFBE00)](https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection)
 [![Demo](https://img.shields.io/badge/Demo-Gradio-FF7C00)](demo/app.py)
 
-> **Hệ thống thị giác máy tính phát hiện hai trạng thái — `Swimming` và `Drowning` — trong ảnh và video hồ bơi.**  
-> Đồ án kết hợp dữ liệu theo nguồn video, đánh giá chéo chống rò rỉ, tối ưu siêu tham số và phân tích ablation để lựa chọn mô hình không chỉ chính xác mà còn phù hợp cho ứng dụng gần thời gian thực.
+> **Đồ án thị giác máy tính phát hiện người bơi và người có dấu hiệu đuối nước trong ảnh hồ bơi.**  
+> Dự án so sánh bốn kiến trúc phát hiện đối tượng, kiểm soát rò rỉ giữa các frame cùng video, tối ưu siêu tham số và phân tích ablation. Tốc độ suy luận được đo trên GPU; hệ thống hiện chưa phải giải pháp cứu hộ hay cảnh báo an toàn thực tế.
 
 ---
 
@@ -49,7 +49,7 @@ Hệ thống hiện là một công cụ phân tích/demo học thuật; nó **k
 |---|---|---|
 | **SSD300** | One-stage, VGG-16 | Ứng viên cân bằng tốc độ–độ chính xác |
 | **YOLOv3** | One-stage | Baseline one-stage phục vụ so sánh tốc độ |
-| **Faster R-CNN** | Two-stage | Baseline độ chính xác cao, chi phí suy luận lớn |
+| **Faster R-CNN** | Two-stage | Mốc đối chiếu có recall cao nhưng tốc độ suy luận thấp |
 | **DETR** | Transformer | Tiếp cận dựa trên attention/end-to-end detection |
 
 ### Quy trình thí nghiệm
@@ -73,18 +73,18 @@ Mọi hoạt động tuning, lựa chọn checkpoint và đánh giá ứng viên
 
 ## Kết quả nổi bật
 
-> Các số liệu dưới đây là kết quả 3-fold Group-aware Cross Validation trên Development; không phải kết quả đánh giá Test.
+> Bảng RQ1 dưới đây chỉ tổng hợp 3-fold Group-aware Cross Validation trên Development. Một số báo cáo mô hình có kết quả Test riêng; do chưa có bảng Test đồng nhất cho cả bốn kiến trúc, các kết quả đó không được trộn vào bảng so sánh này.
 
 ### RQ1 — So sánh mô hình
 
-| Mô hình | mAP@50:95 | mAP@50 | Precision | Recall | F1 | FPS |
-|---|---:|---:|---:|---:|---:|---:|
-| **SSD300** | **0.2994 ± 0.0232** | **0.5888 ± 0.0580** | 0.5202 ± 0.0389 | 0.6591 ± 0.0561 | 0.5799 ± 0.0292 | **49.38** |
-| Faster R-CNN | 0.2821 ± 0.0374 | 0.5794 ± 0.0801 | 0.4367 ± 0.0520 | **0.7228 ± 0.0430** | 0.5438 ± 0.0497 | 11.32 |
-| DETR | 0.2992 ± 0.0647 | 0.5278 ± 0.0874 | 0.4432 ± 0.1248 | 0.6618 ± 0.0356 | 0.5260 ± 0.1051 | 21.03 |
-| YOLOv3 | 0.1966 ± 0.0265 | 0.4141 ± 0.0465 | 0.5726 ± 0.0913 | 0.4467 ± 0.0371 | 0.4999 ± 0.0470 | 13.56 |
+| Mô hình | mAP@50:95 | mAP@50 | Precision | Recall | F1 | Latency (ms/ảnh) | FPS | Tham số |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **SSD300** | **0.2994 ± 0.0232** | **0.5888 ± 0.0580** | 0.5202 ± 0.0389 | 0.6591 ± 0.0561 | **0.5799 ± 0.0292** | **20.25 ± 0.13** | **49.38 ± 0.32** | **23.88M** |
+| Faster R-CNN | 0.2821 ± 0.0374 | **0.5794 ± 0.0801** | 0.4367 ± 0.0520 | **0.7228 ± 0.0430** | 0.5438 ± 0.0497 | 88.31 ± 0.19 | 11.32 ± 0.03 | 41.30M |
+| DETR | 0.2992 ± 0.0647 | 0.5278 ± 0.0874 | 0.4432 ± 0.1248 | 0.6618 ± 0.0356 | 0.5260 ± 0.1051 | 47.55 ± 0.29 | 21.03 ± 0.13 | 41.50M |
+| YOLOv3 | 0.1966 ± 0.0265 | 0.4141 ± 0.0465 | **0.5726 ± 0.0913** | 0.4467 ± 0.0371 | 0.4999 ± 0.0470 | 73.72 | 13.56 | 61.53M |
 
-**Nhận định:** SSD300 đạt mAP@50:95 cao nhất trong bốn mô hình, đồng thời là mô hình nhẹ hơn và nhanh nhất (~49 FPS trên Tesla T4). Vì vậy SSD300 được chọn làm mô hình gốc cho RQ2.
+Tốc độ được đo ở batch 1 trên Tesla T4; kích thước đầu vào theo cấu hình từng mô hình nên FPS là số liệu tham khảo trong thiết lập thí nghiệm này. SSD300 có mAP@50:95 trung bình cao nhất, nhưng rất sát DETR (0.2994 so với 0.2992); lựa chọn SSD300 còn dựa trên độ ổn định qua folds, số tham số thấp nhất và tốc độ suy luận cao nhất, không hàm ý chênh lệch mAP giữa SSD300 và DETR có ý nghĩa thống kê.
 
 ### RQ2 — Ablation trên SSD300
 
@@ -94,7 +94,7 @@ Mọi hoạt động tuning, lựa chọn checkpoint và đánh giá ứng viên
 | No Augmentation | 0.2756 ± 0.0297 | 0.5542 ± 0.0552 | 0.5325 ± 0.0700 | 0.6429 ± 0.0234 | 0.5800 ± 0.0366 | **-0.0250** |
 | Scratch | 0.0235 ± 0.0060 | 0.0959 ± 0.0234 | 0.1236 ± 0.0489 | 0.1866 ± 0.0608 | 0.1382 ± 0.0216 | **-0.2771** |
 
-Kết quả cho thấy pretrained COCO weights đóng góp quyết định, trong khi data augmentation cũng giúp cải thiện mAP và khả năng tổng quát hóa.
+Trong ba fold, `Full` cao hơn `No Augmentation` 0.0250 mAP@50:95 và 0.0318 recall; `Scratch` thấp hơn `Full` 0.2771 mAP@50:95. Đây là kết quả mô tả theo giao thức ablation, ủng hộ vai trò của pretrained weights và augmentation trong các cấu hình đã thử; chưa phải kiểm định ý nghĩa thống kê.
 
 ---
 
@@ -117,7 +117,7 @@ Dataset được lưu trữ trên Kaggle:
 
 **https://www.kaggle.com/datasets/monika125/deep-learning-based-drowning-detection**
 
-Sau khi kiểm tra chất lượng:
+Nguồn nghiên cứu gốc: [bài báo](https://www.mdpi.com/1424-8220/25/17/5552) và [kho dữ liệu của tác giả](https://github.com/Mibugi/Drowning-detection). Bản dữ liệu ban đầu có 2.000 ảnh và 2.650 bbox theo nhãn YOLO. Sau audit mapping, chỉ ảnh có nguồn video được xác minh mới được đưa vào bộ COCO dùng trong thực nghiệm:
 
 | Chỉ tiêu | Giá trị |
 |---|---:|
@@ -126,8 +126,10 @@ Sau khi kiểm tra chất lượng:
 | Tổng annotation | 1.461 |
 | Drowning bbox | 715 |
 | Swimming bbox | 746 |
-| Số video candidate | ~90 |
+| Video ID được xác minh | 90 |
 | Kích thước ảnh phổ biến | 640 × 640 |
+
+Trong COCO, 1.355 ảnh có 1.461 bbox; 645 ảnh chưa xác minh nguồn video bị loại khỏi split. Phân bố bbox theo lớp gần cân bằng (Drowning 715, Swimming 746), nhưng 94,4% ảnh chỉ có một bbox và chỉ 29 ảnh có cả hai lớp.
 
 ### Quy tắc chống data leakage
 
@@ -237,12 +239,12 @@ Tài liệu tham khảo:
 
 ## Kết quả và giới hạn
 
-- Dataset nhỏ và không cân bằng đơn giản; phần lớn ảnh chỉ chứa một đối tượng.
-- Trên 1.355 ảnh verified, bbox Drowning/Swimming gần cân bằng và 94,4% ảnh chỉ có một bbox.
+- Bộ COCO thực nghiệm gồm 1.355/2.000 ảnh; 645 ảnh unresolved chưa được dùng do thiếu bằng chứng mapping video.
+- Số bbox giữa hai lớp gần cân bằng, nhưng 94,4% ảnh chỉ chứa một bbox và chỉ 29 ảnh có đồng thời cả hai lớp; kết quả cảnh đông người vì vậy cần được diễn giải thận trọng.
 - Bounding box trung vị chiếm khoảng 7,2% diện tích ảnh, nhưng vẫn có bounding box rất nhỏ.
-- Demo hiện dự đoán từng khung hình độc lập, chưa theo dõi người qua thời gian.
+- Demo xử lý từng khung hình độc lập, chưa theo dõi người qua thời gian hay đánh giá chuỗi hành động.
 - Nhãn có thể đảo qua lại giữa `Swimming` và `Drowning` giữa các frame của cùng một video.
-- Kết quả được đo trên GPU Tesla T4; latency và FPS có thể khác trên thiết bị khác.
+- Kết quả tốc độ được đo trên GPU Tesla T4; latency và FPS có thể khác đáng kể trên thiết bị và kích thước đầu vào khác.
 - Dự án phục vụ mục đích học thuật và nghiên cứu; chưa được chứng nhận cho ứng dụng cứu hộ thực tế.
 
 ---
@@ -253,6 +255,7 @@ Tài liệu tham khảo:
 - SSD300 experiment log: [experiments/ssd300/ssd300_experiment_log.csv](experiments/ssd300/ssd300_experiment_log.csv)
 - RQ2 ablation: [experiments/ablation/rq2_ablation.csv](experiments/ablation/rq2_ablation.csv)
 - Giao thức RQ2: [reports/rq2_protocol.md](reports/rq2_protocol.md)
+- Audit dữ liệu: [reports/data_audit.md](reports/data_audit.md), [reports/annotion_audit.md](reports/annotion_audit.md), [reports/eda_summary.md](reports/eda_summary.md)
 
 <div align="center">
 
