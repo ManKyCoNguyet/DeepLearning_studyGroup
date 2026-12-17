@@ -1,0 +1,22 @@
+{
+  "variant": "scratch",
+  "fold": 1,
+  "experiment_id": "ssd300_rq2_scratch_f1_s42",
+  "status": "early_stopped",
+  "pretrained": "None",
+  "use_augmentation": true,
+  "best_epoch": 10,
+  "map_50": 0.12231983390306331,
+  "map_50_95": 0.02942957399609901,
+  "map_75": 0.0023184315227507512,
+  "precision": 0.07868601986249045,
+  "recall": 0.256857855361596,
+  "f1": 0.12046783625730993,
+  "latency_ms_per_image": 32.2763219799981,
+  "fps": 30.982464501987188,
+  "num_params": 23879570,
+  "train_time_s": 805.9072196950001,
+  "num_saved_predictions": 38500,
+  "wandb_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/k68zd81f",
+  "checkpoint_path": "experiments/ablation/scratch/ssd300_rq2_scratch_f1_s42/best.pt"
+}

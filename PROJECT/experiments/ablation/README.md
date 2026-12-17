@@ -1,2 +1,0 @@
-# Ablation experiments
-Phương điều phối RQ2 trên model được chọn sau RQ1. Full Model, No Augmentation, Scratch. Giữ nguyên split, seed plan, metric, ngân sách và mọi yếu tố khác ngoài thành phần đang kiểm chứng. Full Model được tái sử dụng từ RQ1 chỉ khi config thực sự trùng khớp; nếu không phải chạy lại.

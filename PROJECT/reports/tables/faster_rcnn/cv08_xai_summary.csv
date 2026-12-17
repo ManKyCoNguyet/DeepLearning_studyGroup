@@ -1,0 +1,11 @@
+﻿stt,file_name,num_gt,gt_classes,num_pred_025,pred_details,max_gradcam,mean_gradcam
+1,15_mp4-0003_jpg.rf.c0f7ce5c8284f5c6ebb3d33e50ccd92f.jpg,3,"Swimming, Swimming, Swimming",2,Swimming(0.95); Swimming(0.79),1.0,0.0441
+2,20_mp4-0009_jpg.rf.cf95202621aaf892d6d3563ae739ccc8.jpg,1,Drowning,3,Drowning(0.98); Drowning(0.63); Drowning(0.26),1.0,0.0491
+3,4_mp4-0003_jpg.rf.0e19febfaf602f7d7b4a802e5bdc7edf.jpg,1,Drowning,1,Drowning(0.99),1.0,0.3617
+4,How-to-swim-freestyle-easy-and-smooth_mp4-6_jpg.rf.9e54ac9ca80aa43c25107ebdc727039a.jpg,1,Swimming,1,Swimming(0.93),1.0,0.0391
+5,Jennifer-Lawrence-drowning-Passengers-Movie_mp4-53_jpg.rf.19cfc40c5c874b1c1cecd8768582d53d.jpg,1,Drowning,1,Swimming(0.94),1.0,0.0102
+6,NPLQ-video-torpedo-buoy_mp4-8_jpg.rf.d45a5f156bbd62eca0e8dc92fca12c05.jpg,1,Drowning,2,Swimming(0.55); Drowning(0.51),1.0,0.0028
+7,Untitled-video-Made-with-Clipchamp-1-_mp4-1_jpg.rf.61af3c428086494ddf5d0d6129670972.jpg,7,"Swimming, Swimming, Swimming, Swimming, Swimming, Swimming, Swimming",3,Swimming(0.86); Swimming(0.35); Swimming(0.31),1.0,0.019
+8,WhatsApp-Video-2024-06-10-at-7_12_31-PM_mp4-0008_jpg.rf.98afef7df7f6b3b579429b356f392e18.jpg,1,Swimming,2,Swimming(0.68); Drowning(0.67),1.0,0.0376
+9,WhatsApp-Video-2024-12-25-at-22_55_08-1-_mp4-0001_jpg.rf.832ff47585a1531b8160c5fa5740ca4c.jpg,1,Swimming,1,Swimming(0.94),1.0,0.0298
+10,swim_man_pool5_mp4-0010_jpg.rf.050a81cc28ca10f957c68bfaa8a5c5a0.jpg,1,Swimming,6,Drowning(0.78); Drowning(0.69); Swimming(0.59); Swimming(0.58); Swimming(0.40); Drowning(0.27),1.0,0.1259

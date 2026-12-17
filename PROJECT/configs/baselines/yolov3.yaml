@@ -1,28 +1,126 @@
-_base_: ../common/default.yaml
+
+# P02 - YOLOv3 Baseline Configuration
+# Owner: Phương
+# Architecture: Classic YOLOv3
+# Backend: https://github.com/ultralytics/yolov3
+
 model:
   name: yolov3
-  pretrained: true
-training:
-  epochs: 3
+  architecture: yolov3
+
+  # Number of classes theo interface chung
+  num_classes: 2
+
+  # Pretrained checkpoint
+  # coco: sử dụng yolov3.pt pretrained trên COCO
+  # none: khởi tạo mô hình từ đầu
+  pretrained: coco
+  weights_path: yolov3.pt
+
+  # YOLOv3 architecture configuration
+  model_config: models/yolov3.yaml
+  image_size: 640
+
+  # Dataset trả ảnh RGB float32 trong [0, 1].
+  # YOLOv3 upstream không sử dụng ImageNet normalization.
+  internal_normalize: false
+
+  # Hyperparameters dùng bởi YOLOv3 ComputeLoss
+  hyp_path: data/hyps/hyp.scratch-low.yaml
+
+
+dataset:
+  # Contract chung:
+  # 0 = Drowning
+  # 1 = Swimming
+  # Adapter không cộng offset cho YOLOv3.
+  label_offset: 0
+
+
+train:
   batch_size: 16
-  optimizer: AdamW
-  learning_rate: 0.01
-  weight_decay: 0.0001
-  max_train_batches: 30
+  max_epochs: 3
+
+  # Optimizer baseline theo hyperparameters YOLOv3 upstream
+  optimizer: sgd
+  lr: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+
   early_stopping:
-    monitor: val_map_50
-    mode: max
+    metric: val_loss
     patience: 2
+
+
+optuna:
+  n_trials: 5
+  epochs: 10
+  pruner: median
+
+  search_space:
+    lr:
+      type: loguniform
+      low: 0.0001
+      high: 0.01
+
+    optimizer:
+      type: categorical
+      choices:
+        - sgd
+        - adamw
+
+    weight_decay:
+      type: loguniform
+      low: 0.00001
+      high: 0.001
+
+
+inference:
+  # Ngưỡng hiển thị trên Gradio/demo
+  demo_score_threshold: 0.25
+
+  # Ngưỡng thấp khi tính mAP
+  eval_score_threshold: 0.001
+
+  # Non-Maximum Suppression
+  nms_iou_threshold: 0.45
+  max_detections: 100
+
+
 baseline_run:
-  purpose: FAST_PIPELINE_SMOKE_TEST_NOT_FINAL_BASELINE
+  purpose: FAST_PIPELINE_BASELINE_NOT_FINAL_COMPARISON
+
   fold: 1
   seed: 42
   owner: Phương
+
   experiment_id: TODO_UNIQUE_ID
+
   use_pretrained_weights: true
   evaluate_full_validation: true
   compare_as_final_model: false
-  note: Chạy nhanh để kiểm tra pipeline và lấy mốc tham chiếu sơ bộ. Giới hạn 3 epochs
-    và 30 training batches; không dùng kết quả này để kết luận mô hình tốt/xấu hoặc
-    so sánh công bằng cuối cùng.
-status: FAST_SMOKE_BASELINE_NOT_FOR_FINAL_COMPARISON
+
+  note: >
+    Baseline ban đầu sử dụng YOLOv3 pretrained trên COCO.
+    Mục đích là thiết lập mốc thực nghiệm ban đầu và kiểm tra
+    khả năng tích hợp với pipeline chung. Không sử dụng kết quả
+    này để kết luận chất lượng cuối cùng hoặc so sánh công bằng
+    giữa các mô hình.
+
+
+reference:
+  backend: ultralytics/yolov3
+  architecture: YOLOv3
+  pretrained_checkpoint: yolov3.pt
+  license: AGPL-3.0
+
+  notes:
+    - "Sử dụng YOLOv3 classic, không sử dụng YOLOv3u."
+    - "Checkpoint COCO có 80 lớp, Detection Head được điều chỉnh về 2 lớp."
+    - "Các weights không tương thích về kích thước sẽ không được nạp."
+    - "Class ID giữ nguyên 0=Drowning và 1=Swimming."
+    - "YOLOv3 sử dụng ComputeLoss và NMS từ repository upstream."
+    - "Không sử dụng Test set để tuning hoặc chọn checkpoint."
+
+
+status: BASELINE_CONFIGURATION_READY_NOT_FINAL_MODEL

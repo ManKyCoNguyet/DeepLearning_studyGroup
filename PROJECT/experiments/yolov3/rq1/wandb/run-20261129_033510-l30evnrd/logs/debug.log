@@ -1,0 +1,25 @@
+2026-11-29 03:35:10,649 INFO    MainThread:63 [wandb_setup.py:_flush():81] Current SDK version is 0.28.1
+2026-11-29 03:35:10,649 INFO    MainThread:63 [wandb_setup.py:_flush():81] Configure stats pid to 63
+2026-11-29 03:35:10,649 INFO    MainThread:63 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-11-29 03:35:10,649 INFO    MainThread:63 [wandb_init.py:setup_run_log_directory():729] Logging user logs to /kaggle/working/project/wandb/run-20261129_033510-l30evnrd/logs/debug.log
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:setup_run_log_directory():730] Logging internal logs to /kaggle/working/project/wandb/run-20261129_033510-l30evnrd/logs/debug-internal.log
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:init():772] calling init triggers
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:init():777] wandb.init called with sweep_config: {}
+config: {'model': {'name': 'yolov3', 'architecture': 'yolov3', 'num_classes': 2, 'pretrained': 'coco', 'weights_path': 'yolov3.pt', 'model_config': 'models/yolov3.yaml', 'image_size': 640, 'internal_normalize': False, 'hyp_path': 'data/hyps/hyp.scratch-low.yaml'}, 'dataset': {'label_offset': 0}, 'train': {'batch_size': 8, 'max_epochs': 40, 'optimizer': 'SGD', 'lr': 0.0006647135865318024, 'momentum': 0.937, 'weight_decay': 0.001, 'early_stopping': {'metric': 'val_loss', 'patience': 8}}, 'optuna': {'n_trials': 5, 'epochs': 10, 'pruner': 'median', 'search_space': {'lr': {'type': 'loguniform', 'low': 0.0001, 'high': 0.01}, 'optimizer': {'type': 'categorical', 'choices': ['sgd', 'adamw']}, 'weight_decay': {'type': 'loguniform', 'low': 1e-05, 'high': 0.001}}}, 'inference': {'demo_score_threshold': 0.25, 'eval_score_threshold': 0.001, 'nms_iou_threshold': 0.45, 'max_detections': 100}, 'baseline_run': {'purpose': 'FAST_PIPELINE_BASELINE_NOT_FINAL_COMPARISON', 'fold': 1, 'seed': 42, 'owner': 'Phương', 'experiment_id': 'TODO_UNIQUE_ID', 'use_pretrained_weights': True, 'evaluate_full_validation': True, 'compare_as_final_model': False, 'note': 'Baseline ban đầu sử dụng YOLOv3 pretrained trên COCO. Mục đích là thiết lập mốc thực nghiệm ban đầu và kiểm tra khả năng tích hợp với pipeline chung. Không sử dụng kết quả này để kết luận chất lượng cuối cùng hoặc so sánh công bằng giữa các mô hình.\n'}, 'reference': {'backend': 'ultralytics/yolov3', 'architecture': 'YOLOv3', 'pretrained_checkpoint': 'yolov3.pt', 'license': 'AGPL-3.0', 'notes': ['Sử dụng YOLOv3 classic, không sử dụng YOLOv3u.', 'Checkpoint COCO có 80 lớp, Detection Head được điều chỉnh về 2 lớp.', 'Các weights không tương thích về kích thước sẽ không được nạp.', 'Class ID giữ nguyên 0=Drowning và 1=Swimming.', 'YOLOv3 sử dụng ComputeLoss và NMS từ repository upstream.', 'Không sử dụng Test set để tuning hoặc chọn checkpoint.']}, 'status': 'BASELINE_CONFIGURATION_READY_NOT_FINAL_MODEL', '_wandb': {}}
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:init():820] starting backend
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:init():826] Connected to an existing wandb-core service via WANDB_SERVICE
+2026-11-29 03:35:10,650 INFO    MainThread:63 [wandb_init.py:init():835] sending inform_init request
+2026-11-29 03:35:10,762 INFO    MainThread:63 [wandb_init.py:init():840] backend started and connected
+2026-11-29 03:35:10,766 INFO    MainThread:63 [wandb_init.py:init():910] updated telemetry
+2026-11-29 03:35:10,769 INFO    MainThread:63 [wandb_init.py:init():933] communicating run to backend with 90.0 second timeout
+2026-11-29 03:35:11,261 INFO    MainThread:63 [wandb_init.py:init():978] starting run threads in backend
+2026-11-29 03:35:12,584 INFO    MainThread:63 [wandb_run.py:_console_start():2621] atexit reg
+2026-11-29 03:35:12,584 INFO    MainThread:63 [wandb_run.py:_redirect():2471] redirect: wrap_raw
+2026-11-29 03:35:12,584 INFO    MainThread:63 [wandb_run.py:_redirect():2540] Wrapping output streams.
+2026-11-29 03:35:12,584 INFO    MainThread:63 [wandb_run.py:_redirect():2563] Redirects installed.
+2026-11-29 03:35:12,594 INFO    MainThread:63 [wandb_init.py:init():1016] run started, returning control to user process
+2026-11-29 04:04:17,077 INFO    MainThread:63 [wandb_run.py:_finish():2383] finishing run tiennguyen0712-saigon-univercity/pool-drowning-detection/l30evnrd
+2026-11-29 04:04:17,078 INFO    MainThread:63 [wandb_run.py:_atexit_cleanup():2588] got exitcode: 0
+2026-11-29 04:04:17,078 INFO    MainThread:63 [wandb_run.py:_restore():2570] restore
+2026-11-29 04:04:17,078 INFO    MainThread:63 [wandb_run.py:_restore():2576] restore done
+2026-11-29 04:04:19,788 INFO    MainThread:63 [wandb_run.py:_footer_sync_info():3993] logging synced files

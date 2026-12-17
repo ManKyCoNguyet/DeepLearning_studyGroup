@@ -1,0 +1,6 @@
+Loại trường hợp,Số lượng đối tượng,Ghi chú
+1. Nhận diện đúng (True Positive),129,Khớp IoU >= 0.50 và đúng nhãn lớp
+2. Bỏ sót Drowning (FN - Drowning),23,"Người đuối nước bị bỏ sót (chìm sâu, bị che khuất hoặc góc khuất)"
+3. Bỏ sót Swimming (FN - Swimming),74,Người bơi bị bỏ sót (kích thước nhỏ ở xa hoặc chỉ lộ phần đầu)
+4. Nhầm lẫn giữa 2 lớp (Class Confusion),18,Bắt trúng người (IoU >= 0.50) nhưng nhầm Swimming <-> Drowning
+5. Báo động giả nền/nước (Background FP),50,"Nhận nhầm bóng nước, ánh sáng phản chiếu hoặc khung trùng lặp"

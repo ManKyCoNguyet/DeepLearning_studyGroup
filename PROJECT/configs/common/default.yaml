@@ -3,11 +3,11 @@ seed: 42
 data:
   annotation_file: data/processed/annotations_coco.json
   manifest_file: data/splits/video_group_manifest.csv
-  image_root: data/processed/images
+  image_root: data/raw/images
   num_classes: 2
   class_names:
-  - Swimming
   - Drowning
+  - Swimming
 evaluation:
   iou_thresholds:
   - 0.5

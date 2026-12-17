@@ -1,0 +1,30 @@
+{"time":"2026-11-29T03:34:50.369040719Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpjy2y9ebk/port-23.txt","pid":23,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-11-29T03:34:50.373139996Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":23}
+{"time":"2026-11-29T03:34:50.373118345Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-23-47-309576580/socket","Net":"unix"}}
+{"time":"2026-11-29T03:34:50.531390628Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-11-29T03:35:10.406729987Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"2(@)"}
+{"time":"2026-11-29T03:35:10.652067841Z","level":"INFO","msg":"handleInformInit: received","streamId":"l30evnrd","id":"2(@)"}
+{"time":"2026-11-29T03:35:10.761708856Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"l30evnrd","id":"2(@)"}
+{"time":"2026-11-29T03:35:17.594029368Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"xiegbw4cakrz"}
+{"time":"2026-11-29T04:04:17.079320792Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"xiegbw4cakrz"}
+{"time":"2026-11-29T04:04:19.787116029Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"xiegbw4cakrz"}
+{"time":"2026-11-29T04:04:19.789598602Z","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"l30evnrd","id":"2(@)"}
+{"time":"2026-11-29T04:04:21.203362773Z","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"l30evnrd","id":"2(@)"}
+{"time":"2026-11-29T04:04:21.585707883Z","level":"INFO","msg":"handleInformInit: received","streamId":"ob7irs3r","id":"2(@)"}
+{"time":"2026-11-29T04:04:21.691455635Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"ob7irs3r","id":"2(@)"}
+{"time":"2026-11-29T04:04:27.98238926Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"zmyf30lh5r94"}
+{"time":"2026-11-29T04:56:34.802437824Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"zmyf30lh5r94"}
+{"time":"2026-11-29T04:56:37.377602206Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"zmyf30lh5r94"}
+{"time":"2026-11-29T04:56:37.380088205Z","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"ob7irs3r","id":"2(@)"}
+{"time":"2026-11-29T04:56:39.282841254Z","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"ob7irs3r","id":"2(@)"}
+{"time":"2026-11-29T04:56:39.437201663Z","level":"INFO","msg":"handleInformInit: received","streamId":"j3drn6ok","id":"2(@)"}
+{"time":"2026-11-29T04:56:39.542387297Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"j3drn6ok","id":"2(@)"}
+{"time":"2026-11-29T04:56:45.798750599Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"hhked15g096w"}
+{"time":"2026-11-29T05:50:12.108298901Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"hhked15g096w"}
+{"time":"2026-11-29T05:50:14.69293189Z","level":"INFO","msg":"connection: cancelling request","id":"2(@)","requestId":"hhked15g096w"}
+{"time":"2026-11-29T05:50:14.695223Z","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"j3drn6ok","id":"2(@)"}
+{"time":"2026-11-29T05:50:16.578612313Z","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"j3drn6ok","id":"2(@)"}
+{"time":"2026-11-29T05:52:05.422595307Z","level":"INFO","msg":"connection: closing","id":"2(@)"}
+{"time":"2026-11-29T05:52:05.422724491Z","level":"INFO","msg":"connection: closed successfully","id":"2(@)"}
+{"time":"2026-11-29T05:52:05.422620769Z","level":"INFO","msg":"processOutgoingData: finished","id":"2(@)"}
+{"time":"2026-11-29T05:52:05.42282158Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"2(@)"}

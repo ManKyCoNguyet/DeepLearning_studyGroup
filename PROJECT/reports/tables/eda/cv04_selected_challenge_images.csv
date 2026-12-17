@@ -1,0 +1,25 @@
+﻿Nhóm thách thức,STT,Split,image_id,file_name,video_id,Thông số minh họa
+1_Small_Objects,1,Dev,1341,WhatsApp-Video-2024-12-25-at-22_55_09-2-_mp4-0079_jpg.rf.23eb17009761e4a4ec50b8d7ab8ef10f.jpg,WhatsApp-Video-2024-12-25-at-22_55_09-2,Min Area = 1134 px² | Video: WhatsApp-Video-2
+1_Small_Objects,2,Test,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Untitled-video-Made-with-Clipchamp-1,Min Area = 1348 px² | Video: Untitled-video-M
+1_Small_Objects,3,Dev,1348,WhatsApp-Video-2024-12-25-at-22_55_09_mp4-0049_jpg.rf.cc57e3fdca132e2171e5a7cf5c6fe315.jpg,WhatsApp-Video-2024-12-25-at-22_55_09,Min Area = 1392 px² | Video: WhatsApp-Video-2
+1_Small_Objects,4,Dev,905,IMG_3608_MOV-0388_jpg.rf.e21c9217163d55f654795beb8375ea2b.jpg,IMG_3608,Min Area = 1680 px² | Video: IMG_3608
+1_Small_Objects,5,Dev,495,9_mp4-0028_jpg.rf.c7e83bd32560cbed6e3098590841e0c7.jpg,9,Min Area = 1886 px² | Video: 9
+1_Small_Objects,6,Dev,1344,WhatsApp-Video-2024-12-25-at-22_55_09-3-_mp4-0044_jpg.rf.59b1539d463007392d3801eeded45202.jpg,WhatsApp-Video-2024-12-25-at-22_55_09-3,Min Area = 2160 px² | Video: WhatsApp-Video-2
+2_Foam_Occlusion,1,Dev,977,IMG_3610_MOV-0020_jpg.rf.8711471c1c478b26f21ea9d19ad15d87.jpg,IMG_3610,Bọt sóng = 58.6% | Contrast = 0.05
+2_Foam_Occlusion,2,Test,1146,swim_man_pool_mp4-0012_jpg.rf.ab5e2fce7e9b04e433636400d6e2ea52.jpg,swim_man_pool,Bọt sóng = 37.2% | Contrast = 0.02
+2_Foam_Occlusion,3,Dev,1032,IMG_3611_MOV-0034_jpg.rf.e34aa24f4017154a9fd349f1985844aa.jpg,IMG_3611,Bọt sóng = 36.6% | Contrast = 0.01
+2_Foam_Occlusion,4,Dev,824,IMG_3608_MOV-0054_jpg.rf.76849f0b6fde3ef0cbd224a125ab5202.jpg,IMG_3608,Bọt sóng = 37.9% | Contrast = 0.05
+2_Foam_Occlusion,5,Dev,358,21_mp4-0006_jpg.rf.205b6e2cfa297b5f1bd40af263d9adb5.jpg,21,Bọt sóng = 32.1% | Contrast = 0.01
+2_Foam_Occlusion,6,Dev,499,9_mp4-0032_jpg.rf.b1fba32656c5443d80c3cfca241423de.jpg,9,Bọt sóng = 33.3% | Contrast = 0.05
+3_Water_Glare,1,Dev,1018,IMG_3610_MOV-0152_jpg.rf.5c6d5790b13eeedaac563fbd9a0ba931.jpg,IMG_3610,Tỷ lệ chói lóa (Glare) = 37.9% | V_mean = 219
+3_Water_Glare,2,Dev,763,IMG_3607_MOV-0148_jpg.rf.c1abd0f21d511e937605ecca2cfb4093.jpg,IMG_3607,Tỷ lệ chói lóa (Glare) = 31.3% | V_mean = 218
+3_Water_Glare,3,Dev,357,21_mp4-0005_jpg.rf.9718d8a9de4714f2d62ec6254a612329.jpg,21,Tỷ lệ chói lóa (Glare) = 31.0% | V_mean = 198
+3_Water_Glare,4,Dev,950,IMG_3609_MOV-0108_jpg.rf.6a726451e8a673462d80c353af7e0bbb.jpg,IMG_3609,Tỷ lệ chói lóa (Glare) = 30.5% | V_mean = 215
+3_Water_Glare,5,Dev,827,IMG_3608_MOV-0072_jpg.rf.244f6f1788a1c25fece5477acb2f3183.jpg,IMG_3608,Tỷ lệ chói lóa (Glare) = 28.2% | V_mean = 221
+3_Water_Glare,6,Dev,1082,IMG_3611_MOV-0190_jpg.rf.ed3f1d6affd07a1a9c529f742ead539f.jpg,IMG_3611,Tỷ lệ chói lóa (Glare) = 23.7% | V_mean = 209
+4_Crowded_Overlap,1,Test,1163,Untitled-video-Made-with-Clipchamp-1-_mp4-36_jpg.rf.329b640315babea55eb0776a86c8a47c.jpg,Untitled-video-Made-with-Clipchamp-1,Số người = 9 | Max IoU = 0.00
+4_Crowded_Overlap,2,Test,171,15_mp4-0003_jpg.rf.c0f7ce5c8284f5c6ebb3d33e50ccd92f.jpg,15,Số người = 3 | Max IoU = 0.20
+4_Crowded_Overlap,3,Dev,582,drowning1_mp4-1_jpg.rf.89ec19923af458a23a619885c9b8d8a2.jpg,drowning1,Số người = 3 | Max IoU = 0.16
+4_Crowded_Overlap,4,Dev,366,21_mp4-0019_jpg.rf.30a795db07adc12ab8497dec5a1300b9.jpg,21,Số người = 2 | Max IoU = 0.26
+4_Crowded_Overlap,5,Dev,1341,WhatsApp-Video-2024-12-25-at-22_55_09-2-_mp4-0079_jpg.rf.23eb17009761e4a4ec50b8d7ab8ef10f.jpg,WhatsApp-Video-2024-12-25-at-22_55_09-2,Số người = 4 | Max IoU = 0.00
+4_Crowded_Overlap,6,Dev,6,13_mp4-0005_jpg.rf.edce11926de3cc48e9b99c2179870920.jpg,13,Số người = 2 | Max IoU = 0.18

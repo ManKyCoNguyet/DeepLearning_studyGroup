@@ -1,0 +1,20 @@
+{
+  "experiment_id": "ssd300_hpo_f1_s42_20261118-132316",
+  "model": "SSD300",
+  "experiment_type": "hpo",
+  "fold": 1,
+  "seed": 42,
+  "best_epoch": 2,
+  "best_val_map_50": 0.34808317941706696,
+  "best_val_map_50_95": 0.13911728485942432,
+  "precision": 0.5298507462686567,
+  "recall": 0.1770573566084788,
+  "latency_ms_per_image": "NA",
+  "fps": "NA",
+  "num_parameters": 23879570,
+  "train_time_sec": 157.26182081299976,
+  "checkpoint_path": "experiments/ssd300/optuna/ssd300_hpo_f1_s42_20261118-132316/best.pt",
+  "wandb_run_url": "https://wandb.ai/tiennguyen0712-saigon-univercity/pool-drowning-detection/runs/ml1bl1lb",
+  "status": "pruned",
+  "notes": "Optuna trial #14 (TPE + MedianPruner, chỉ fold 1). Bị MedianPruner dừng sau epoch 3; giá trị lúc prune = 0.1193."
+}
